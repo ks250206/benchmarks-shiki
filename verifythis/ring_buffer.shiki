@@ -1,0 +1,75 @@
+module main
+
+// VerifyThis / DafnyBench: Bounded Ring Buffer with Checked Record Invariant
+// Proves capacity, head, count, and buffer-length invariants across create/push/pop/peek.
+
+struct RingBuffer {
+  buf: Array[Int],
+  cap: Int,
+  head: Int,
+  len: Int,
+  invariant cap > 0 && buf.len() == cap && 0 <= head && head < cap && 0 <= len && len <= cap
+}
+
+fn ring_new(cap: Int) -> RingBuffer
+  requires cap > 0 && cap <= 1048576
+  ensures result.cap == cap
+  ensures result.len == 0
+  ensures result.head == 0
+{
+  RingBuffer { buf: Array.filled(cap, 0), cap: cap, head: 0, len: 0 }
+}
+
+fn ring_push(rb: RingBuffer, val: Int) -> RingBuffer
+  requires rb.len < rb.cap
+  ensures result.cap == rb.cap
+  ensures result.len == rb.len + 1
+  ensures result.head == rb.head
+{
+  let tail = (rb.head + rb.len) % rb.cap
+  let mut buf = rb.buf
+  buf[tail] = val
+  RingBuffer { buf: buf, cap: rb.cap, head: rb.head, len: rb.len + 1 }
+}
+
+fn ring_peek(rb: RingBuffer) -> Int
+  requires rb.len > 0
+  ensures result == rb.buf[rb.head]
+{
+  rb.buf[rb.head]
+}
+
+fn ring_pop(rb: RingBuffer) -> (Int, RingBuffer)
+  requires rb.len > 0
+  ensures result.0 == rb.buf[rb.head]
+  ensures result.1.cap == rb.cap
+  ensures result.1.len == rb.len - 1
+{
+  let val = rb.buf[rb.head]
+  let next_head = (rb.head + 1) % rb.cap
+  (val, RingBuffer { buf: rb.buf, cap: rb.cap, head: next_head, len: rb.len - 1 })
+}
+
+@test
+fn test_ring_buffer() {
+  let mut rb = ring_new(3)
+  rb = ring_push(rb, 10)
+  rb = ring_push(rb, 20)
+  rb = ring_push(rb, 30)
+  assert ring_peek(rb) == 10
+  let (v1, rb1) = ring_pop(rb)
+  assert v1 == 10
+  let rb2 = ring_push(rb1, 40)
+  let (v2, rb3) = ring_pop(rb2)
+  let (v3, rb4) = ring_pop(rb3)
+  let (v4, rb5) = ring_pop(rb4)
+  assert v2 == 20 && v3 == 30 && v4 == 40 && rb5.len == 0
+}
+
+fn main() effects { Console } {
+  let mut rb = ring_new(3)
+  rb = ring_push(rb, 10)
+  rb = ring_push(rb, 20)
+  let (v, rb2) = ring_pop(rb)
+  println("popped=" + v.to_string() + ", remaining=" + rb2.len.to_string())
+}

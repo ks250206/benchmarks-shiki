@@ -1,0 +1,7 @@
+**/target/
+target/
+1brc/measurements.txt
+techempower/techempower.sqlite3
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,55 @@
+module main
+
+// CLBG: regex-redux benchmark in Shiki using std.regex.
+// Strips FASTA headers/newlines, counts 9 canonical DNA regex variants,
+// and applies the 5 canonical IUB substitution regexes.
+
+import std.regex
+import fasta_lib
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let n = 25000
+
+  let input = fasta_lib.generate_fasta(n)?
+  let start = await Clock.monotonic_nanos()?
+
+  let initial_len = input.byte_len()
+  let seq = regex.replace_all(">[^\n]*\n|\n", input, "")?
+  let code_len = seq.byte_len()
+
+  let variants = [
+    "agggtaaa|tttaccct",
+    "[cgt]gggtaaa|tttaccc[acg]",
+    "a[act]ggtaaa|tttacc[agt]t",
+    "ag[act]gtaaa|tttac[agt]ct",
+    "agg[act]taaa|ttta[agt]cct",
+    "aggg[acg]aaa|ttt[cgt]ccct",
+    "agggt[cgt]aa|tt[acg]accct",
+    "agggta[cgt]a|t[acg]taccct",
+    "agggtaa[cgt]|[acg]ttaccct",
+  ]
+  for pat in variants {
+    let matches = regex.find_all(pat, seq)?
+    println(pat + " " + matches.len().to_string())
+  }
+
+  let subs = [
+    ("tHa[Nt]", "<4>"),
+    ("aND|caN|Ha[DS]|WaS", "<3>"),
+    ("a[NSt]|BY", "<2>"),
+    ("<[^>]*>", "|"),
+    ("\\|[^|][^|]*\\|", "-"),
+  ]
+  let mut transformed = seq
+  for (pat, repl) in subs {
+    transformed = regex.replace_all(pat, transformed, repl)?
+  }
+
+  let elapsed = (await Clock.monotonic_nanos()? - start).to_f64() / 1.0e9
+  println("")
+  println(initial_len)
+  println(code_len)
+  println(transformed.byte_len())
+  println("regex-redux(N=" + n.to_string() + "): elapsed=" + elapsed.to_fixed(4).unwrap() + " s")
+  Ok(())
+}

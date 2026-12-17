@@ -1,0 +1,94 @@
+module fasta_lib
+
+// Shared CLBG FASTA generator (exact CLBG LCG parameters & tables).
+// Used by fasta.shiki, reverse_complement.shiki, k_nucleotide.shiki, and regex_redux.shiki.
+
+import std.bytes
+
+const IM: Int = 139968
+const IA: Int = 3877
+const IC: Int = 29573
+const LINE_LEN: Int = 60
+
+const ALU: String = "GGCCGGGCGCGGTGGCTCACGCCTGTAATCCCAGCACTTTGGGAGGCCGAGGCGGGCGGATCACCTGAGGTCAGGAGTTCGAGACCAGCCTGGCCAACATGGTGAAACCCCGTCTCTACTAAAAATACAAAAATTAGCCGGGCGTGGTGGCGCGCGCCTGTAATCCCAGCTACTCGGGAGGCTGAGGCAGGAGAATCGCTTGAACCCGGGAGGCGGAGGTTGCAGTGAGCCGAGATCGCGCCACTGCACTCCAGCCTGGGCGACAGAGCGAGACTCCGTCTCAAAAA"
+
+fn make_cumulative(probs: Array[(Int, F64)]) -> Array[(Int, F64)] {
+  let mut cp = 0.0
+  let mut out: Array[(Int, F64)] = []
+  for (ch, p) in probs {
+    cp += p
+    out = out.push((ch, cp))
+  }
+  out
+}
+
+fn repeat_fasta(header: String, seq_str: String, n: Int) -> Result[String, String] {
+  let seq = bytes.utf8(seq_str)?
+  let seq_len = seq.len()
+  let mut lines: Array[String] = [header]
+  let mut remaining = n
+  let mut pos = 0
+  while remaining > 0 {
+    let take = if remaining < LINE_LEN { remaining } else { LINE_LEN }
+    let mut line = Array.filled(take, 0)
+    for i in 0..<take {
+      line[i] = seq[pos]
+      pos += 1
+      if pos == seq_len {
+        pos = 0
+      }
+    }
+    lines = lines.push(bytes.from_utf8(line)?)
+    remaining -= take
+  }
+  Ok(lines.join("\n") + "\n")
+}
+
+fn random_fasta(
+  header: String,
+  table: Array[(Int, F64)],
+  n: Int,
+  mut seed: Int,
+) -> Result[(String, Int), String] {
+  let mut lines: Array[String] = [header]
+  let mut remaining = n
+  let tlen = table.len()
+  while remaining > 0 {
+    let take = if remaining < LINE_LEN { remaining } else { LINE_LEN }
+    let mut line = Array.filled(take, 0)
+    for i in 0..<take {
+      seed = (seed * IA + IC) % IM
+      let r = seed.to_f64() / IM.to_f64()
+      let mut chosen = table[tlen - 1].0
+      for k in 0..<tlen {
+        if r < table[k].1 {
+          chosen = table[k].0
+          break
+        }
+      }
+      line[i] = chosen
+    }
+    lines = lines.push(bytes.from_utf8(line)?)
+    remaining -= take
+  }
+  Ok((lines.join("\n") + "\n", seed))
+}
+
+pub fn generate_fasta(n: Int) -> Result[String, String] {
+  let iub = make_cumulative([
+    (97, 0.27), (99, 0.12), (103, 0.12), (116, 0.27),
+    (66, 0.02), (68, 0.02), (72, 0.02), (75, 0.02),
+    (77, 0.02), (78, 0.02), (82, 0.02), (83, 0.02),
+    (86, 0.02), (87, 0.02), (89, 0.02),
+  ])
+  let homosapiens = make_cumulative([
+    (97, 0.3029549426680),
+    (99, 0.1979883004921),
+    (103, 0.1975473066391),
+    (116, 0.3015094502008),
+  ])
+  let s1 = repeat_fasta(">ONE Homo sapiens alu", ALU, n * 2)?
+  let (s2, seed1) = random_fasta(">TWO IUB ambiguity codes", iub, n * 3, 42)?
+  let (s3, _) = random_fasta(">THREE Homo sapiens frequency", homosapiens, n * 5, seed1)?
+  Ok(s1 + s2 + s3)
+}

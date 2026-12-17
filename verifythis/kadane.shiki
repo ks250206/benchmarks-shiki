@@ -1,0 +1,37 @@
+module main
+
+// VerifyThis / DafnyBench: Kadane's Maximum Subarray Sum (empty subarray allowed -> >= 0)
+// Proves non-negativity and upper-bound over every single-element subarray (and overflow safety).
+
+fn max_subarray_sum(a: Array[Int]) -> Int
+  requires forall i: Int :: 0 <= i && i < a.len() ==> (-1000000 <= a[i] && a[i] <= 1000000)
+  requires a.len() <= 1000000
+  ensures result >= 0
+  ensures forall i: Int :: 0 <= i && i < a.len() ==> a[i] <= result
+{
+  let mut best = 0
+  let mut cur = 0
+  for i in 0..<a.len()
+    invariant 0 <= cur && cur <= best
+    invariant best <= i * 1000000
+    invariant forall k: Int :: 0 <= k && k < i ==> a[k] <= best
+  {
+    let next = cur + a[i]
+    cur = if next > 0 { next } else { 0 }
+    if cur > best {
+      best = cur
+    }
+  }
+  best
+}
+
+@test
+fn test_kadane() {
+  assert max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+  assert max_subarray_sum([-5, -2, -9]) == 0
+  assert max_subarray_sum([1, 2, 3, 4]) == 10
+}
+
+fn main() effects { Console } {
+  println("kadane = " + max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]).to_string())
+}

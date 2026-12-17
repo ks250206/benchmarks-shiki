@@ -1,0 +1,14 @@
+{
+  "listen": ["127.0.0.1:8080"],
+  "database": {
+    "path": "techempower.sqlite3",
+    "transactions": {
+      "single_query": [
+        "SELECT id, randomnumber FROM world WHERE id = ?1"
+      ],
+      "fortunes": [
+        "SELECT id, message FROM fortune"
+      ]
+    }
+  }
+}

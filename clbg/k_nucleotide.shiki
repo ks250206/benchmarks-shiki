@@ -1,0 +1,70 @@
+module main
+
+// CLBG: k-nucleotide benchmark in Shiki.
+// Extracts >THREE from FASTA input and counts 1-mer, 2-mer, and target oligo frequencies.
+
+import fasta_lib
+
+fn extract_three(fasta_text: String) -> String {
+  let mut in_three = false
+  let mut parts: Array[String] = []
+  for line in fasta_text.split("\n") {
+    if line.starts_with(">THREE") {
+      in_three = true
+    } else if line.starts_with(">") {
+      in_three = false
+    } else if in_three && !line.is_empty() {
+      parts = parts.push(line.to_upper())
+    }
+  }
+  parts.join("")
+}
+
+fn count_kmers(seq: String, k: Int) -> Map[String, Int] {
+  let n = seq.len()
+  let mut counts: Map[String, Int] = Map.new()
+  if n < k {
+    return counts
+  }
+  for i in 0..=(n - k) {
+    let key = seq.substring(i, i + k).unwrap()
+    let cur = counts.get(key).unwrap_or(0)
+    counts = counts.insert(key, cur + 1)
+  }
+  counts
+}
+
+fn print_frequencies(seq: String, k: Int) effects { Console } {
+  let counts = count_kmers(seq, k)
+  let total = (seq.len() - k + 1).to_f64()
+  let mut pairs: Array[(Int, String)] = []
+  for (mer, cnt) in counts.entries() {
+    pairs = pairs.push((-cnt, mer))
+  }
+  let sorted = pairs.sorted()
+  for (neg_cnt, mer) in sorted {
+    let pct = (-neg_cnt).to_f64() * 100.0 / total
+    println(mer + " " + pct.to_fixed(3).unwrap())
+  }
+  println("")
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let n = 25000
+
+  let input = fasta_lib.generate_fasta(n)?
+  let start = await Clock.monotonic_nanos()?
+  let seq = extract_three(input)
+  print_frequencies(seq, 1)
+  print_frequencies(seq, 2)
+
+  let targets = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"]
+  for target in targets {
+    let counts = count_kmers(seq, target.len())
+    let c = counts.get(target).unwrap_or(0)
+    println(c.to_string() + "\t" + target)
+  }
+  let elapsed = (await Clock.monotonic_nanos()? - start).to_f64() / 1.0e9
+  println("k-nucleotide(N=" + n.to_string() + "): elapsed=" + elapsed.to_fixed(4).unwrap() + " s")
+  Ok(())
+}
