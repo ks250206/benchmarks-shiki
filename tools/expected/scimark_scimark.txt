@@ -1,0 +1,7 @@
+SciMark 2.0 (IMPL)
+Composite Score:       # MFLOPS
+FFT (1024):            # MFLOPS
+SOR (100x100):         # MFLOPS
+MonteCarlo:            # MFLOPS
+Sparse matmult (1000): # MFLOPS
+LU (100x100):          # MFLOPS

@@ -1,0 +1,4 @@
+ADBench Subset (IMPL)
+GMM (K=5, D=4, N=32) (dim=75): primal=#ms, grad=#ms (#x), max_fd_err=#, f=-17.4362, hvp=#ms (hv[0]=-1.1986)
+BA (cams=4, pts=12, obs=32) (dim=112): primal=#ms, grad=#ms (#x), max_fd_err=#, f=31.2320, hvp=#ms (hv[0]=0.1098)
+LSTM (L=2, H=16, T=16) (dim=304): primal=#ms, grad=#ms (#x), max_fd_err=#, f=0.0012

@@ -1,0 +1,8 @@
+Julia Microbenchmarks (IMPL, best of 5 runs)
+recursion_fibonacci (fib 20): # ms
+parse_integers (1000 hex): # ms
+userfunc_mandelbrot: # ms
+recursion_quicksort (5000): # ms
+iteration_pi_sum: # ms
+matrix_statistics (t=1000): # ms
+matrix_multiply (200x200): # ms

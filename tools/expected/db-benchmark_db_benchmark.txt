@@ -1,0 +1,9 @@
+H2Oai db-benchmark Subset (IMPL, N=100000 rows)
+data generation: # ms (rows=100000)
+Q1 groupby(id1) sum(v1):                  # ms (groups=100)
+Q2 groupby(id2) mean(v3, nullable):       # ms (groups=100)
+Q3 groupby(id3, high-card) sum/mean/cnt:  # ms (groups=1000)
+Q4 groupby(id1) max(v3) + sort_by desc:   # ms
+J1 inner_join(100k x 100 on id1):         # ms (rows=100000)
+J2 left_join(100k x 50 on id2):           # ms (rows=100000)
+F1 filter(v1>=3) + group_mean(id1, v3):   # ms (kept=60080)

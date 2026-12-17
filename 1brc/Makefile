@@ -1,8 +1,10 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 ROWS ?= 100000
 DATA ?= measurements.txt
 
-.PHONY: check build gen gen-100k gen-1m gen-10m run run-interpreter run-native clean
+.PHONY: check build gen gen-100k gen-1m gen-10m run run-interpreter run-native clean run-go run-python
 
 check:
 	$(SHIKI) check onebrc.shiki
@@ -16,19 +18,19 @@ target/onebrc_shiki: onebrc.shiki | target
 	$(SHIKI) build onebrc.shiki --target native -o $@
 
 $(DATA): generate.py
-	python3 generate.py $(ROWS) $(DATA)
+	$(PYTHON) generate.py $(ROWS) $(DATA)
 
 gen:
-	python3 generate.py $(ROWS) $(DATA)
+	$(PYTHON) generate.py $(ROWS) $(DATA)
 
 gen-100k:
-	python3 generate.py 100000 $(DATA)
+	$(PYTHON) generate.py 100000 $(DATA)
 
 gen-1m:
-	python3 generate.py 1000000 $(DATA)
+	$(PYTHON) generate.py 1000000 $(DATA)
 
 gen-10m:
-	python3 generate.py 10000000 $(DATA)
+	$(PYTHON) generate.py 10000000 $(DATA)
 
 run: run-native
 
@@ -37,6 +39,13 @@ run-interpreter: $(DATA)
 
 run-native: build $(DATA)
 	./target/onebrc_shiki --policy policy.json -- $(DATA)
+
+# Reference implementations (Go / Python)
+run-go: $(DATA)
+	$(GO) run ./go/onebrc $(DATA)
+
+run-python: $(DATA)
+	$(PYTHON) python/onebrc.py $(DATA)
 
 clean:
 	rm -rf target measurements.txt

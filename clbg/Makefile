@@ -1,7 +1,9 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 BENCHES := pidigits fasta reverse_complement k_nucleotide regex_redux
 
-.PHONY: check build run run-interpreter run-native run-wasm clean
+.PHONY: check build run run-interpreter run-native run-wasm clean run-go run-python
 
 check:
 	@for b in $(BENCHES); do \
@@ -47,6 +49,19 @@ run-wasm:
 	@for b in $(BENCHES); do \
 		echo "=== wasm $$b ==="; \
 		$(SHIKI) run "$$b.shiki" --target wasm || exit 1; \
+	done
+
+# Reference implementations (Go / Python)
+run-go:
+	@for b in $(BENCHES); do \
+		echo "=== go $$b ==="; \
+		$(GO) run "./go/$$b" || exit 1; \
+	done
+
+run-python:
+	@for b in $(BENCHES); do \
+		echo "=== python $$b ==="; \
+		$(PYTHON) "python/$$b.py" || exit 1; \
 	done
 
 clean:

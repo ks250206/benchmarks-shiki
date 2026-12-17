@@ -1,6 +1,8 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 
-.PHONY: check build run run-interpreter run-native run-wasm clean
+.PHONY: check build run run-interpreter run-native run-wasm clean run-go run-python
 
 check:
 	$(SHIKI) check adbench.shiki
@@ -23,6 +25,13 @@ run-native: build
 
 run-wasm:
 	$(SHIKI) run adbench.shiki --target wasm
+
+# Reference implementations (Go / Python)
+run-go:
+	$(GO) run ./go/adbench
+
+run-python:
+	$(PYTHON) python/adbench.py
 
 clean:
 	rm -rf target
