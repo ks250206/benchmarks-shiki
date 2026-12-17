@@ -24,7 +24,7 @@ test:
 prove:
 	@for f in $(PROBLEMS); do \
 		echo "=== prove $$f ==="; \
-		/usr/bin/time -f "elapsed=%es" $(SHIKI) prove "$$f" || exit 1; \
+		python3 -c 'import subprocess, sys, time; t0=time.perf_counter(); rc=subprocess.call([sys.argv[1], "prove", sys.argv[2]]); print(f"elapsed={time.perf_counter()-t0:.3f}s"); sys.exit(rc)' "$(SHIKI)" "$$f" || exit 1; \
 	done
 
 run: test

@@ -2,7 +2,7 @@ module main
 
 // CLBG: pidigits using Shiki's built-in std.exact.BigInt.
 // Uses Gibbons' unbounded spigot algorithm (Möbius linear fractional transformation).
-// Note: std.exact.BigInt has a 4096-digit cap, so N up to ~1000 digits stays well within bounds.
+// Note: std.exact.BigInt has a 4096-byte cap, so N = 300 stays cleanly within bounds.
 
 import std.exact
 
@@ -52,7 +52,7 @@ fn pidigits(limit: Int) -> Result[String, String] {
 }
 
 async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
-  let n = 500
+  let n = 300
 
   // Self-test first 30 digits of pi
   let sample = pidigits(30)?

@@ -82,7 +82,7 @@ make -C 1brc SHIKI=/path/to/shiki run-native
 ```
 
 ### 5. CLBG 未収録種目 (`clbg/`)
-- `pidigits.shiki`: `std.exact.BigInt`（4096桁上限のためデフォルト `N=500`）
+- `pidigits.shiki`: `std.exact.BigInt`（4096 バイト上限のためデフォルト `N=300`）
 - `fasta.shiki` / `reverse_complement.shiki` / `k_nucleotide.shiki` / `regex_redux.shiki`: 共通の `fasta_lib.shiki` からインメモリ生成するため Interpreter / Native / Wasm すべてでそのまま動作します。
 ```sh
 make -C clbg SHIKI=/path/to/shiki run-native
@@ -110,6 +110,36 @@ make -C techempower SHIKI=/path/to/shiki serve
 # ターミナル 2: 検証 & ベンチマーク（wrk / oha があれば自動利用、なければ Python クライアント）
 make -C techempower bench
 ```
+
+## 実測結果サンプル（`shiki 1.44.0-dev` / Linux x86-64）
+
+### 3ターゲット横断比較（`make compare-wasm`）
+
+| Benchmark | Interpreter | Native AOT | Wasm (`shiki run`) | Wasm Size |
+| :--- | ---: | ---: | ---: | ---: |
+| `wasm/wasm_micro` | 4.643s | 0.673s | 2.757s | 1067 KiB |
+| `scimark/scimark` | 36.38 MFLOPS | 114.14 MFLOPS | 72.06 MFLOPS | 1275 KiB |
+| `scimark/julia_micro` | 3.021s | 0.983s | 3.463s | 1168 KiB |
+| `adbench/adbench` | 0.168s | 0.059s | 2.222s | 1302 KiB |
+| `clbg/pidigits` | 1.040s | 1.012s | 4.216s | 1444 KiB |
+| `clbg/fasta` | 0.227s | 0.068s | 1.324s | 1399 KiB |
+| `clbg/reverse_complement` | 0.290s | 0.102s | 1.835s | 1461 KiB |
+| `clbg/k_nucleotide` | 2.579s | 1.139s | 2.960s | 1434 KiB |
+| `clbg/regex_redux` | 0.126s | 0.048s | 1.699s | 2564 KiB |
+| `db-benchmark` | 6.904s | 1.796s | 8.036s | 2282 KiB |
+
+- `scimark/scimark` は内部計測の Composite MFLOPS（大きいほど高速）、その他は固定ワークロードの経過時間（小さいほど高速）。
+- `Wasm (shiki run)` は `wasmtime` 未導入環境で `shiki run --target wasm` を使った値であり、Wasm ビルド/起動オーバーヘッドを含みます（`scimark/scimark` の MFLOPS は実行中のカーネル内部計測値）。
+
+### その他スイートの実測値
+
+- **VerifyThis (`make prove`, Z3 4.8.12)**: 全6ファイル・16関数すべて `verified`
+  - `binary_search`: `0.342s` / `dutch_national_flag`: `0.588s` / `insertion_sort`: `0.226s` / `max_element`: `0.237s` / `kadane`: `0.236s` / `ring_buffer`: `0.269s`
+- **1BRC (`1brc/onebrc.shiki`)**:
+  - 100k 行: Interpreter `2.354s` (`42,475 rows/s`) vs Native AOT `0.195s` (`513,256 rows/s`, 約 12×)
+  - 1M 行: Native AOT `2.050s` (`487,848 rows/s`)
+- **TechEmpower (`techempower/server.shiki`, Interpreter + Python クライアント)**:
+  - `/plaintext`: `2,656.5 req/s` / `/json`: `2,430.5 req/s` / `/db`: `2,324.1 req/s` / `/fortunes`: `1,433.7 req/s`
 
 ## ライセンス
 

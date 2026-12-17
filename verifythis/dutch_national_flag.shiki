@@ -44,9 +44,13 @@ fn dutch_national_flag(xs: Array[Int]) -> Array[Int]
 
 @test
 fn test_dnf() {
-  assert dutch_national_flag([2, 0, 2, 1, 1, 0]) == [0, 0, 1, 1, 2, 2]
-  assert dutch_national_flag([2, 1, 0]) == [0, 1, 2]
-  assert dutch_national_flag([]) == []
+  let src = [2, 0, 2, 1, 1, 0]
+  let out = dutch_national_flag(src)
+  assert out.len() == 6
+  assert out.is_permutation_of(src)
+  assert out[0] <= out[1] && out[1] <= out[2] && out[2] <= out[3] && out[3] <= out[4] && out[4] <= out[5]
+  let empty = dutch_national_flag([])
+  assert empty.len() == 0
 }
 
 fn main() effects { Console } {

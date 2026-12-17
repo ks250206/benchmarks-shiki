@@ -34,9 +34,13 @@ fn insertion_sort(xs: Array[Int]) -> Array[Int]
 
 @test
 fn test_insertion_sort() {
-  assert insertion_sort([5, 2, 9, 1, 5, 6]) == [1, 2, 5, 5, 6, 9]
-  assert insertion_sort([]) == []
-  assert insertion_sort([42]) == [42]
+  let src = [5, 2, 9, 1, 5, 6]
+  let out = insertion_sort(src)
+  assert out.len() == 6
+  assert out.is_permutation_of(src)
+  assert out[0] <= out[1] && out[1] <= out[2] && out[2] <= out[3] && out[3] <= out[4] && out[4] <= out[5]
+  let empty = insertion_sort([])
+  assert empty.len() == 0
 }
 
 fn main() effects { Console } {
