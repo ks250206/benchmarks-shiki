@@ -25,9 +25,9 @@ import math
 import sys
 import time
 
-N_ROWS = 100000
+N_ROWS = 1000000
 MASK31 = 2147483647
-MAX_CELLS = 1048576
+JOIN_CELLS = 1048576  # std.data: a join may return max(left+right rows, JOIN_CELLS // width) rows
 
 STRING = "String"
 INT = "Int"
@@ -75,8 +75,6 @@ def trusted_frame(columns: list) -> DataFrame:
     if not columns or len(columns) > 64:
         raise DataError("expected 1..64 columns")
     n = len(columns[0].values)
-    if n > MAX_CELLS // len(columns):
-        raise DataError("table exceeds 1048576 cells")
     seen = set()
     for c in columns:
         if len(c.values) != n:
@@ -149,12 +147,12 @@ def join(left: DataFrame, right: DataFrame, key: str, outer: bool) -> DataFrame:
             index.setdefault(k, []).append(j)
     no_match = [] if not outer else [-1]
     n = 0
-    limit = MAX_CELLS // width
+    limit = max(left.rows + right.rows, JOIN_CELLS // width)
     for k in lc.values:
         m = len(index.get(k, no_match))
         n += m
         if n > limit:
-            raise DataError("join exceeds 1048576 cells")
+            raise DataError(f"join exceeds {limit} rows")
     li = []
     ri = []
     for i, k in enumerate(lc.values):
@@ -200,8 +198,6 @@ def group_by(df: DataFrame, key: str) -> Groups:
         b = index.get(k)
         if b is None:
             b = len(first_vals)
-            if b >= MAX_CELLS // 2:
-                raise DataError("aggregate exceeds 1048576 cells")
             index[k] = b
             first_vals.append(k)
         buckets.append(b)
@@ -357,19 +353,19 @@ def main() -> None:
     assert q4_sorted.rows == 100
     print(f"Q4 groupby(id1) max(v3) + sort_by desc:   {q4_ms} ms")
 
-    # J1: inner_join(df, dim_small, "id1") -> 6 cols * 100k = 600k cells
+    # J1: inner_join(df, dim_small, "id1") -> 6 cols x N_ROWS rows
     t5 = time.perf_counter_ns()
     j1 = inner_join(df, dim_small, "id1")
     j1_ms = ms_since(t5)
     assert j1.rows == N_ROWS
-    print(f"J1 inner_join(100k x 100 on id1):         {j1_ms} ms (rows={j1.rows})")
+    print(f"J1 inner_join(1M x 100 on id1):           {j1_ms} ms (rows={j1.rows})")
 
     # J2: left_join(df, dim_half, "id2") -> unmatched keys become None
     t6 = time.perf_counter_ns()
     j2 = left_join(df, dim_half, "id2")
     j2_ms = ms_since(t6)
     assert j2.rows == N_ROWS
-    print(f"J2 left_join(100k x 50 on id2):           {j2_ms} ms (rows={j2.rows})")
+    print(f"J2 left_join(1M x 50 on id2):             {j2_ms} ms (rows={j2.rows})")
 
     # F1: filter(v1 >= 3) + group_mean(id1, v3)
     t7 = time.perf_counter_ns()

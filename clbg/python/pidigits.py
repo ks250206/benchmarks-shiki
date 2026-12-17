@@ -54,7 +54,7 @@ def pidigits(limit: int) -> str:
 
 
 def main() -> None:
-    n = 300
+    n = 10000
 
     # Self-test first 30 digits of pi
     sample = pidigits(30)

@@ -78,7 +78,7 @@ func pidigits(limit int) string {
 }
 
 func main() {
-	n := 300
+	n := 10000
 
 	// Self-test first 30 digits of pi
 	sample := pidigits(30)
