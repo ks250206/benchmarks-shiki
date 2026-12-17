@@ -117,7 +117,7 @@ make -C 1brc run-go run-python
 ```
 
 ### 5. CLBG 未収録種目 (`clbg/`)
-- `pidigits.shiki`: `std.exact.BigInt`（4096 バイト上限のためデフォルト `N=300`）
+- `pidigits.shiki`: `std.exact.BigInt` で CLBG 標準の `N=10,000` 桁を求めます（`std.exact` は 1 MiB、約 100 万桁まで）。
 - `fasta.shiki` / `reverse_complement.shiki` / `k_nucleotide.shiki` / `regex_redux.shiki`: 共通の `fasta_lib.shiki` からインメモリ生成するため Interpreter / Native / Wasm すべてでそのまま動作します。
 ```sh
 make -C clbg SHIKI=/path/to/shiki run-native
@@ -125,7 +125,7 @@ make -C clbg run-go run-python
 ```
 
 ### 6. H2Oai db-benchmark (`db-benchmark/`)
-`std.data` の 1,048,576 セル上限に合わせて 100,000 行 × 5 列（500,000 セル）のテーブルを生成し、GroupBy（Q1〜Q4）・Inner/Left Join（J1〜J2）・Filter+GroupMean（F1）を計測します。
+1,000,000 行 × 5 列のテーブル（H2O の最小規模 1,000 万行の 10 分の 1）を生成し、GroupBy（Q1〜Q4）・Inner/Left Join（J1〜J2）・Filter+GroupMean（F1）を計測します。3実装の `N_ROWS`（Go は `nRows`）を 10,000,000 にすれば 1,000 万行でも動きます（Shiki はネイティブで約 2 分・約 10 GB、インタプリタで約 8 分）。
 ```sh
 make -C db-benchmark SHIKI=/path/to/shiki run-native
 make -C db-benchmark run-go run-python
@@ -157,68 +157,72 @@ make -C techempower bench BENCH_ARGS="--client wrk -d 10 -c 64"
 
 ## 実測結果サンプル
 
-計測環境: Intel Xeon 2.1 GHz（4コア）・Linux x86-64 / `shiki 1.44.0-dev`（shiki-lang `4b90df0`）/ Go 1.24.7 / CPython 3.13.18 / PyPy 7.3.15（Python 3.9）/ wasmtime 39.0.1 / Z3 4.8.12。サーバーと負荷クライアントは同じマシンで動かしています。
+計測環境: Intel Xeon 2.1 GHz（4コア）・Linux x86-64 / `shiki 1.44.0-dev`（shiki-lang `784291f`）/ Go 1.24.7 / CPython 3.13.18 / PyPy 7.3.15（Python 3.9）/ wasmtime 39.0.1 / Z3 4.8.12。サーバーと負荷クライアントは同じマシンで動かしています。
 
 ### 言語横断比較（`make compare-langs`、3回の最良値）
 
 | Benchmark | Shiki interp | Shiki native | Go | CPython | PyPy |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 3.113s | 0.571s | 0.072s | 2.279s | 0.338s |
-| `scimark/scimark` | 49.54 MFLOPS | 169.20 MFLOPS | 1424.00 MFLOPS | 39.49 MFLOPS | 606.77 MFLOPS |
-| `scimark/julia_micro` | 2.033s | 0.672s | 0.109s | 3.787s | 0.353s |
-| `adbench/adbench` | 0.108s | 0.041s | 0.017s | 0.127s | 0.308s |
-| `clbg/pidigits` | 0.545s | 0.546s | 0.005s | 0.024s | 0.049s |
-| `clbg/fasta` | 0.125s | 0.044s | 0.011s | 0.111s | 0.100s |
-| `clbg/reverse_complement` | 0.181s | 0.069s | 0.013s | 0.114s | 0.137s |
-| `clbg/k_nucleotide` | 1.754s | 0.793s | 0.056s | 0.201s | 0.272s |
-| `clbg/regex_redux` | 0.081s | 0.032s | 0.191s | 0.139s | 0.235s |
-| `db-benchmark/db_benchmark` | 4.690s | 1.080s | 0.060s | 0.328s | 0.238s |
-| `1brc/onebrc`（10万行） | 1.704s | 0.136s | 0.008s | 0.068s | 0.073s |
-| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 16.726s | 1.231s | 0.045s | 0.463s | 0.266s |
+| `wasm/wasm_micro` | 1.085s | 0.169s | 0.059s | 1.954s | 0.290s |
+| `scimark/scimark` | 62.62 MFLOPS | 456.99 MFLOPS | 1525.10 MFLOPS | 41.47 MFLOPS | 680.35 MFLOPS |
+| `scimark/julia_micro` | 1.663s | 0.152s | 0.091s | 3.270s | 0.383s |
+| `adbench/adbench` | 0.102s | 0.037s | 0.015s | 0.126s | 0.308s |
+| `clbg/pidigits`（N=10,000） | 3.893s | 3.087s | 3.056s | 6.486s | 5.149s |
+| `clbg/fasta` | 0.124s | 0.028s | 0.009s | 0.100s | 0.094s |
+| `clbg/reverse_complement` | 0.183s | 0.039s | 0.012s | 0.108s | 0.120s |
+| `clbg/k_nucleotide` | 1.527s | 0.529s | 0.047s | 0.187s | 0.227s |
+| `clbg/regex_redux` | 0.074s | 0.023s | 0.173s | 0.123s | 0.178s |
+| `db-benchmark/db_benchmark`（100万行） | 42.117s | 9.277s | 0.612s | 3.156s | 1.346s |
+| `1brc/onebrc`（10万行） | 1.495s | 0.088s | 0.008s | 0.059s | 0.072s |
+| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 14.861s | 0.833s | 0.048s | 0.421s | 0.266s |
 
 - 時間はプロセス全体の経過時間（起動を含む、小さいほど高速）で、SciMark だけは Composite MFLOPS（大きいほど高速）です。Shiki インタプリタの時間には構文解析と型検査も含まれます。
 - すべての実装の出力が `tools/expected/` と一致しています。
-- Shiki のネイティブは、数値カーネル（wasm_micro・SciMark・Julia・ADBench）と fasta・reverse-complement・regex-redux では CPython より速く、Go と比べると 2.4〜8 倍の時間です（SciMark は MFLOPS が Go の約 8 分の 1）。regex-redux は Go の `regexp` が遅いため、Shiki のほうが速く出ます。
-- 一方、`BigInt`（pidigits）、`Map` と文字列を多用する集計（k-nucleotide・1BRC）、`std.data`（db-benchmark）では、ネイティブでも CPython より遅くなります。pidigits はネイティブとインタプリタの時間がほぼ同じで、`std.exact` の実行時ライブラリが律速しています。
+- Shiki のネイティブは、数値カーネル（wasm_micro・SciMark・Julia・ADBench）と fasta・reverse-complement・regex-redux では CPython より速く、Go と比べると 1.7〜3.3 倍の時間です（SciMark は MFLOPS が Go の約 3 分の 1）。regex-redux は Go の `regexp` が遅いため、Shiki のほうが速く出ます。
+- pidigits（N=10,000）は、ネイティブが Go の `math/big` とほぼ同じ時間で、CPython の約 2 倍の速さです。
+- 一方、`Map` と文字列を多用する集計（k-nucleotide・1BRC）と `std.data`（db-benchmark）は、ネイティブでも CPython の 1.5〜3 倍の時間がかかります（[shiki-lang#437](https://github.com/ks250206/shiki-lang/issues/437)、[#436](https://github.com/ks250206/shiki-lang/issues/436)）。
 
 ### 3ターゲット横断比較（`make compare-wasm`）
 
 | Benchmark | Interpreter | Native AOT | Wasm (wasmtime, run only) | Wasm Size |
 | :--- | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 2.712s | 0.482s | 0.629s | 1073 KiB |
-| `scimark/scimark` | 63.78 MFLOPS | 178.33 MFLOPS | 121.73 MFLOPS | 1283 KiB |
-| `scimark/julia_micro` | 2.023s | 0.777s | 0.959s | 1175 KiB |
-| `adbench/adbench` | 0.106s | 0.045s | 0.075s | 1306 KiB |
-| `clbg/pidigits` | 0.616s | 0.599s | 2.185s | 1439 KiB |
-| `clbg/fasta` | 0.141s | 0.046s | 0.069s | 1395 KiB |
-| `clbg/reverse_complement` | 0.261s | 0.077s | 0.145s | 1455 KiB |
-| `clbg/k_nucleotide` | 1.931s | 0.928s | 1.072s | 1431 KiB |
-| `clbg/regex_redux` | 0.080s | 0.030s | 0.059s | 2589 KiB |
-| `db-benchmark` | 5.502s | 1.128s | 1.386s | 2295 KiB |
+| `wasm/wasm_micro` | 1.092s | 0.158s | 0.306s | 1088 KiB |
+| `scimark/scimark` | 66.58 MFLOPS | 505.64 MFLOPS | 323.29 MFLOPS | 1277 KiB |
+| `scimark/julia_micro` | 1.724s | 0.157s | 0.262s | 1182 KiB |
+| `adbench/adbench` | 0.105s | 0.033s | 0.055s | 1279 KiB |
+| `clbg/pidigits` | 3.724s | 2.719s | 5.782s | 1480 KiB |
+| `clbg/fasta` | 0.127s | 0.027s | 0.055s | 1425 KiB |
+| `clbg/reverse_complement` | 0.246s | 0.053s | 0.064s | 1480 KiB |
+| `clbg/k_nucleotide` | 1.533s | 0.545s | 0.913s | 1475 KiB |
+| `clbg/regex_redux` | 0.073s | 0.025s | 0.043s | 2604 KiB |
+| `db-benchmark` | 38.806s | 8.555s | 8.418s | 2471 KiB |
 
-- Wasm は `wasmtime compile` で事前コンパイルしたモジュールの実行時間で、`shiki build --target wasm` とコンパイルは含みません。多くはネイティブの 1.2〜2.0 倍（SciMark は MFLOPS が約 0.7 倍）に収まります。pidigits だけは Wasm がネイティブの約 3.6 倍です。
+- Wasm は `wasmtime compile` で事前コンパイルしたモジュールの実行時間で、`shiki build --target wasm` とコンパイルは含みません。ネイティブの 1.0〜2.1 倍（SciMark は MFLOPS が約 0.64 倍）に収まります。
 
 ### TechEmpower（`bench.py --client wrk`、`wrk -t4 -c32 -d5s`、単位 req/s）
 
 | Endpoint | Shiki（インタプリタ） | Go | CPython | PyPy |
 | :--- | ---: | ---: | ---: | ---: |
-| `/plaintext` | 17,439 | 132,559 | 9,873 | 15,035 |
-| `/json` | 17,836 | 135,083 | 7,150 | 16,584 |
-| `/db` | 7,011 | 58,434 | 3,020 | 13,218 |
-| `/fortunes` | 2,656 | 24,795 | 1,039 | 3,138 |
+| `/plaintext` | 20,000 | 132,559 | 9,873 | 15,035 |
+| `/json` | 19,280 | 135,083 | 7,150 | 16,584 |
+| `/db` | 8,039 | 58,434 | 3,020 | 13,218 |
+| `/fortunes` | 2,853 | 24,795 | 1,039 | 3,138 |
 
-- Shiki のサーバーは `Http`/`Database` を使うためインタプリタでしか動きません。それでも `/plaintext`・`/json` は CPython（`http.server`）より速く、Go の約 8 分の 1 です。
+- Shiki のサーバーは `Http`/`Database` を使うためインタプリタでしか動きません。それでも `/plaintext`・`/json` は CPython（`http.server`）より速く、Go の約 7 分の 1 です。Go・CPython・PyPy の列は shiki-lang `4b90df0` のときの計測で、Shiki の列だけ計り直しています。
 
 ### VerifyThis（`make prove`）
 
-全6ファイル・16関数すべて `verified`（`binary_search` 0.549s / `dutch_national_flag` 0.406s / `insertion_sort` 0.160s / `max_element` 0.175s / `kadane` 0.163s / `ring_buffer` 0.177s）。
+全6ファイル・16関数すべて `verified`（`binary_search` 0.837s / `dutch_national_flag` 0.367s / `insertion_sort` 0.131s / `max_element` 0.142s / `kadane` 0.142s / `ring_buffer` 0.162s）。
 
 ## 制約と注意
 
-- **問題サイズが小さい:** Shiki の上限と、インタプリタでも数秒で終わることに合わせて、本家より小さくしています。fasta（N=50,000）や regex-redux は数十ミリ秒で終わるため、起動時間の比重が大きくなります。本家の数字（CLBG の fasta は N=25,000,000 など）とは直接比べられません。
-- **Shiki の上限で大きくできないもの:**
-  - `std.exact.BigInt` は 4096 バイトまでです。そのため pidigits は N=300 で、N=2000 にすると `SHK-R011` で止まります（CLBG の標準は N=10,000）。
-  - `std.data` は 1,048,576 セルまでです。そのため db-benchmark は 10万行×5列で、30万行にすると `SHK-R011` で止まります（H2O の本来の規模は 1,000 万行以上）。
+- **問題サイズ:**
+  - pidigits は CLBG 標準の N=10,000、db-benchmark は 100 万行（H2O の最小規模 1,000 万行の 10 分の 1）です。
+  - fasta（N=50,000）や regex-redux などは、インタプリタでも数秒で終わるように本家より小さくしています。数十ミリ秒で終わるため、起動時間の比重が大きくなります。本家の数字（CLBG の fasta は N=25,000,000 など）とは直接比べられません。
+- **Shiki 側の既知の課題:**
+  - db-benchmark を 1,000 万行にすると、Shiki は約 10 GB のメモリを使います（[shiki-lang#436](https://github.com/ks250206/shiki-lang/issues/436)）。`read_csv` の入力は 16 MiB までなので、1,000 万行の CSV は読めません。
+  - `Map` は順序付きの B-tree で、ハッシュの索引がありません（[shiki-lang#437](https://github.com/ks250206/shiki-lang/issues/437)）。
+  - `std.exact` の上限近く（数十万桁以上）の `Rational` と `gcd` は、GCD が桁数の 2 乗に比例するので遅くなります（[shiki-lang#435](https://github.com/ks250206/shiki-lang/issues/435)）。pidigits は整数の演算だけなので影響しません。
 - **TechEmpower:** Shiki 版はインタプリタでしか動きません。負荷クライアントは `wrk` か `oha` を使ってください。Python の簡易クライアントでは数千 req/s で頭打ちになります。
 - **参照実装の位置づけ:** Go / Python 版は「同じ処理を各言語の標準ライブラリだけで素直に書いたもの」で、各言語の最速実装ではありません（CLBG の最速版のような並列化や SIMD は使っていません）。
 

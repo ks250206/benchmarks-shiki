@@ -9,12 +9,12 @@ module main
 //   - J2: Left join with partial-match dimension table (produces nulls)
 //   - F1: Filter + group_mean pipeline
 //
-// Sized to 100,000 rows x 5 columns = 500,000 cells (within std.data's 1,048,576-cell limit).
+// Sized to 1,000,000 rows x 5 columns, a tenth of H2O's smallest size (1e7 rows).
 // Pure Async + Clock + Console: runs on interpreter, --target native, and --target wasm.
 
 import std.data as data
 
-const N_ROWS: Int = 100000
+const N_ROWS: Int = 1000000
 const MASK31: Int = 2147483647
 
 fn lcg(state: Int) -> Int {
@@ -113,19 +113,19 @@ async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
   assert q4_sorted.rows == 100
   println("Q4 groupby(id1) max(v3) + sort_by desc:   " + q4_ms.to_fixed(2).unwrap() + " ms")
 
-  // J1: inner_join(df, dim_small, "id1") -> 6 cols * 100k = 600k cells (< 1,048,576)
+  // J1: inner_join(df, dim_small, "id1") -> 6 cols x N_ROWS rows
   let t5 = await Clock.monotonic_nanos()?
   let j1 = data.inner_join(df, dim_small, "id1")?
   let j1_ms = (await Clock.monotonic_nanos()? - t5).to_f64() / 1.0e6
   assert j1.rows == N_ROWS
-  println("J1 inner_join(100k x 100 on id1):         " + j1_ms.to_fixed(2).unwrap() + " ms (rows=" + j1.rows.to_string() + ")")
+  println("J1 inner_join(1M x 100 on id1):           " + j1_ms.to_fixed(2).unwrap() + " ms (rows=" + j1.rows.to_string() + ")")
 
   // J2: left_join(df, dim_half, "id2") -> unmatched keys become None
   let t6 = await Clock.monotonic_nanos()?
   let j2 = data.left_join(df, dim_half, "id2")?
   let j2_ms = (await Clock.monotonic_nanos()? - t6).to_f64() / 1.0e6
   assert j2.rows == N_ROWS
-  println("J2 left_join(100k x 50 on id2):           " + j2_ms.to_fixed(2).unwrap() + " ms (rows=" + j2.rows.to_string() + ")")
+  println("J2 left_join(1M x 50 on id2):             " + j2_ms.to_fixed(2).unwrap() + " ms (rows=" + j2.rows.to_string() + ")")
 
   // F1: filter(v1 >= 3) + group_mean(id1, v3)
   let t7 = await Clock.monotonic_nanos()?

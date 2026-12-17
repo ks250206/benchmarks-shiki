@@ -29,9 +29,9 @@ import (
 )
 
 const (
-	nRows    = 100000
-	mask31   = 2147483647
-	maxCells = 1048576
+	nRows     = 1000000
+	mask31    = 2147483647
+	joinCells = 1048576 // std.data: a join may return max(left+right rows, joinCells/width) rows
 )
 
 func lcg(state int64) int64 {
@@ -101,9 +101,6 @@ func trustedFrame(cols []*column) (*dataFrame, error) {
 		return nil, errors.New("expected 1..64 columns")
 	}
 	n := cols[0].len()
-	if n > maxCells/len(cols) {
-		return nil, errors.New("table exceeds 1048576 cells")
-	}
 	seen := make(map[string]bool, len(cols))
 	for _, c := range cols {
 		if c.len() != n {
@@ -281,7 +278,7 @@ func join(left, right *dataFrame, key string, outer bool) (*dataFrame, error) {
 		}
 	}
 	n := 0
-	limit := maxCells / width
+	limit := max(left.rows+right.rows, joinCells/width)
 	for i, k := range lc.strs {
 		m := 0
 		if lc.present(i) {
@@ -292,7 +289,7 @@ func join(left, right *dataFrame, key string, outer bool) (*dataFrame, error) {
 		}
 		n += m
 		if n > limit {
-			return nil, errors.New("join exceeds 1048576 cells")
+			return nil, fmt.Errorf("join exceeds %d rows", limit)
 		}
 	}
 	li := make([]int, 0, n)
@@ -388,9 +385,6 @@ func groupBy(df *dataFrame, key string) (*groups, error) {
 		b, ok := index[k]
 		if !ok {
 			b = len(firstVals)
-			if b >= maxCells/2 {
-				return nil, errors.New("aggregate exceeds 1048576 cells")
-			}
 			index[k] = b
 			firstVals = append(firstVals, k)
 		}
@@ -663,7 +657,7 @@ func run() error {
 	assert(q4Sorted.rows == 100, "q4_sorted.rows == 100")
 	fmt.Printf("Q4 groupby(id1) max(v3) + sort_by desc:   %s ms\n", q4ms)
 
-	// J1: inner_join(df, dim_small, "id1") -> 6 cols * 100k = 600k cells
+	// J1: inner_join(df, dim_small, "id1") -> 6 cols x nRows rows
 	t5 := time.Now()
 	j1, err := innerJoin(df, dimSmall, "id1")
 	if err != nil {
@@ -671,7 +665,7 @@ func run() error {
 	}
 	j1ms := ms(t5)
 	assert(j1.rows == nRows, "j1.rows == N_ROWS")
-	fmt.Printf("J1 inner_join(100k x 100 on id1):         %s ms (rows=%d)\n", j1ms, j1.rows)
+	fmt.Printf("J1 inner_join(1M x 100 on id1):           %s ms (rows=%d)\n", j1ms, j1.rows)
 
 	// J2: left_join(df, dim_half, "id2") -> unmatched keys become null
 	t6 := time.Now()
@@ -681,7 +675,7 @@ func run() error {
 	}
 	j2ms := ms(t6)
 	assert(j2.rows == nRows, "j2.rows == N_ROWS")
-	fmt.Printf("J2 left_join(100k x 50 on id2):           %s ms (rows=%d)\n", j2ms, j2.rows)
+	fmt.Printf("J2 left_join(1M x 50 on id2):             %s ms (rows=%d)\n", j2ms, j2.rows)
 
 	// F1: filter(v1 >= 3) + group_mean(id1, v3)
 	t7 := time.Now()
