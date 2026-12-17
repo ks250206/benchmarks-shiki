@@ -1,0 +1,4 @@
+{
+  "files": { "root": ".", "allow": ["read"] },
+  "file_limit": 16777216
+}

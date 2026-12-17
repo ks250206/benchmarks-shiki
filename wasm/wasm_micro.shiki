@@ -1,0 +1,91 @@
+module main
+
+// Pure Wasm Direct-Path Microbenchmarks (no Async / Clock / Fs / Cli).
+// Designed to hit Shiki's direct compilation path on both `--target wasm` (ADR 0155)
+// and `--target native` so wall-clock times can be compared fairly across:
+//   - interpreter (`shiki run`)
+//   - native direct (`shiki build --target native`)
+//   - wasm direct (`shiki build --target wasm` + Wasmtime / Node.js WASI)
+
+// 1. Tight scalar integer loop (Collatz length sum up to 200,000)
+fn collatz_sum(limit: Int) -> Int {
+  let mut total = 0
+  for start in 1..=limit {
+    let mut n = start
+    let mut steps = 0
+    while n > 1 {
+      if (n & 1) == 0 {
+        n = n >> 1
+      } else {
+        n = 3 * n + 1
+      }
+      steps += 1
+    }
+    total += steps
+  }
+  total
+}
+
+// 2. Recursive call-speed kernel (Takeuchi function tak(24, 16, 8))
+fn tak(x: Int, y: Int, z: Int) -> Int {
+  if y < x {
+    tak(tak(x - 1, y, z), tak(y - 1, z, x), tak(z - 1, x, y))
+  } else {
+    z
+  }
+}
+
+// 3. Dense F64 1D heat diffusion stencil (in-place array updates, 1000 x 2000 steps)
+fn heat_1d(n: Int, steps: Int) -> F64 {
+  let mut a = Array.filled(n, 0.0)
+  let mut b = Array.filled(n, 0.0)
+  a[n / 2] = 1000.0
+  for _ in 0..<steps {
+    for i in 1..<(n - 1) {
+      b[i] = 0.25 * a[i - 1] + 0.5 * a[i] + 0.25 * a[i + 1]
+    }
+    for i in 1..<(n - 1) {
+      a[i] = 0.25 * b[i - 1] + 0.5 * b[i] + 0.25 * b[i + 1]
+    }
+  }
+  a[n / 2]
+}
+
+// 4. Sieve of Eratosthenes up to 2,000,000
+fn sieve_count(limit: Int) -> Int {
+  let mut is_prime = Array.filled(limit + 1, true)
+  is_prime[0] = false
+  is_prime[1] = false
+  let mut p = 2
+  while p * p <= limit {
+    if is_prime[p] {
+      let mut m = p * p
+      while m <= limit {
+        is_prime[m] = false
+        m += p
+      }
+    }
+    p += 1
+  }
+  let mut count = 0
+  for i in 2..=limit {
+    if is_prime[i] {
+      count += 1
+    }
+  }
+  count
+}
+
+fn main() effects { Console } {
+  let c = collatz_sum(200000)
+  let t = tak(24, 16, 8)
+  let h = heat_1d(1000, 1000)
+  let s = sieve_count(2000000)
+
+  assert t == 9
+  assert s == 148933
+  println("collatz_sum(200k)=" + c.to_string())
+  println("tak(24,16,8)=" + t.to_string())
+  println("heat_1d(1000,1000)=" + h.to_fixed(6).unwrap())
+  println("sieve_count(2M)=" + s.to_string())
+}

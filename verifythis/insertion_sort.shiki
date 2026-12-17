@@ -1,0 +1,48 @@
+module main
+
+// VerifyThis / DafnyBench: Insertion Sort
+// Proves permutation preservation, full sortedness, and termination.
+
+fn insertion_sort(xs: Array[Int]) -> Array[Int]
+  ensures result.len() == xs.len()
+  ensures result.is_permutation_of(xs)
+  ensures forall i: Int :: forall j: Int :: 0 <= i && i < j && j < result.len() ==> result[i] <= result[j]
+{
+  let mut a = xs
+  let n = a.len()
+  for i in 0..<n
+    invariant a.len() == n
+    invariant a.is_permutation_of(xs)
+    invariant forall p: Int :: forall q: Int :: 0 <= p && p < q && q < i ==> a[p] <= a[q]
+  {
+    let mut j = i
+    while j > 0 && a[j - 1] > a[j]
+      invariant 0 <= j && j <= i
+      invariant a.len() == n
+      invariant a.is_permutation_of(xs)
+      invariant forall p: Int :: forall q: Int :: 0 <= p && p < q && q <= i && q != j ==> a[p] <= a[q]
+      decreases j
+    {
+      let t = a[j]
+      a[j] = a[j - 1]
+      a[j - 1] = t
+      j -= 1
+    }
+  }
+  a
+}
+
+@test
+fn test_insertion_sort() {
+  let src = [5, 2, 9, 1, 5, 6]
+  let out = insertion_sort(src)
+  assert out.len() == 6
+  assert out.is_permutation_of(src)
+  assert out[0] <= out[1] && out[1] <= out[2] && out[2] <= out[3] && out[3] <= out[4] && out[4] <= out[5]
+  let empty = insertion_sort([])
+  assert empty.len() == 0
+}
+
+fn main() effects { Console } {
+  println(insertion_sort([5, 2, 9, 1, 5, 6]))
+}

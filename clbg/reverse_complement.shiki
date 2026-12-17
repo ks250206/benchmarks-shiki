@@ -1,0 +1,89 @@
+module main
+
+// CLBG: reverse-complement benchmark in Shiki.
+
+import std.bytes
+import fasta_lib
+
+fn make_complement_table() -> Array[Int] {
+  let mut tbl = Array.from_fn(256, fn(i: Int) { i })
+  let pairs = [
+    (65, 84), (97, 84),   // A/a -> T
+    (84, 65), (116, 65),  // T/t -> A
+    (85, 65), (117, 65),  // U/u -> A
+    (67, 71), (99, 71),   // C/c -> G
+    (71, 67), (103, 67),  // G/g -> C
+    (77, 75), (109, 75),  // M/m -> K
+    (75, 77), (107, 77),  // K/k -> M
+    (82, 89), (114, 89),  // R/r -> Y
+    (89, 82), (121, 82),  // Y/y -> R
+    (87, 87), (119, 87),  // W/w -> W
+    (83, 83), (115, 83),  // S/s -> S
+    (86, 66), (118, 66),  // V/v -> B
+    (66, 86), (98, 86),   // B/b -> V
+    (72, 68), (104, 68),  // H/h -> D
+    (68, 72), (100, 72),  // D/d -> H
+    (78, 78), (110, 78),  // N/n -> N
+  ]
+  for (from_b, to_b) in pairs {
+    tbl[from_b] = to_b
+  }
+  tbl
+}
+
+fn reverse_complement_seq(raw: Array[Int], tbl: Array[Int]) -> Result[String, String] {
+  let n = raw.len()
+  let mut lines: Array[String] = []
+  let mut pos = n
+  while pos > 0 {
+    let take = if pos >= 60 { 60 } else { pos }
+    let mut line = Array.filled(take, 0)
+    for j in 0..<take {
+      pos -= 1
+      line[j] = tbl[raw[pos]]
+    }
+    lines = lines.push(bytes.from_utf8(line)?)
+  }
+  Ok(lines.join("\n"))
+}
+
+fn reverse_complement(fasta_text: String) -> Result[String, String] {
+  let tbl = make_complement_table()
+  let lines = fasta_text.split("\n")
+  let mut out: Array[String] = []
+  let mut cur_header = ""
+  let mut seq_bytes: Array[Int] = []
+
+  for line in lines {
+    if line.starts_with(">") {
+      if !cur_header.is_empty() {
+        out = out.push(cur_header)
+        out = out.push(reverse_complement_seq(seq_bytes, tbl)?)
+        seq_bytes = []
+      }
+      cur_header = line
+    } else if !line.is_empty() {
+      seq_bytes = seq_bytes.extend(bytes.utf8(line)?)
+    }
+  }
+  if !cur_header.is_empty() {
+    out = out.push(cur_header)
+    out = out.push(reverse_complement_seq(seq_bytes, tbl)?)
+  }
+  Ok(out.join("\n") + "\n")
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let n = 50000
+
+  let sample = reverse_complement(">TEST\nACGTacgt\n")?
+  assert sample == ">TEST\nACGTACGT\n"
+
+  let input = fasta_lib.generate_fasta(n)?
+  let start = await Clock.monotonic_nanos()?
+  let output = reverse_complement(input)?
+  let elapsed = (await Clock.monotonic_nanos()? - start).to_f64() / 1.0e9
+
+  println("reverse-complement(N=" + n.to_string() + "): bytes=" + output.byte_len().to_string() + ", elapsed=" + elapsed.to_fixed(4).unwrap() + " s")
+  Ok(())
+}

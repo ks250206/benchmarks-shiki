@@ -1,0 +1,379 @@
+module main
+
+// ADBench subset in Shiki (https://github.com/microsoft/ADBench):
+//   1. GMM  (Gaussian Mixture Model negative log-likelihood + Wishart prior)
+//   2. BA   (Bundle Adjustment: Rodrigues rotation + radial distortion + Zach robustifier)
+//   3. LSTM (2-layer Long Short-Term Memory sequence negative log-likelihood)
+//
+// Exercises Shiki's built-in reverse-mode automatic differentiation (`value_and_grad`)
+// and Hessian-vector products (`hvp`), verified against central finite differences.
+// Pure Async + Clock + Console: runs on interpreter, --target native, and --target wasm.
+
+const MASK31: Int = 2147483647
+
+fn lcg(state: Int) -> Int {
+  ((state * 1103515245) + 12345) & MASK31
+}
+
+fn make_vec(n: Int, seed: Int, scale: F64) -> Array[F64] {
+  let mut s = seed
+  let mut v = Array.filled(n, 0.0)
+  for i in 0..<n {
+    s = lcg(s)
+    v[i] = (s.to_f64() / MASK31.to_f64() - 0.5) * 2.0 * scale
+  }
+  v
+}
+
+fn sigmoid(x: F64) -> F64 {
+  1.0 / (1.0 + (-x).exp())
+}
+
+fn logsumexp(xs: Array[F64]) -> F64 {
+  let mut mx = xs[0]
+  for i in 1..<xs.len() {
+    if xs[i] > mx {
+      mx = xs[i]
+    }
+  }
+  let mut sum = 0.0
+  for i in 0..<xs.len() {
+    sum += (xs[i] - mx).exp()
+  }
+  mx + sum.ln()
+}
+
+// Verify reverse-mode gradient against central finite differences on first `check_dims` coords.
+fn check_grad(p: Array[F64], grad: Array[F64], f: fn(Array[F64]) -> F64, check_dims: Int) -> Result[F64, String] {
+  let eps = 1.0e-6
+  let n = check_dims.min(p.len())
+  let mut max_err = 0.0
+  for i in 0..<n {
+    let mut p_plus = p
+    p_plus[i] = p[i] + eps
+    let mut p_minus = p
+    p_minus[i] = p[i] - eps
+    let fd = (f(p_plus) - f(p_minus)) / (2.0 * eps)
+    let err = (grad[i] - fd).abs()
+    if err > max_err {
+      max_err = err
+    }
+  }
+  if max_err > 1.0e-4 {
+    return Err("gradient check failed: max_err=" + max_err.to_string())
+  }
+  Ok(max_err)
+}
+
+// ---------------------------------------------------------------------------
+// 1. GMM (Gaussian Mixture Model)
+//    params layout: [alphas (K), means (K*D), log_diag (K*D), lower_tri (K*tri)]
+// ---------------------------------------------------------------------------
+
+fn gmm_objective(params: Array[F64], x_data: Array[F64], k: Int, d: Int, n: Int) -> F64 {
+  let tri = d * (d - 1) / 2
+  let off_means = k
+  let off_q = off_means + k * d
+  let off_l = off_q + k * d
+
+  // Precompute sum_q[c] = sum_j q[c, j]
+  let mut sum_q = Array.filled(k, 0.0)
+  for c in 0..<k {
+    let mut sq = 0.0
+    for j in 0..<d {
+      sq += params[off_q + c * d + j]
+    }
+    sum_q[c] = sq
+  }
+
+  let mut slse = 0.0
+  for i in 0..<n {
+    let mut main_terms = Array.filled(k, 0.0)
+    for c in 0..<k {
+      let mut xcentered = Array.filled(d, 0.0)
+      for j in 0..<d {
+        xcentered[j] = x_data[i * d + j] - params[off_means + c * d + j]
+      }
+      // Q * xcentered where Q = diag(exp(q)) + lower_tri(L)
+      let mut qx = Array.filled(d, 0.0)
+      for j in 0..<d {
+        qx[j] = params[off_q + c * d + j].exp() * xcentered[j]
+      }
+      let mut l_idx = off_l + c * tri
+      for col in 0..<d {
+        for row in (col + 1)..<d {
+          qx[row] = qx[row] + params[l_idx] * xcentered[col]
+          l_idx += 1
+        }
+      }
+      let mut sqnorm = 0.0
+      for j in 0..<d {
+        sqnorm += qx[j] * qx[j]
+      }
+      main_terms[c] = params[c] + sum_q[c] - 0.5 * sqnorm
+    }
+    slse += logsumexp(main_terms)
+  }
+
+  let mut alphas = Array.filled(k, 0.0)
+  for c in 0..<k {
+    alphas[c] = params[c]
+  }
+  let lse_alphas = logsumexp(alphas)
+
+  // Wishart prior (gamma = 1.0, m = 0)
+  let mut wishart = 0.0
+  for c in 0..<k {
+    let mut frob = 0.0
+    for j in 0..<d {
+      let eq = params[off_q + c * d + j].exp()
+      frob += eq * eq
+    }
+    for t in 0..<tri {
+      let lv = params[off_l + c * tri + t]
+      frob += lv * lv
+    }
+    wishart += 0.5 * frob
+  }
+
+  slse - n.to_f64() * lse_alphas + wishart
+}
+
+// ---------------------------------------------------------------------------
+// 2. Bundle Adjustment (BA)
+//    params layout: [cams (M*11), points (P*3), weights (O)]
+// ---------------------------------------------------------------------------
+
+fn rodrigues_rotate(rot: Array[F64], pt: Array[F64]) -> Array[F64] {
+  let sqtheta = rot[0] * rot[0] + rot[1] * rot[1] + rot[2] * rot[2]
+  if sqtheta > 1.0e-12 {
+    let theta = sqtheta.sqrt()
+    let costheta = theta.cos()
+    let sintheta = theta.sin()
+    let inv_theta = 1.0 / theta
+    let w0 = rot[0] * inv_theta
+    let w1 = rot[1] * inv_theta
+    let w2 = rot[2] * inv_theta
+    // w cross pt
+    let c0 = w1 * pt[2] - w2 * pt[1]
+    let c1 = w2 * pt[0] - w0 * pt[2]
+    let c2 = w0 * pt[1] - w1 * pt[0]
+    let dot = (w0 * pt[0] + w1 * pt[1] + w2 * pt[2]) * (1.0 - costheta)
+    [
+      pt[0] * costheta + c0 * sintheta + w0 * dot,
+      pt[1] * costheta + c1 * sintheta + w1 * dot,
+      pt[2] * costheta + c2 * sintheta + w2 * dot,
+    ]
+  } else {
+    // Small angle approximation: pt + rot x pt
+    [
+      pt[0] + (rot[1] * pt[2] - rot[2] * pt[1]),
+      pt[1] + (rot[2] * pt[0] - rot[0] * pt[2]),
+      pt[2] + (rot[0] * pt[1] - rot[1] * pt[0]),
+    ]
+  }
+}
+
+fn ba_objective(
+  params: Array[F64],
+  obs_cam: Array[Int],
+  obs_pt: Array[Int],
+  obs_uv: Array[F64],
+  n_cams: Int,
+  n_pts: Int,
+) -> F64 {
+  let off_pts = n_cams * 11
+  let off_w = off_pts + n_pts * 3
+  let n_obs = obs_cam.len()
+  let mut total = 0.0
+  for i in 0..<n_obs {
+    let ci = obs_cam[i] * 11
+    let pi = off_pts + obs_pt[i] * 3
+    let w = params[off_w + i]
+
+    let rot = [params[ci], params[ci + 1], params[ci + 2]]
+    let translated = [
+      params[pi] - params[ci + 3],
+      params[pi + 1] - params[ci + 4],
+      params[pi + 2] - params[ci + 5],
+    ]
+    let x = rodrigues_rotate(rot, translated)
+    let inv_z = 1.0 / x[2]
+    let px = x[0] * inv_z
+    let py = x[1] * inv_z
+    let r2 = px * px + py * py
+    let dist = 1.0 + params[ci + 9] * r2 + params[ci + 10] * r2 * r2
+    let f = params[ci + 6]
+    let u = f * dist * px + params[ci + 7]
+    let v = f * dist * py + params[ci + 8]
+
+    let du = w * (u - obs_uv[i * 2])
+    let dv = w * (v - obs_uv[i * 2 + 1])
+    let reg = 1.0 - w * w
+    total += du * du + dv * dv + reg * reg
+  }
+  total
+}
+
+// ---------------------------------------------------------------------------
+// 3. LSTM (2-layer sequence model, ADBench formulation)
+//    params layout per layer (8*H): weight(4*H) + bias(4*H), plus extra (3*H)
+// ---------------------------------------------------------------------------
+
+fn lstm_objective(params: Array[F64], seq: Array[F64], layers: Int, h_dim: Int, seq_len: Int) -> F64 {
+  let layer_stride = 8 * h_dim
+  let off_extra = layers * layer_stride
+  let mut hidden = Array.filled(layers * h_dim, 0.0)
+  let mut cell = Array.filled(layers * h_dim, 0.0)
+  let mut total_loss = 0.0
+
+  for t in 0..<(seq_len - 1) {
+    let mut inp = Array.filled(h_dim, 0.0)
+    for j in 0..<h_dim {
+      inp[j] = seq[t * h_dim + j] * params[off_extra + j]
+    }
+
+    for l in 0..<layers {
+      let base = l * layer_stride
+      let h_off = l * h_dim
+      let mut next_h = Array.filled(h_dim, 0.0)
+      for j in 0..<h_dim {
+        let fg = sigmoid(inp[j] * params[base + j] + params[base + 4 * h_dim + j])
+        let ig = sigmoid(hidden[h_off + j] * params[base + h_dim + j] + params[base + 5 * h_dim + j])
+        let og = sigmoid(inp[j] * params[base + 2 * h_dim + j] + params[base + 6 * h_dim + j])
+        let cg = (hidden[h_off + j] * params[base + 3 * h_dim + j] + params[base + 7 * h_dim + j]).tanh()
+        let nc = cell[h_off + j] * fg + ig * cg
+        let nh = og * nc.tanh()
+        cell[h_off + j] = nc
+        hidden[h_off + j] = nh
+        next_h[j] = nh
+      }
+      inp = next_h
+    }
+
+    // Output logits -> log-softmax negative log-likelihood against next step
+    let mut logits = Array.filled(h_dim, 0.0)
+    for j in 0..<h_dim {
+      logits[j] = inp[j] * params[off_extra + h_dim + j] + params[off_extra + 2 * h_dim + j]
+    }
+    let lse = logsumexp(logits)
+    for j in 0..<h_dim {
+      let target = seq[(t + 1) * h_dim + j]
+      total_loss += target * (lse - logits[j])
+    }
+  }
+  total_loss / ((seq_len - 1) * h_dim).to_f64()
+}
+
+async fn run_ad_bench(
+  name: String,
+  params: Array[F64],
+  v: Array[F64],
+  f: fn(Array[F64]) -> F64,
+  iters: Int,
+  run_hvp: Bool,
+) -> Result[Unit, String] effects { Async, Clock, Console } {
+  // Verify gradient accuracy once
+  let (val, g) = params.value_and_grad(f)?
+  let max_err = check_grad(params, g, f, 8)?
+
+  // Primal timing
+  let t0 = await Clock.monotonic_nanos()?
+  let mut acc = 0.0
+  for _ in 0..<iters {
+    acc += f(params)
+  }
+  let primal_ms = (await Clock.monotonic_nanos()? - t0).to_f64() / 1.0e6 / iters.to_f64()
+
+  // Reverse-mode gradient timing
+  let t1 = await Clock.monotonic_nanos()?
+  for _ in 0..<iters {
+    let (_, g_i) = params.value_and_grad(f)?
+    acc += g_i[0]
+  }
+  let grad_ms = (await Clock.monotonic_nanos()? - t1).to_f64() / 1.0e6 / iters.to_f64()
+  let ratio = if primal_ms > 0.0 { grad_ms / primal_ms } else { 0.0 }
+
+  let mut line = name + " (dim=" + params.len().to_string() + "): primal=" + primal_ms.to_fixed(3).unwrap() + "ms, grad=" + grad_ms.to_fixed(3).unwrap() + "ms (" + ratio.to_fixed(2).unwrap() + "x), max_fd_err=" + max_err.to_string() + ", f=" + val.to_fixed(4).unwrap()
+
+  if run_hvp {
+    let t2 = await Clock.monotonic_nanos()?
+    let hv = params.hvp(f, v)?
+    let hvp_ms = (await Clock.monotonic_nanos()? - t2).to_f64() / 1.0e6
+    line = line + ", hvp=" + hvp_ms.to_fixed(3).unwrap() + "ms (hv[0]=" + hv[0].to_fixed(4).unwrap() + ")"
+  }
+  let _ = acc
+  println(line)
+  Ok(())
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  println("ADBench Subset (Shiki Reverse AD + HVP)")
+
+  // 1. GMM: K=5 components, D=4 dimensions, N=32 observations
+  let gmm_k = 5
+  let gmm_d = 4
+  let gmm_n = 32
+  let gmm_dim = gmm_k + gmm_k * gmm_d * 2 + gmm_k * (gmm_d * (gmm_d - 1) / 2)
+  let gmm_params = make_vec(gmm_dim, 101, 0.3)
+  let gmm_v = make_vec(gmm_dim, 102, 0.5)
+  let gmm_x = make_vec(gmm_n * gmm_d, 103, 1.0)
+  await run_ad_bench(
+    "GMM (K=5, D=4, N=32)",
+    gmm_params,
+    gmm_v,
+    fn(p: Array[F64]) { gmm_objective(p, gmm_x, gmm_k, gmm_d, gmm_n) },
+    5,
+    true,
+  )?
+
+  // 2. Bundle Adjustment: 4 cameras, 12 3D points, 32 observations
+  let n_cams = 4
+  let n_pts = 12
+  let n_obs = 32
+  let ba_dim = n_cams * 11 + n_pts * 3 + n_obs
+  let mut ba_params = make_vec(ba_dim, 201, 0.2)
+  // Keep focal lengths positive and z-coordinates well away from zero
+  for c in 0..<n_cams {
+    ba_params[c * 11 + 5] = -5.0
+    ba_params[c * 11 + 6] = 1.5
+  }
+  for p_i in 0..<n_pts {
+    ba_params[n_cams * 11 + p_i * 3 + 2] = 3.0 + p_i.to_f64() * 0.1
+  }
+  let ba_v = make_vec(ba_dim, 202, 0.5)
+  let mut obs_cam = Array.filled(n_obs, 0)
+  let mut obs_pt = Array.filled(n_obs, 0)
+  for i in 0..<n_obs {
+    obs_cam[i] = i % n_cams
+    obs_pt[i] = i % n_pts
+  }
+  let obs_uv = make_vec(n_obs * 2, 203, 0.5)
+  await run_ad_bench(
+    "BA (cams=4, pts=12, obs=32)",
+    ba_params,
+    ba_v,
+    fn(p: Array[F64]) { ba_objective(p, obs_cam, obs_pt, obs_uv, n_cams, n_pts) },
+    5,
+    true,
+  )?
+
+  // 3. LSTM: 2 layers, hidden=16, seq_len=16
+  let layers = 2
+  let h_dim = 16
+  let seq_len = 16
+  let lstm_dim = layers * 8 * h_dim + 3 * h_dim
+  let lstm_params = make_vec(lstm_dim, 301, 0.4)
+  let lstm_v = make_vec(lstm_dim, 302, 0.5)
+  let lstm_seq = make_vec(seq_len * h_dim, 303, 0.5)
+  await run_ad_bench(
+    "LSTM (L=2, H=16, T=16)",
+    lstm_params,
+    lstm_v,
+    fn(p: Array[F64]) { lstm_objective(p, lstm_seq, layers, h_dim, seq_len) },
+    5,
+    false,
+  )?
+
+  Ok(())
+}

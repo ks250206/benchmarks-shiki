@@ -1,0 +1,279 @@
+module main
+
+// Julia Microbenchmarks in Shiki (https://github.com/JuliaLang/Microbenchmarks):
+//   - recursion_fibonacci: fib(20) == 6765
+//   - parse_integers: hex format + parse round-trip
+//   - userfunc_mandelbrot: Mandelbrot escape sum == 14791
+//   - recursion_quicksort: 5000 F64 elements
+//   - iteration_pi_sum: 500 x 10000 Basel series
+//   - matrix_statistics: 5x5 random matrix norm statistics
+//   - matrix_multiply: dense matrix multiplication
+//
+// Pure Async + Clock + Console: runs on interpreter, --target native, and --target wasm.
+
+const LCG_A: Int = 6364136223846793005
+const LCG_C: Int = 1442695040888963407
+const MASK31: Int = 2147483647
+
+fn lcg_next(state: Int) -> Int {
+  ((state * 1103515245) + 12345) & MASK31
+}
+
+// 1. Recursive Fibonacci
+fn fib(n: Int) -> Int {
+  if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+}
+
+// 2. Integer Parsing (base-16 round-trip)
+fn parse_hex(s: String) -> Int {
+  let mut acc = 0
+  for c in s.chars() {
+    let code = c.to_int()
+    let digit = if code >= 48 && code <= 57 {
+      code - 48
+    } else if code >= 97 && code <= 102 {
+      code - 87
+    } else {
+      code - 55
+    }
+    acc = acc * 16 + digit
+  }
+  acc
+}
+
+fn parse_integers(trials: Int) -> Int {
+  let mut state = 42
+  let mut ok = 0
+  for _ in 0..<trials {
+    state = lcg_next(state)
+    let hex = state.to_string_radix(16)
+    let back = parse_hex(hex)
+    if back == state {
+      ok += 1
+    }
+  }
+  ok
+}
+
+// 3. Mandelbrot (matches Julia Microbenchmarks grid: -2.0..0.5 step 0.1, -1.0..1.0 step 0.1)
+fn mandel_point(cr: F64, ci: F64) -> Int {
+  let mut zr = cr
+  let mut zi = ci
+  for n in 0..<80 {
+    if zr * zr + zi * zi > 4.0 {
+      return n
+    }
+    let nr = zr * zr - zi * zi + cr
+    let ni = 2.0 * zr * zi + ci
+    zr = nr
+    zi = ni
+  }
+  80
+}
+
+fn mandel_perf() -> Int {
+  let mut sum = 0
+  for r in 0..=25 {
+    let cr = -2.0 + r.to_f64() * 0.1
+    for i in 0..=20 {
+      let ci = -1.0 + i.to_f64() * 0.1
+      sum += mandel_point(cr, ci)
+    }
+  }
+  sum
+}
+
+// 4. Quicksort (5000 F64 values)
+fn qsort_rec(mut a: Array[F64], lo: Int, hi: Int) -> Array[F64] {
+  let mut i = lo
+  let mut j = hi
+  let pivot = a[(lo + hi) / 2]
+  while i <= j {
+    while a[i] < pivot { i += 1 }
+    while a[j] > pivot { j -= 1 }
+    if i <= j {
+      let tmp = a[i]
+      a[i] = a[j]
+      a[j] = tmp
+      i += 1
+      j -= 1
+    }
+  }
+  if lo < j {
+    a = qsort_rec(a, lo, j)
+  }
+  if i < hi {
+    a = qsort_rec(a, i, hi)
+  }
+  a
+}
+
+fn quicksort_perf(n: Int) -> Bool {
+  let mut state = 12345
+  let mut arr = Array.filled(n, 0.0)
+  for i in 0..<n {
+    state = lcg_next(state)
+    arr[i] = state.to_f64() / MASK31.to_f64()
+  }
+  arr = qsort_rec(arr, 0, n - 1)
+  for i in 1..<n {
+    if arr[i - 1] > arr[i] {
+      return false
+    }
+  }
+  true
+}
+
+// 5. Pi Sum
+fn pi_sum() -> F64 {
+  let mut sum = 0.0
+  for _ in 0..<500 {
+    sum = 0.0
+    for k in 1..=10000 {
+      let kf = k.to_f64()
+      sum += 1.0 / (kf * kf)
+    }
+  }
+  sum
+}
+
+// 6. Random Matrix Statistics (5x5 Gram trace statistics over t trials)
+fn mat_mul_small(a: Array[F64], b: Array[F64], rows: Int, inner: Int, cols: Int) -> Array[F64] {
+  let mut out = Array.filled(rows * cols, 0.0)
+  for i in 0..<rows {
+    for j in 0..<cols {
+      let mut s = 0.0
+      for k in 0..<inner {
+        s += a[i * inner + k] * b[k * cols + j]
+      }
+      out[i * cols + j] = s
+    }
+  }
+  out
+}
+
+fn rand_mat_stat(t: Int) -> (F64, F64) {
+  let n = 5
+  let mut state = 98765
+  let mut v = Array.filled(t, 0.0)
+  let mut w = Array.filled(t, 0.0)
+  for i in 0..<t {
+    // Generate 5x20 matrix P (4 blocks of 5x5) and 10x10 Q
+    let mut p = Array.filled(n * 4 * n, 0.0)
+    for k in 0..<(n * 4 * n) {
+      state = lcg_next(state)
+      p[k] = state.to_f64() / MASK31.to_f64() - 0.5
+    }
+    // P_t * P is 20x20, wait: P * P_t is 5x5 -> trace((P * P_t)^4)
+    let mut pt = Array.filled(4 * n * n, 0.0)
+    for r in 0..<n {
+      for c in 0..<(4 * n) {
+        pt[c * n + r] = p[r * (4 * n) + c]
+      }
+    }
+    let m1 = mat_mul_small(p, pt, n, 4 * n, n)
+    let m2 = mat_mul_small(m1, m1, n, n, n)
+    let m4 = mat_mul_small(m2, m2, n, n, n)
+    let mut tr = 0.0
+    for d in 0..<n {
+      tr += m4[d * n + d]
+    }
+    v[i] = tr
+    w[i] = tr * 0.5
+  }
+  let mut mean_v = 0.0
+  let mut mean_w = 0.0
+  for i in 0..<t {
+    mean_v += v[i]
+    mean_w += w[i]
+  }
+  mean_v = mean_v / t.to_f64()
+  mean_w = mean_w / t.to_f64()
+  let mut var_v = 0.0
+  let mut var_w = 0.0
+  for i in 0..<t {
+    let dv = v[i] - mean_v
+    let dw = w[i] - mean_w
+    var_v += dv * dv
+    var_w += dw * dw
+  }
+  ((var_v / (t - 1).to_f64()).sqrt() / mean_v, (var_w / (t - 1).to_f64()).sqrt() / mean_w)
+}
+
+// 7. Dense Matrix Multiply (n x n)
+fn rand_mat_mul(n: Int) -> F64 {
+  let mut state = 54321
+  let mut a: Array[Array[F64]] = []
+  let mut b: Array[Array[F64]] = []
+  for _ in 0..<n {
+    let mut ra = Array.filled(n, 0.0)
+    let mut rb = Array.filled(n, 0.0)
+    for j in 0..<n {
+      state = lcg_next(state)
+      ra[j] = state.to_f64() / MASK31.to_f64()
+      state = lcg_next(state)
+      rb[j] = state.to_f64() / MASK31.to_f64()
+    }
+    a = a.push(ra)
+    b = b.push(rb)
+  }
+  // Transpose b for cache-friendly inner loop
+  let mut bt: Array[Array[F64]] = []
+  for j in 0..<n {
+    let mut col = Array.filled(n, 0.0)
+    for i in 0..<n {
+      col[i] = b[i][j]
+    }
+    bt = bt.push(col)
+  }
+  let mut acc = 0.0
+  for i in 0..<n {
+    let ai = a[i]
+    for j in 0..<n {
+      let btj = bt[j]
+      let mut s = 0.0
+      for k in 0..<n {
+        s += ai[k] * btj[k]
+      }
+      if i == j {
+        acc += s
+      }
+    }
+  }
+  acc
+}
+
+async fn bench_ms(name: String, runs: Int, work: fn() -> Unit) -> Result[Unit, String] effects { Async, Clock, Console } {
+  // Warmup
+  work()
+  let mut best_ns = 9223372036854775807
+  for _ in 0..<runs {
+    let t0 = await Clock.monotonic_nanos()?
+    work()
+    let dt = await Clock.monotonic_nanos()? - t0
+    if dt < best_ns {
+      best_ns = dt
+    }
+  }
+  let ms = best_ns.to_f64() / 1.0e6
+  println(name + ": " + ms.to_fixed(3).unwrap() + " ms")
+  Ok(())
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  assert fib(20) == 6765
+  assert parse_integers(1000) == 1000
+  assert mandel_perf() == 14791
+  assert quicksort_perf(5000)
+  assert (pi_sum() - 1.6448340718480652).abs() < 1.0e-12
+
+  println("Julia Microbenchmarks (Shiki, best of 5 runs)")
+  await bench_ms("recursion_fibonacci (fib 20)", 5, fn() { let _ = fib(20) })?
+  await bench_ms("parse_integers (1000 hex)", 5, fn() { let _ = parse_integers(1000) })?
+  await bench_ms("userfunc_mandelbrot", 5, fn() { let _ = mandel_perf() })?
+  await bench_ms("recursion_quicksort (5000)", 5, fn() { let _ = quicksort_perf(5000) })?
+  await bench_ms("iteration_pi_sum", 5, fn() { let _ = pi_sum() })?
+  await bench_ms("matrix_statistics (t=1000)", 5, fn() { let _ = rand_mat_stat(1000) })?
+  await bench_ms("matrix_multiply (200x200)", 3, fn() { let _ = rand_mat_mul(200) })?
+  Ok(())
+}

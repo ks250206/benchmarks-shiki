@@ -1,0 +1,19 @@
+module main
+
+// CLBG: fasta benchmark in Shiki.
+
+import fasta_lib
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let n = 50000
+
+  let check = fasta_lib.generate_fasta(10)?
+  assert check.starts_with(">ONE Homo sapiens alu\nGGCCGGGCGCGGTGGCTCAC")
+
+  let start = await Clock.monotonic_nanos()?
+  let text = fasta_lib.generate_fasta(n)?
+  let elapsed = (await Clock.monotonic_nanos()? - start).to_f64() / 1.0e9
+
+  println("fasta(N=" + n.to_string() + "): bytes=" + text.byte_len().to_string() + ", elapsed=" + elapsed.to_fixed(4).unwrap() + " s")
+  Ok(())
+}

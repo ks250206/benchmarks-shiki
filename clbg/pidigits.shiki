@@ -1,0 +1,69 @@
+module main
+
+// CLBG: pidigits using Shiki's built-in std.exact.BigInt.
+// Uses Gibbons' unbounded spigot algorithm (Möbius linear fractional transformation).
+// Note: std.exact.BigInt has a 4096-byte cap, so N = 300 stays cleanly within bounds.
+
+import std.exact
+
+fn pidigits(limit: Int) -> Result[String, String] {
+  let mut q = exact.bigint_from_int(1)
+  let mut r = exact.bigint_from_int(0)
+  let mut t = exact.bigint_from_int(1)
+  let mut k = 1
+  let mut n = 3
+  let mut l = 3
+
+  let zero = exact.bigint_from_int(0)
+  let three = exact.bigint_from_int(3)
+  let four = exact.bigint_from_int(4)
+  let ten = exact.bigint_from_int(10)
+
+  let mut digits: Array[String] = []
+  while digits.len() < limit {
+    let q4 = q.mul(four)?
+    let lhs = q4.add(r)?.sub(t)?
+    let nt = exact.bigint_from_int(n).mul(t)?
+    if lhs.compare(nt)? < 0 {
+      digits = digits.push(n.to_string())
+      let nr = r.sub(nt)?.mul(ten)?
+      let q3 = q.mul(three)?
+      let num = q3.add(r)?.mul(ten)?
+      let next_n = num.div(t)?.to_int().unwrap() - 10 * n
+      q = q.mul(ten)?
+      r = nr
+      n = next_n
+    } else {
+      let bk = exact.bigint_from_int(k)
+      let bl = exact.bigint_from_int(l)
+      let nr = q.add(q)?.add(r)?.mul(bl)?
+      let q7k = q.mul(exact.bigint_from_int(7 * k))?
+      let nn = q7k.add(exact.bigint_from_int(2))?.add(r.mul(bl)?)?.div(t.mul(bl)?)?.to_int().unwrap()
+      q = q.mul(bk)?
+      t = t.mul(bl)?
+      l += 2
+      k += 1
+      n = nn
+      r = nr
+    }
+  }
+  let _ = zero
+  Ok(digits.join(""))
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let n = 300
+
+  // Self-test first 30 digits of pi
+  let sample = pidigits(30)?
+  assert sample == "314159265358979323846264338327"
+
+  let start = await Clock.monotonic_nanos()?
+  let out = pidigits(n)?
+  let elapsed = (await Clock.monotonic_nanos()? - start).to_f64() / 1.0e9
+
+  let tail_start = if out.len() > 20 { out.len() - 20 } else { 0 }
+  println("pidigits(" + n.to_string() + "): first10=" + out.substring(0, 10.min(out.len())).unwrap() + " ... last20=" + out.substring(tail_start, out.len()).unwrap())
+  println("elapsed: " + elapsed.to_fixed(4).unwrap() + " s")
+  Ok(())
+}
