@@ -1,0 +1,1 @@
+reverse-complement(N=50000): bytes=508411, elapsed=# s

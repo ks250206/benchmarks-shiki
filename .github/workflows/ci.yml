@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go references
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache-dependency-path: |
+            go.mod
+            techempower/go/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+      - name: go vet
+        run: |
+          go vet ./...
+          (cd techempower/go && go vet ./...)
+      - name: Outputs match Shiki (tools/expected)
+        run: python tools/compare_langs.py --impl go --check
+      - name: TechEmpower server
+        run: |
+          python techempower/seed.py "$RUNNER_TEMP/te.sqlite3"
+          (cd techempower/go && go build -o "$RUNNER_TEMP/te-go" ./server)
+          "$RUNNER_TEMP/te-go" --db "$RUNNER_TEMP/te.sqlite3" &
+          server=$!
+          for _ in $(seq 100); do curl -fs http://127.0.0.1:8080/plaintext >/dev/null && break; sleep 0.1; done
+          python techempower/bench.py --verify-only
+          kill "$server"
+
+  python:
+    name: Python references (${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest supported Python; setup-python has no 3.9 build for ubuntu-latest (26.04).
+          - { python: "3.9", os: ubuntu-24.04 }
+          - { python: "3.13", os: ubuntu-latest }
+          - { python: "pypy3.10", os: ubuntu-latest }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile
+        run: python -m compileall -q tools wasm techempower */python
+      - name: Outputs match Shiki (tools/expected)
+        run: PYTHON=python python tools/compare_langs.py --impl python --check
+      - name: TechEmpower server
+        run: |
+          python techempower/seed.py "$RUNNER_TEMP/te.sqlite3"
+          python techempower/python/server.py --db "$RUNNER_TEMP/te.sqlite3" &
+          server=$!
+          for _ in $(seq 100); do curl -fs http://127.0.0.1:8080/plaintext >/dev/null && break; sleep 0.1; done
+          python techempower/bench.py --verify-only
+          kill "$server"
+
+  shiki:
+    name: Shiki (check, test, prove, interpreter outputs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out shiki-lang (main)
+        uses: actions/checkout@v4
+        with:
+          repository: ks250206/shiki-lang
+          path: .shiki-lang
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .shiki-lang
+      - name: Build shiki
+        run: |
+          cargo build --release --locked -p shiki-cli --manifest-path .shiki-lang/Cargo.toml
+          echo "SHIKI=$GITHUB_WORKSPACE/.shiki-lang/target/release/shiki" >> "$GITHUB_ENV"
+      - name: Install Z3
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq z3
+      - name: Type-check all suites
+        run: make SHIKI="$SHIKI" check
+      - name: VerifyThis tests and proofs
+        run: |
+          make -C verifythis SHIKI="$SHIKI" test
+          make SHIKI="$SHIKI" prove
+      - name: Interpreter outputs match tools/expected
+        run: python3 tools/compare_langs.py --impl shiki-interp --check

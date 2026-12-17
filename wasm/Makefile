@@ -1,6 +1,8 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 
-.PHONY: check build build-wasm run run-interpreter run-native run-wasm compare clean
+.PHONY: check build build-wasm run run-interpreter run-native run-wasm compare clean run-go run-python
 
 check:
 	$(SHIKI) check wasm_micro.shiki
@@ -30,7 +32,14 @@ run-wasm:
 	$(SHIKI) run wasm_micro.shiki --target wasm
 
 compare:
-	SHIKI="$(SHIKI)" python3 compare_targets.py
+	SHIKI="$(SHIKI)" $(PYTHON) compare_targets.py
+
+# Reference implementations (Go / Python)
+run-go:
+	$(GO) run ./go/wasm_micro
+
+run-python:
+	$(PYTHON) python/wasm_micro.py
 
 clean:
 	rm -rf target

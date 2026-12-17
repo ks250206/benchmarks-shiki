@@ -1,9 +1,12 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 SUITES := scimark adbench verifythis 1brc clbg db-benchmark wasm techempower
 NATIVE_SUITES := scimark adbench 1brc clbg db-benchmark wasm
 WASM_SUITES := scimark adbench clbg db-benchmark wasm
+REF_SUITES := scimark adbench 1brc clbg db-benchmark wasm
 
-.PHONY: check build prove run-native run-interpreter run-wasm compare-wasm clean
+.PHONY: check build prove run-native run-interpreter run-wasm compare-wasm run-go run-python compare-langs check-ref clean
 
 check:
 	@for d in $(SUITES); do \
@@ -39,9 +42,31 @@ run-wasm:
 	done
 
 compare-wasm:
-	$(MAKE) -C wasm SHIKI="$(SHIKI)" compare
+	$(MAKE) -C wasm SHIKI="$(SHIKI)" PYTHON="$(PYTHON)" compare
+
+# Go / Python reference implementations
+run-go:
+	@for d in $(REF_SUITES); do \
+		echo "=== run-go $$d ==="; \
+		$(MAKE) -C $$d GO="$(GO)" PYTHON="$(PYTHON)" run-go || exit 1; \
+	done
+
+run-python:
+	@for d in $(REF_SUITES); do \
+		echo "=== run-python $$d ==="; \
+		$(MAKE) -C $$d PYTHON="$(PYTHON)" run-python || exit 1; \
+	done
+
+# Shiki vs Go vs Python (CPython / PyPy) timing table, with output check
+compare-langs:
+	SHIKI="$(SHIKI)" PYTHON="$(PYTHON)" $(PYTHON) tools/compare_langs.py
+
+# Check that the Go and Python references print the same results as Shiki (tools/expected)
+check-ref:
+	PYTHON="$(PYTHON)" $(PYTHON) tools/compare_langs.py --impl go,python --check
 
 clean:
 	@for d in $(SUITES); do \
 		$(MAKE) -C $$d clean; \
 	done
+	rm -rf target

@@ -1,6 +1,8 @@
 SHIKI ?= shiki
+PYTHON ?= python3
+GO ?= go
 
-.PHONY: check build run run-interpreter run-native run-wasm clean
+.PHONY: check build run run-interpreter run-native run-wasm clean run-go run-python
 
 check:
 	$(SHIKI) check scimark.shiki
@@ -30,6 +32,15 @@ run-native: build
 run-wasm:
 	$(SHIKI) run scimark.shiki --target wasm
 	$(SHIKI) run julia_micro.shiki --target wasm
+
+# Reference implementations (Go / Python)
+run-go:
+	$(GO) run ./go/scimark
+	$(GO) run ./go/julia_micro
+
+run-python:
+	$(PYTHON) python/scimark.py
+	$(PYTHON) python/julia_micro.py
 
 clean:
 	rm -rf target
