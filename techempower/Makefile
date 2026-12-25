@@ -3,7 +3,7 @@ PYTHON ?= python3
 GO ?= go
 DB ?= techempower.sqlite3
 
-.PHONY: check seed serve bench clean serve-go serve-python
+.PHONY: check seed build-native serve serve-native bench clean serve-go serve-python
 
 check:
 	$(SHIKI) check server.shiki
@@ -13,8 +13,19 @@ $(DB): seed.py
 
 seed: $(DB)
 
+target:
+	mkdir -p target
+
+build-native: target/server_shiki
+
+target/server_shiki: server.shiki | target
+	$(SHIKI) build server.shiki --target native -o $@
+
 serve: $(DB)
 	$(SHIKI) run server.shiki --policy policy.json
+
+serve-native: $(DB) target/server_shiki
+	./target/server_shiki --policy policy.json
 
 bench:
 	$(PYTHON) bench.py $(BENCH_ARGS)
@@ -27,4 +38,4 @@ serve-python: $(DB)
 	$(PYTHON) python/server.py --db $(DB)
 
 clean:
-	rm -f $(DB)
+	rm -rf $(DB) target
