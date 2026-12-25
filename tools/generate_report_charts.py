@@ -32,14 +32,18 @@ plt.rcParams.update({
 })
 
 COLORS = {
-    "shiki-interp": "#6366f1",  # indigo
-    "shiki-native": "#2563eb",  # vivid blue
-    "shiki-wasi": "#f59e0b",    # amber
-    "shiki-wasip2": "#d97706",  # dark amber
-    "shiki-wasmgc": "#ec4899",  # pink
-    "go": "#00add8",            # go cyan
-    "python": "#64748b",        # slate
-    "pypy": "#10b981",          # emerald
+    "shiki-interp": "#6366f1",     # indigo
+    "shiki-native": "#2563eb",     # vivid blue
+    "shiki-wasi": "#f59e0b",       # amber
+    "shiki-wasip2": "#d97706",     # dark amber
+    "shiki-wasmgc": "#ec4899",     # pink
+    "go": "#00add8",               # go cyan
+    "moonbit-native": "#9333ea",   # purple
+    "moonbit-wasm-gc": "#c026d3",  # fuchsia
+    "moonbit-wasm": "#f43f5e",     # rose
+    "node": "#65a30d",             # lime green (Node.js)
+    "python": "#64748b",           # slate
+    "pypy": "#10b981",             # emerald
 }
 
 LABELS = {
@@ -49,58 +53,85 @@ LABELS = {
     "shiki-wasip2": "Shiki WASI p2",
     "shiki-wasmgc": "Shiki WasmGC",
     "go": "Go 1.24",
+    "moonbit-native": "MoonBit Native",
+    "moonbit-wasm-gc": "MoonBit Wasm-GC",
+    "moonbit-wasm": "MoonBit Wasm",
+    "node": "Node.js 24",
     "python": "CPython 3.12",
     "pypy": "PyPy 7.3",
 }
 
 
 def chart_01_lang_comparison() -> None:
-    # (label, shiki_interp, shiki_native, go, cpython, pypy, higher_is_better)
+    # (label, shiki_interp, shiki_native, go, mbt_native, node, cpython, pypy, higher_is_better)
     rows = [
-        ("wasm_micro", 2.508, 0.430, 0.084, 3.819, 0.426, False),
-        ("scimark (MFLOPS)", 36.34, 148.26, 1019.26, 19.35, 422.70, True),
-        ("julia_micro", 3.408, 0.798, 0.166, 9.017, 0.500, False),
-        ("adbench", 0.946, 0.091, 0.022, 0.313, 0.445, False),
-        ("pidigits (10k)", 5.973, 15.253, 4.975, 9.327, 8.390, False),
-        ("fasta", 1.409, 0.094, 0.014, 0.233, 0.141, False),
-        ("reverse_comp", 1.533, 0.185, 0.018, 0.235, 0.164, False),
-        ("k_nucleotide", 3.250, 1.956, 0.088, 0.525, 0.313, False),
-        ("regex_redux", 1.365, 0.065, 0.294, 0.225, 0.232, False),
-        ("db-bench (1M)", 11.589, 3.677, 0.947, 6.734, 2.604, False),
-        ("1brc (100k)", 1.933, 0.315, 0.011, 0.146, 0.103, False),
-        ("1brc (1M)", 3.767, 3.171, 0.068, 1.186, 0.376, False),
+        ("wasm_micro", 2.508, 0.430, 0.084, 0.095, 0.325, 3.819, 0.426, False),
+        ("scimark (MFLOPS)", 36.34, 148.26, 1019.26, 865.66, 591.36, 19.35, 422.70, True),
+        ("julia_micro", 3.408, 0.798, 0.166, 0.059, 0.381, 9.017, 0.500, False),
+        ("adbench", 0.946, 0.091, 0.022, 0.015, 0.168, 0.313, 0.445, False),
+        ("pidigits (10k)", 5.973, 15.253, 4.975, 5.570, 16.772, 9.327, 8.390, False),
+        ("fasta", 1.409, 0.094, 0.014, 0.016, 0.120, 0.233, 0.141, False),
+        ("reverse_comp", 1.533, 0.185, 0.018, 0.023, 0.155, 0.235, 0.164, False),
+        ("k_nucleotide", 3.250, 1.956, 0.088, 0.130, 0.259, 0.525, 0.313, False),
+        ("regex_redux", 1.365, 0.065, 0.294, 1.541, 0.124, 0.225, 0.232, False),
+        ("db-bench (1M)", 11.589, 3.677, 0.947, 1.521, 1.612, 6.734, 2.604, False),
+        ("1brc (100k)", 1.933, 0.315, 0.011, 0.017, 0.117, 0.146, 0.103, False),
+        ("1brc (1M)", 3.767, 3.171, 0.068, 0.139, 0.442, 1.186, 0.376, False),
     ]
 
     names = [r[0] for r in rows]
-    impl_keys = ["shiki-interp", "shiki-native", "go", "pypy"]
+    impl_keys = ["shiki-interp", "shiki-native", "go", "moonbit-native", "node", "pypy"]
     speedups = {k: [] for k in impl_keys}
-    for _, si, sn, go, py, pp, hib in rows:
-        vals = {"shiki-interp": si, "shiki-native": sn, "go": go, "pypy": pp}
+    for _, si, sn, go, mbt, nd, py, pp, hib in rows:
+        vals = {
+            "shiki-interp": si,
+            "shiki-native": sn,
+            "go": go,
+            "moonbit-native": mbt,
+            "node": nd,
+            "pypy": pp,
+        }
         for k in impl_keys:
             sp = (vals[k] / py) if hib else (py / vals[k])
             speedups[k].append(sp)
 
-    fig, ax = plt.subplots(figsize=(13, 6.2))
+    fig, ax = plt.subplots(figsize=(15.0, 6.4))
     x = np.arange(len(names))
-    w = 0.20
+    w = 0.135
     for idx, k in enumerate(impl_keys):
-        offset = (idx - 1.5) * w
-        bars = ax.bar(x + offset, speedups[k], width=w, label=LABELS[k], color=COLORS[k], edgecolor="white", linewidth=0.5)
+        offset = (idx - 2.5) * w
+        bars = ax.bar(
+            x + offset,
+            speedups[k],
+            width=w,
+            label=LABELS[k],
+            color=COLORS[k],
+            edgecolor="white",
+            linewidth=0.4,
+        )
         if k == "shiki-native":
             for b in bars:
                 h = b.get_height()
-                ax.annotate(f"{h:.1f}x", (b.get_x() + b.get_width() / 2, h),
-                            xytext=(0, 3), textcoords="offset points", ha="center", va="bottom",
-                            fontsize=7.5, fontweight="bold", color="#1e3a8a")
+                ax.annotate(
+                    f"{h:.1f}x",
+                    (b.get_x() + b.get_width() / 2, h),
+                    xytext=(0, 3),
+                    textcoords="offset points",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.0,
+                    fontweight="bold",
+                    color="#1e3a8a",
+                )
 
     ax.axhline(1.0, color="#334155", linestyle="-", linewidth=1.3, label="CPython 3.12 baseline (1.0x)")
     ax.set_yscale("log")
-    ax.set_ylim(0.05, 150)
+    ax.set_ylim(0.05, 320)
     ax.set_ylabel("Speedup vs CPython 3.12 (log scale, higher is faster)")
-    ax.set_title("Shiki v0.10.0 vs Go / CPython / PyPy — Relative Performance (Best of 3 Runs)")
+    ax.set_title("Shiki v0.10.0 vs Go / MoonBit Native / Node.js 24 / CPython / PyPy (Best of 3 Runs)")
     ax.set_xticks(x)
-    ax.set_xticklabels(names, rotation=28, ha="right")
-    ax.legend(loc="upper right", ncol=3, frameon=True, facecolor="white")
+    ax.set_xticklabels(names, rotation=26, ha="right")
+    ax.legend(loc="upper right", ncol=4, fontsize=8.8, frameon=True, facecolor="white")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "01_lang_comparison.png", dpi=160)
     plt.close(fig)
@@ -128,7 +159,6 @@ def chart_02_wasm_targets() -> None:
     y = np.arange(len(names))
     h = 0.26
 
-    # Left: Speed relative to Native AOT (>1.0 means FASTER than Native AOT!)
     interp_rel, p1_rel, p2_rel = [], [], []
     for _, it, nt, w1, _, w2, _, hib in rows:
         interp_rel.append((it / nt) if hib else (nt / it))
@@ -144,7 +174,6 @@ def chart_02_wasm_targets() -> None:
         if r[3] is None:
             ax1.text(0.012, i, "TIMEOUT (>60s)", va="center", ha="left", fontsize=8, color="#b91c1c", fontweight="bold")
         elif r[0] == "wasm_micro":
-            # Also annotate WasmGC steady-state (0.420s -> 1.26x vs Native 0.529s)
             ax1.scatter([0.529 / 0.420], [i], color=COLORS["shiki-wasmgc"], s=60, zorder=5, label="WasmGC steady (Node 24)")
 
     ax1.set_xscale("log")
@@ -156,12 +185,10 @@ def chart_02_wasm_targets() -> None:
     ax1.set_title("Target Speed vs Native AOT (Shiki v0.10.0)")
     ax1.legend(loc="lower right", fontsize=8.5, frameon=True, facecolor="white")
 
-    # Right: Artifact sizes (KiB)
     p1_sizes = [r[4] for r in rows]
     p2_sizes = [r[6] for r in rows]
     ax2.barh(y - 0.16, p1_sizes, height=0.32, color=COLORS["shiki-wasi"], label="WASI p1 (.wasm)")
     ax2.barh(y + 0.16, p2_sizes, height=0.32, color=COLORS["shiki-wasip2"], label="WASI p2 component (.wasm)")
-    # Highlight WasmGC size for wasm_micro
     ax2.scatter([14], [0], color=COLORS["shiki-wasmgc"], s=65, zorder=5, label="WasmGC (14 KiB)")
 
     for i, sz in enumerate(p1_sizes):
@@ -188,32 +215,114 @@ def chart_03_techempower() -> None:
         "shiki-interp": [23354, 22545, 3317, 2665],
         "shiki-native": [42610, 35841, 4501, 2235],
         "go": [59558, 58903, 23023, 10450],
+        "node": [16223, 15651, 8506, 5802],
         "python": [4687, 4052, 2113, 666],
         "pypy": [8139, 9730, 6354, 2064],
     }
 
-    fig, ax = plt.subplots(figsize=(11.5, 5.2))
+    fig, ax = plt.subplots(figsize=(12.5, 5.4))
     x = np.arange(len(endpoints))
-    keys = ["shiki-interp", "shiki-native", "go", "python", "pypy"]
-    w = 0.16
+    keys = ["shiki-interp", "shiki-native", "go", "node", "python", "pypy"]
+    w = 0.135
     for idx, k in enumerate(keys):
-        offset = (idx - 2.0) * w
+        offset = (idx - 2.5) * w
         bars = ax.bar(x + offset, data[k], width=w, label=LABELS[k], color=COLORS[k], edgecolor="white")
         for b in bars:
             h = b.get_height()
             label = f"{h/1000:.1f}k" if h >= 1000 else f"{h}"
-            ax.annotate(label, (b.get_x() + b.get_width() / 2, h),
-                        xytext=(0, 3), textcoords="offset points", ha="center", va="bottom",
-                        fontsize=7.5, rotation=0)
+            ax.annotate(
+                label,
+                (b.get_x() + b.get_width() / 2, h),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=7.2,
+                rotation=0,
+            )
 
     ax.set_ylabel("Throughput (req/s, higher is better)")
-    ax.set_title("TechEmpower Web Benchmark (wrk -t4 -c32 -d5s) — Shiki v0.10.0 Native AOT Now Supported")
+    ax.set_title("TechEmpower Web Benchmark (wrk -t4 -c32 -d5s) — Shiki v0.10.0 vs Go / Node.js 24 / Python")
     ax.set_xticks(x)
     ax.set_xticklabels(endpoints, fontsize=11, fontweight="bold")
     ax.set_ylim(0, 68000)
     ax.legend(loc="upper right", ncol=3, frameon=True, facecolor="white")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "03_techempower_wrk.png", dpi=160)
+    plt.close(fig)
+
+
+def chart_06_wasm_shiki_vs_moonbit() -> None:
+    # Head-to-head Wasm comparison: Shiki WASI p1/p2 vs MoonBit wasm-gc & wasm (linear memory)
+    # (name, shiki_p1, shiki_p1_kb, mbt_gc, mbt_gc_kb, mbt_wasm, mbt_wasm_kb, higher_is_better)
+    rows = [
+        ("wasm_micro", 0.430, 61.0, 0.189, 6.7, 0.311, 8.6, False),
+        ("scimark (MFLOPS)", 202.90, 216.0, 713.31, 18.3, 494.21, 20.4, True),
+        ("julia_micro", 0.713, 137.0, 0.208, 9.6, 0.534, 12.8, False),
+        ("adbench", 0.055, 696.0, 0.072, 35.9, 0.074, 43.6, False),
+        ("fasta", 0.164, 82.0, 0.038, 8.8, 0.042, 11.2, False),
+        ("reverse_comp", 19.160, 134.0, 0.059, 10.6, 0.071, 14.1, False),
+        ("k_nucleotide", None, 157.0, 0.241, 15.3, 0.228, 19.7, False),
+        ("regex_redux", 0.260, 6145.0, 0.871, 189.6, 4.470, 167.2, False),
+        ("pidigits (10k)", None, 6142.0, 26.077, 14.0, 14.287, 20.6, False),
+        ("db-bench (1M)", 15.882, 521.0, 2.092, 28.8, 3.473, 33.2, False),
+        ("1brc (1M)", 2.260, 257.0, 13.069, 25.7, 0.530, 36.5, False),
+    ]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 6.0), gridspec_kw={"width_ratios": [1.3, 1.0]})
+
+    names = [r[0] for r in rows]
+    y = np.arange(len(names))
+    h = 0.26
+
+    # Left: Speed normalized to MoonBit wasm (linear memory) = 1.0x (>1.0x means FASTER than MoonBit wasm)
+    shiki_rel, gc_rel, wasm_rel = [], [], []
+    for _, sp1, _, mgc, _, mw, _, hib in rows:
+        wasm_rel.append(1.0)
+        gc_rel.append((mgc / mw) if hib else (mw / mgc))
+        if sp1 is None:
+            shiki_rel.append(0.0)
+        else:
+            shiki_rel.append((sp1 / mw) if hib else (mw / sp1))
+
+    ax1.barh(y - h, shiki_rel, height=h, color=COLORS["shiki-wasi"], label="Shiki WASI p1 (Wasmtime 51)")
+    ax1.barh(y, gc_rel, height=h, color=COLORS["moonbit-wasm-gc"], label="MoonBit Wasm-GC (moonrun)")
+    ax1.barh(y + h, wasm_rel, height=h, color=COLORS["moonbit-wasm"], label="MoonBit Wasm linear (1.0x ref)")
+    ax1.axvline(1.0, color="#475569", linestyle="--", linewidth=1.2)
+
+    for i, r in enumerate(rows):
+        if r[1] is None:
+            ax1.text(0.005, i - h, "TIMEOUT (>60s)", va="center", ha="left", fontsize=7.5, color="#b91c1c", fontweight="bold")
+
+    ax1.set_xscale("log")
+    ax1.set_xlim(0.003, 30.0)
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(names)
+    ax1.invert_yaxis()
+    ax1.set_xlabel("Relative Speed vs MoonBit Wasm linear (log scale, higher is faster)")
+    ax1.set_title("Wasm Runtime Speed: Shiki WASI vs MoonBit Wasm-GC / Wasm")
+    ax1.legend(loc="lower right", fontsize=8.3, frameon=True, facecolor="white")
+
+    # Right: .wasm binary sizes (KiB)
+    ax2.barh(y - h, [r[2] for r in rows], height=h, color=COLORS["shiki-wasi"], label="Shiki WASI p1 (.wasm)")
+    ax2.barh(y, [r[4] for r in rows], height=h, color=COLORS["moonbit-wasm-gc"], label="MoonBit Wasm-GC (.wasm)")
+    ax2.barh(y + h, [r[6] for r in rows], height=h, color=COLORS["moonbit-wasm"], label="MoonBit Wasm linear (.wasm)")
+    ax2.scatter([14.0], [0], color=COLORS["shiki-wasmgc"], s=55, zorder=5, label="Shiki WasmGC (14 KiB)")
+
+    for i, r in enumerate(rows):
+        ax2.text(r[4] * 1.15, i, f"{r[4]:.1f} KiB", va="center", ha="left", fontsize=7.3, color="#86198f")
+
+    ax2.set_xscale("log")
+    ax2.set_xlim(4, 20000)
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([])
+    ax2.invert_yaxis()
+    ax2.set_xlabel(".wasm Binary Size (KiB, log scale, smaller is better)")
+    ax2.set_title("Wasm Binary Size: Shiki vs MoonBit")
+    ax2.legend(loc="lower right", fontsize=8.3, frameon=True, facecolor="white")
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "06_wasm_shiki_vs_moonbit.png", dpi=160)
     plt.close(fig)
 
 
@@ -345,7 +454,8 @@ def main() -> None:
     chart_03_techempower()
     chart_04_scaling_loglog()
     chart_05_normalized_and_heatmap()
-    print("Generated 5 charts in:", FIG_DIR)
+    chart_06_wasm_shiki_vs_moonbit()
+    print("Generated 6 charts in:", FIG_DIR)
     for p in sorted(FIG_DIR.glob("*.png")):
         print(f"  {p.name} ({p.stat().st_size / 1024:.1f} KiB)")
 

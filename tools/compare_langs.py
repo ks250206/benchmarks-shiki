@@ -52,6 +52,8 @@ class Bench:
     shiki: str  # Shiki entry file in the suite directory
     go: str  # Go package path relative to the repo root
     python: str  # Python script relative to the repo root
+    node: str  # Node.js ESM script relative to the repo root
+    moonbit: str  # MoonBit package path relative to the repo root
     metric: str = "time"  # "time" or "scimark_mflops"
     args: list[str] = field(default_factory=list)
     policy: str | None = None
@@ -62,30 +64,53 @@ class Bench:
 
 
 BENCHMARKS = [
-    Bench("wasm/wasm_micro", "wasm", "wasm_micro.shiki", "./wasm/go/wasm_micro", "wasm/python/wasm_micro.py"),
-    Bench("scimark/scimark", "scimark", "scimark.shiki", "./scimark/go/scimark", "scimark/python/scimark.py",
+    Bench("wasm/wasm_micro", "wasm", "wasm_micro.shiki", "./wasm/go/wasm_micro",
+          "wasm/python/wasm_micro.py", "wasm/node/wasm_micro.mjs", "wasm/moonbit/wasm_micro"),
+    Bench("scimark/scimark", "scimark", "scimark.shiki", "./scimark/go/scimark",
+          "scimark/python/scimark.py", "scimark/node/scimark.mjs", "scimark/moonbit/scimark",
           metric="scimark_mflops"),
     Bench("scimark/julia_micro", "scimark", "julia_micro.shiki", "./scimark/go/julia_micro",
-          "scimark/python/julia_micro.py"),
-    Bench("adbench/adbench", "adbench", "adbench.shiki", "./adbench/go/adbench", "adbench/python/adbench.py"),
-    Bench("clbg/pidigits", "clbg", "pidigits.shiki", "./clbg/go/pidigits", "clbg/python/pidigits.py"),
-    Bench("clbg/fasta", "clbg", "fasta.shiki", "./clbg/go/fasta", "clbg/python/fasta.py"),
+          "scimark/python/julia_micro.py", "scimark/node/julia_micro.mjs", "scimark/moonbit/julia_micro"),
+    Bench("adbench/adbench", "adbench", "adbench.shiki", "./adbench/go/adbench",
+          "adbench/python/adbench.py", "adbench/node/adbench.mjs", "adbench/moonbit/adbench"),
+    Bench("clbg/pidigits", "clbg", "pidigits.shiki", "./clbg/go/pidigits",
+          "clbg/python/pidigits.py", "clbg/node/pidigits.mjs", "clbg/moonbit/pidigits"),
+    Bench("clbg/fasta", "clbg", "fasta.shiki", "./clbg/go/fasta",
+          "clbg/python/fasta.py", "clbg/node/fasta.mjs", "clbg/moonbit/fasta"),
     Bench("clbg/reverse_complement", "clbg", "reverse_complement.shiki", "./clbg/go/reverse_complement",
-          "clbg/python/reverse_complement.py"),
+          "clbg/python/reverse_complement.py", "clbg/node/reverse_complement.mjs",
+          "clbg/moonbit/reverse_complement"),
     Bench("clbg/k_nucleotide", "clbg", "k_nucleotide.shiki", "./clbg/go/k_nucleotide",
-          "clbg/python/k_nucleotide.py"),
-    Bench("clbg/regex_redux", "clbg", "regex_redux.shiki", "./clbg/go/regex_redux", "clbg/python/regex_redux.py"),
+          "clbg/python/k_nucleotide.py", "clbg/node/k_nucleotide.mjs", "clbg/moonbit/k_nucleotide"),
+    Bench("clbg/regex_redux", "clbg", "regex_redux.shiki", "./clbg/go/regex_redux",
+          "clbg/python/regex_redux.py", "clbg/node/regex_redux.mjs", "clbg/moonbit/regex_redux"),
     Bench("db-benchmark/db_benchmark", "db-benchmark", "db_benchmark.shiki", "./db-benchmark/go/db_benchmark",
-          "db-benchmark/python/db_benchmark.py"),
-    Bench("1brc/onebrc", "1brc", "onebrc.shiki", "./1brc/go/onebrc", "1brc/python/onebrc.py",
+          "db-benchmark/python/db_benchmark.py", "db-benchmark/node/db_benchmark.mjs",
+          "db-benchmark/moonbit/db_benchmark"),
+    Bench("1brc/onebrc", "1brc", "onebrc.shiki", "./1brc/go/onebrc",
+          "1brc/python/onebrc.py", "1brc/node/onebrc.mjs", "1brc/moonbit/onebrc",
           args=[onebrc_data(ONEBRC_ROWS), "--full"], policy="policy.json"),
 ]
 
-ALL_IMPLS = ["shiki-interp", "shiki-native", "go", "python", "pypy"]
+ALL_IMPLS = [
+    "shiki-interp",
+    "shiki-native",
+    "go",
+    "moonbit-native",
+    "moonbit-wasm-gc",
+    "moonbit-wasm",
+    "node",
+    "python",
+    "pypy",
+]
 IMPL_LABEL = {
     "shiki-interp": "Shiki interp",
     "shiki-native": "Shiki native",
     "go": "Go",
+    "moonbit-native": "MoonBit native",
+    "moonbit-wasm-gc": "MoonBit wasm-gc",
+    "moonbit-wasm": "MoonBit wasm",
+    "node": "Node.js",
     "python": "CPython",
     "pypy": "PyPy",
 }
@@ -94,7 +119,7 @@ IMPL_LABEL = {
 TIME_RE = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?=\s?(?:ms|s|MFLOPS|rows/s)\b)")
 RATIO_RE = re.compile(r"\(\d+(?:\.\d+)?x\)")
 FD_ERR_RE = re.compile(r"max_fd_err=[^,\s]+")
-IMPL_RE = re.compile(r"\((?:Shiki|Go|Python)\b[^,)]*")
+IMPL_RE = re.compile(r"\((?:Shiki|Go|Python|Node\.js|MoonBit)\b[^,)]*")
 SCIMARK_RE = re.compile(r"Composite Score:\s+([0-9.]+)\s+MFLOPS")
 
 
@@ -133,11 +158,30 @@ def available_impls(env: dict[str, str]) -> list[str]:
         found += ["shiki-interp", "shiki-native"]
     if shutil.which("go"):
         found.append("go")
+    if shutil.which(env["MOON"]):
+        found.append("moonbit-native")
+        if shutil.which(env["MOONRUN"]):
+            found += ["moonbit-wasm-gc", "moonbit-wasm"]
+    if shutil.which(env["NODE"]):
+        found.append("node")
     if shutil.which(env["PYTHON"]):
         found.append("python")
     if shutil.which(env["PYPY"]):
         found.append("pypy")
     return found
+
+
+_MOON_BUILT_TARGETS: set[str] = set()
+
+
+def _ensure_moon_target(target: str, env: dict[str, str]) -> str:
+    if target in _MOON_BUILT_TARGETS:
+        return ""
+    _, rc, _, err = run([env["MOON"], "build", "--target", target, "--release"], ROOT, 1800)
+    if rc != 0:
+        return err
+    _MOON_BUILT_TARGETS.add(target)
+    return ""
 
 
 def build(impl: str, b: Bench, env: dict[str, str]) -> tuple[list[str] | None, str]:
@@ -167,6 +211,23 @@ def build(impl: str, b: Bench, env: dict[str, str]) -> tuple[list[str] | None, s
         if rc != 0:
             return None, err
         return [str(out)] + b.args, ""
+    if impl == "moonbit-native":
+        err = _ensure_moon_target("native", env)
+        if err:
+            return None, err
+        stem = Path(b.moonbit).name
+        out = ROOT / "_build" / "native" / "release" / "build" / b.moonbit / f"{stem}.exe"
+        return [str(out)] + b.args, ""
+    if impl in ("moonbit-wasm-gc", "moonbit-wasm"):
+        target = "wasm-gc" if impl == "moonbit-wasm-gc" else "wasm"
+        err = _ensure_moon_target(target, env)
+        if err:
+            return None, err
+        stem = Path(b.moonbit).name
+        out = ROOT / "_build" / target / "release" / "build" / b.moonbit / f"{stem}.wasm"
+        return [env["MOONRUN"], str(out)] + b.args, ""
+    if impl == "node":
+        return [env["NODE"], str(ROOT / b.node)] + b.args, ""
     if impl == "python":
         return [env["PYTHON"], str(ROOT / b.python)] + b.args, ""
     if impl == "pypy":
@@ -199,6 +260,9 @@ def main() -> int:
 
     env = {
         "SHIKI": os.environ.get("SHIKI", "shiki"),
+        "NODE": os.environ.get("NODE", "node"),
+        "MOON": os.environ.get("MOON", "moon"),
+        "MOONRUN": os.environ.get("MOONRUN", "moonrun"),
         "PYTHON": os.environ.get("PYTHON", "python3"),
         "PYPY": os.environ.get("PYPY", "pypy3"),
     }

@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/bench",
+  "moonbitlang/regexp",
+  "ks250206/benchmarks-shiki/clbg/moonbit/fastalib",
+  "ks250206/benchmarks-shiki/tools/moonbit/benchutil",
+}
+
+pkgtype(kind: "executable")

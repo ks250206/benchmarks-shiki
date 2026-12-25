@@ -5,3 +5,5 @@ techempower/techempower.sqlite3
 __pycache__/
 *.pyc
 *.log
+_build/
+.mooncakes/

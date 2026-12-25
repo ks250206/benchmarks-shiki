@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/bench",
+  "moonbitlang/core/bigint",
+  "ks250206/benchmarks-shiki/tools/moonbit/benchutil",
+}
+
+pkgtype(kind: "executable")
