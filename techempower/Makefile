@@ -1,9 +1,10 @@
 SHIKI ?= shiki
 PYTHON ?= python3
 GO ?= go
+NODE ?= node
 DB ?= techempower.sqlite3
 
-.PHONY: check seed build-native serve serve-native bench clean serve-go serve-python
+.PHONY: check seed build-native serve serve-native bench clean serve-go serve-python serve-node
 
 check:
 	$(SHIKI) check server.shiki
@@ -30,9 +31,12 @@ serve-native: $(DB) target/server_shiki
 bench:
 	$(PYTHON) bench.py $(BENCH_ARGS)
 
-# Reference servers (Go / Python), same endpoints on 127.0.0.1:8080
+# Reference servers (Go / Node.js / Python), same endpoints on 127.0.0.1:8080
 serve-go: $(DB)
 	cd go && $(GO) run ./server --db $(abspath $(DB))
+
+serve-node: $(DB)
+	$(NODE) node/server.mjs --db $(DB)
 
 serve-python: $(DB)
 	$(PYTHON) python/server.py --db $(DB)
