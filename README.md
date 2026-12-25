@@ -11,19 +11,19 @@
 | 1 | [`scimark/`](scimark/) | **SciMark 2.0** + **Julia Microbenchmarks** | FFT・SOR・Monte Carlo・疎行列積・LU・数値カーネル | ○ | ○ | ○ | ○ |
 | 2 | [`adbench/`](adbench/) | **ADBench サブセット** (GMM / BA / LSTM) | 言語組み込み Reverse AD (`value_and_grad`)・HVP (`hvp`) | ○ | ○ | ○ | ○ |
 | 3 | [`verifythis/`](verifythis/) | **VerifyThis / DafnyBench** (6問) | `shiki prove` (Z3) の検証時間・契約/不変条件表現力 | ○ (`test`/`prove`) | — | — | — |
-| 4 | [`1brc/`](1brc/) | **One Billion Row Challenge (1BRC)** | `Fs.open_reader`/`Io.read` ストリーミング I/O・整数パース・`Map` 更新 | ○ | ○ | — (`Fs`) | ○ |
+| 4 | [`1brc/`](1brc/) | **One Billion Row Challenge (1BRC)** | `Fs.open_reader`/`Io.read` ストリーミング I/O・整数パース・`Map` 更新 | ○ | ○ | ○ (`--dir`) | ○ |
 | 5 | [`clbg/`](clbg/) | **CLBG 未収録5種** (`pidigits`, `fasta`, `reverse-complement`, `k-nucleotide`, `regex-redux`) | `BigInt` (`std.exact`)・`std.regex`・バイト列・`Map` 頻度集計 | ○ | ○ | ○ | ○ |
 | 6 | [`db-benchmark/`](db-benchmark/) | **H2Oai db-benchmark サブセット** | `std.data` DataFrame の GroupBy（低/高カーディナリティ・NULL）・Join・Filter | ○ | ○ | ○ | ○ |
-| 7 | [`wasm/`](wasm/) | **Wasm Direct-Path Micro + 3ターゲット比較ハーネス** | Direct 経路（ADR 0155）および全 Wasm 対応スイートの Interpreter / Native / Wasm 横断計測 | ○ | ○ | ○ | ○ |
-| 8 | [`techempower/`](techempower/) | **TechEmpower Web Framework Benchmarks 軽量版** | `std.http` / `std.web` / `std.html` + SQLite (`Sql.transaction`) の `/plaintext`, `/json`, `/db`, `/fortunes` | ○ | — (`Http`/`Db`) | — | ○ |
+| 7 | [`wasm/`](wasm/) | **Wasm Direct-Path Micro + 3ターゲット比較ハーネス** | WASI p1 / WASI p2 / WasmGC および全 Wasm 対応スイートの Interpreter / Native / Wasm 横断計測 | ○ | ○ | ○ (`p1`/`p2`/`gc`) | ○ |
+| 8 | [`techempower/`](techempower/) | **TechEmpower Web Framework Benchmarks 軽量版** | `std.http` / `std.web` / `std.html` + SQLite (`Sql.transaction`) の `/plaintext`, `/json`, `/db`, `/fortunes` | ○ | ○ (Linux) | — | ○ |
 
 ## 前提条件
 
-- `shiki` CLI（`shiki-lang` で `cargo build --release --locked`、およびネイティブ/Wasm ビルド用に `shiki runtime fetch` 実行済み）
+- `shiki` CLI（`v0.10.0` 以上：配布版 CLI、または `shiki-lang` で Stage 2 セルフホスト + `shiki-providers` / `shiki-host-providers` / `shiki_providers.wasm` ビルド済み）
 - Python 3.9 以上（データ生成・比較ツール・TechEmpower の検証/負荷テスト・Python 参照実装。参照実装は CPython と PyPy の両方で動きます）
 - Go 1.22 以上（Go 参照実装。標準ライブラリだけを使い、TechEmpower の Go 版だけが SQLite ドライバ `modernc.org/sqlite` を取得します）
 - `z3`（`verifythis/` で `shiki prove` を実行する場合）
-- 任意: Wasm の実行だけを測るランタイム。`wasmtime` CLI か、`pip install wasmtime` で入る Python パッケージ（`wasm/compare_targets.py` が自動で使います）
+- 任意: Wasmtime 51 以上（`--target wasm` / `--target wasip2` の直接出力モジュールを実行。GC・関数参照・例外を有効にして実行します）および Node.js 24 以上（`--target wasm-gc` を実行する場合）
 - 任意: `wrk` または `oha`（`techempower/bench.py` で負荷を計測する場合。どちらもないと Python 製の簡易クライアントで測りますが、クライアント側が先に頭打ちになります）
 
 ## クイックスタート
@@ -132,21 +132,22 @@ make -C db-benchmark run-go run-python
 ```
 
 ### 7. Wasm ターゲット比較 (`wasm/`)
-- `wasm_micro.shiki`: `Async` / `Clock` / `Fs` を使わない純粋カーネル（ADR 0155 の Wasm Direct 経路に乗る構成）
-- `compare_targets.py`: 全 Wasm 対応ベンチマークを Interpreter / Native AOT / Wasm で実行し Markdown 比較表を出力
-  - Wasm の列は `shiki build --target wasm` を計測の外で済ませ、実行だけを測ります。ランタイムは `wasmtime` CLI（`wasmtime compile` で事前コンパイルし `wasmtime run --allow-precompiled` を計測）、なければ `wasmtime` Python パッケージ（`run_wasm.py` がコンパイルと実行を分けて計測）を使います。どちらもないときだけ `shiki run --target wasm`（ビルドとコンパイル込み）になり、表の見出しと注記にそう表示します。`WASM_RUNNER=cli|python|shiki` で選べます。
+- `wasm_micro.shiki`: `Async` / `Clock` / `Fs` を使わない純粋カーネル（WASI p1 / WASI p2 / WasmGC すべてで動作）
+- `compare_targets.py`: 全 Wasm 対応ベンチマークを Interpreter / Native AOT / WASI p1 (`--target wasm`) / WASI p2 (`--target wasip2`) / WasmGC (`--target wasm-gc`) で実行し Markdown 比較表を出力
+  - WASI p1 / p2 は Wasmtime 51+（`-W gc=y,function-references=y,exceptions=y,max-wasm-stack=8388608 --env=SHIKI_WASI_CLOCK=1`）で事前コンパイル済みの実行時間のみを計測します。`WASM_RUNNER=cli|python|shiki` や `WASM_TIMEOUT` で調整可能です。
 ```sh
 make -C wasm SHIKI=/path/to/shiki compare
 make -C wasm run-go run-python   # wasm_micro の Go / Python 参照実装
 ```
 
 ### 8. TechEmpower 軽量版 (`techempower/`)
-`/plaintext`, `/json`, `/db`, `/fortunes`（HTML 自動エスケープ付き）を提供する HTTP サーバーと、SQLite シード・検証/負荷計測クライアントを同梱しています。
+`/plaintext`, `/json`, `/db`, `/fortunes`（HTML 自動エスケープ付き）を提供する HTTP サーバーと、SQLite シード・検証/負荷計測クライアントを同梱しています。Shiki v0.10.0 からは Linux 上で Native AOT ビルド（`serve-native`）にも対応しました。
 ```sh
 # ターミナル 1: SQLite シード & サーバー起動（どれか1つ）
-make -C techempower SHIKI=/path/to/shiki serve   # Shiki
-make -C techempower serve-go                     # Go 参照実装
-make -C techempower serve-python                 # Python 参照実装
+make -C techempower SHIKI=/path/to/shiki serve         # Shiki (Interpreter)
+make -C techempower SHIKI=/path/to/shiki serve-native  # Shiki (Native AOT, Linux)
+make -C techempower serve-go                           # Go 参照実装
+make -C techempower serve-python                       # Python 参照実装
 
 # ターミナル 2: 検証 & ベンチマーク（wrk → oha → Python クライアントの順に自動選択）
 make -C techempower bench
@@ -155,64 +156,80 @@ make -C techempower bench BENCH_ARGS="--client wrk -d 10 -c 64"
 - `bench.py` は最後に各エンドポイントの req/s をまとめて表示します。`--verify-only` で検証だけを行います。
 - Python クライアントは数千 req/s で頭打ちになり、サーバーではなくクライアントの速さを測ってしまいます。そのため使うときは警告を出します。`wrk` か `oha` を入れてください。
 
-## 実測結果サンプル
+## 実測結果サンプル（`shiki 0.10.0`）
 
-計測環境: Intel Xeon 2.1 GHz（4コア）・Linux x86-64 / `shiki 1.44.0-dev`（shiki-lang `784291f`）/ Go 1.24.7 / CPython 3.13.18 / PyPy 7.3.15（Python 3.9）/ wasmtime 39.0.1 / Z3 4.8.12。サーバーと負荷クライアントは同じマシンで動かしています。
+詳細な分析・グラフ・計算量スケール検証（$O(N)$ vs $O(N^2)$）は **[2026-12-25 ベンチマーク・スケール検証レポート](reports/2026-12-25-v0.10.0-benchmark.md)** を参照してください。
+
+計測環境: Intel Xeon 2.30 GHz（4コア）・RAM 15 GiB・Linux x86-64 / `shiki 0.10.0`（`shiki-lang` タグ `v0.10.0` / `d8ac2aa`、Stage 2 セルフホスト + Native/WASI プロバイダー）/ Go 1.24.3 / CPython 3.12.16 / PyPy 7.3.15（Python 3.9.18）/ Wasmtime 51.0.0 / Node.js 24.24.0 / Z3 4.8.12 / wrk 4.1.0。サーバーと負荷クライアントは同じマシンで動かしています。
 
 ### 言語横断比較（`make compare-langs`、3回の最良値）
 
-| Benchmark | Shiki interp | Shiki native | Go | CPython | PyPy |
+| Benchmark | Shiki interp | Shiki native | Go 1.24 | CPython 3.12 | PyPy 7.3 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 1.085s | 0.169s | 0.059s | 1.954s | 0.290s |
-| `scimark/scimark` | 62.62 MFLOPS | 456.99 MFLOPS | 1525.10 MFLOPS | 41.47 MFLOPS | 680.35 MFLOPS |
-| `scimark/julia_micro` | 1.663s | 0.152s | 0.091s | 3.270s | 0.383s |
-| `adbench/adbench` | 0.102s | 0.037s | 0.015s | 0.126s | 0.308s |
-| `clbg/pidigits`（N=10,000） | 3.893s | 3.087s | 3.056s | 6.486s | 5.149s |
-| `clbg/fasta` | 0.124s | 0.028s | 0.009s | 0.100s | 0.094s |
-| `clbg/reverse_complement` | 0.183s | 0.039s | 0.012s | 0.108s | 0.120s |
-| `clbg/k_nucleotide` | 1.527s | 0.529s | 0.047s | 0.187s | 0.227s |
-| `clbg/regex_redux` | 0.074s | 0.023s | 0.173s | 0.123s | 0.178s |
-| `db-benchmark/db_benchmark`（100万行） | 42.117s | 9.277s | 0.612s | 3.156s | 1.346s |
-| `1brc/onebrc`（10万行） | 1.495s | 0.088s | 0.008s | 0.059s | 0.072s |
-| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 14.861s | 0.833s | 0.048s | 0.421s | 0.266s |
+| `wasm/wasm_micro` | 2.508s | 0.430s | 0.084s | 3.819s | 0.426s |
+| `scimark/scimark` | 36.34 MFLOPS | 148.26 MFLOPS | 1019.26 MFLOPS | 19.35 MFLOPS | 422.70 MFLOPS |
+| `scimark/julia_micro` | 3.408s | 0.798s | 0.166s | 9.017s | 0.500s |
+| `adbench/adbench` | 0.946s | 0.091s | 0.022s | 0.313s | 0.445s |
+| `clbg/pidigits`（N=10,000） | 5.973s | 15.253s | 4.975s | 9.327s | 8.390s |
+| `clbg/fasta` | 1.409s | 0.094s | 0.014s | 0.233s | 0.141s |
+| `clbg/reverse_complement` | 1.533s | 0.185s | 0.018s | 0.235s | 0.164s |
+| `clbg/k_nucleotide` | 3.250s | 1.956s | 0.088s | 0.525s | 0.313s |
+| `clbg/regex_redux` | 1.365s | 0.065s | 0.294s | 0.225s | 0.232s |
+| `db-benchmark/db_benchmark`（100万行） | 11.589s | 3.677s | 0.947s | 6.734s | 2.604s |
+| `1brc/onebrc`（10万行） | 1.933s | 0.315s | 0.011s | 0.146s | 0.103s |
+| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 3.767s | 3.171s | 0.068s | 1.186s | 0.376s |
 
 - 時間はプロセス全体の経過時間（起動を含む、小さいほど高速）で、SciMark だけは Composite MFLOPS（大きいほど高速）です。Shiki インタプリタの時間には構文解析と型検査も含まれます。
 - すべての実装の出力が `tools/expected/` と一致しています。
-- Shiki のネイティブは、数値カーネル（wasm_micro・SciMark・Julia・ADBench）と fasta・reverse-complement・regex-redux では CPython より速く、Go と比べると 1.7〜3.3 倍の時間です（SciMark は MFLOPS が Go の約 3 分の 1）。regex-redux は Go の `regexp` が遅いため、Shiki のほうが速く出ます。
-- pidigits（N=10,000）は、ネイティブが Go の `math/big` とほぼ同じ時間で、CPython の約 2 倍の速さです。
-- 一方、`Map` と文字列を多用する集計（k-nucleotide・1BRC）と `std.data`（db-benchmark）は、ネイティブでも CPython の 1.5〜3 倍の時間がかかります（[shiki-lang#437](https://github.com/ks250206/shiki-lang/issues/437)、[#436](https://github.com/ks250206/shiki-lang/issues/436)）。
+- Shiki Native AOT は数値カーネル（`wasm_micro` 8.9x・`scimark` 7.7x・`julia_micro` 11.3x・`adbench` 3.4x）、`fasta` (2.5x)、`regex_redux` (3.5x、Go より 4.5x 高速)、および 100 万行の `db-benchmark`（`3.677s`、CPython の **1.8 倍高速**）で CPython を上回ります。
+- `pidigits`（N=10,000）は Stage 2 Native が `libshiki_providers.a` 境界越しに `std.exact.BigInt` を呼ぶため、インタプリタ（`5.973s`）より遅く出ています（`15.253s`）。`k_nucleotide` や `1brc` の `Map` / 文字列更新も引き続き最適化余地があります（[shiki-lang#437](https://github.com/ks250206/shiki-lang/issues/437)）。
 
-### 3ターゲット横断比較（`make compare-wasm`）
+### マルチターゲット横断比較（`make compare-wasm` + `1brc` WASI）
 
-| Benchmark | Interpreter | Native AOT | Wasm (wasmtime, run only) | Wasm Size |
-| :--- | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 1.092s | 0.158s | 0.306s | 1088 KiB |
-| `scimark/scimark` | 66.58 MFLOPS | 505.64 MFLOPS | 323.29 MFLOPS | 1277 KiB |
-| `scimark/julia_micro` | 1.724s | 0.157s | 0.262s | 1182 KiB |
-| `adbench/adbench` | 0.105s | 0.033s | 0.055s | 1279 KiB |
-| `clbg/pidigits` | 3.724s | 2.719s | 5.782s | 1480 KiB |
-| `clbg/fasta` | 0.127s | 0.027s | 0.055s | 1425 KiB |
-| `clbg/reverse_complement` | 0.246s | 0.053s | 0.064s | 1480 KiB |
-| `clbg/k_nucleotide` | 1.533s | 0.545s | 0.913s | 1475 KiB |
-| `clbg/regex_redux` | 0.073s | 0.025s | 0.043s | 2604 KiB |
-| `db-benchmark` | 38.806s | 8.555s | 8.418s | 2471 KiB |
+| Benchmark | Interpreter | Native AOT | WASI p1 (`wasmtime`) | p1 Size | WASI p2 (`wasmtime`) | p2 Size | WasmGC (Node 24) | GC Size |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `wasm/wasm_micro` | 2.553s | 0.529s | 0.430s | 61 KiB | 0.311s | 66 KiB | 1.285s *(steady 0.420s)* | 14 KiB |
+| `scimark/scimark` | 35.32 MFLOPS | 146.68 MFLOPS | 202.90 MFLOPS | 216 KiB | 191.49 MFLOPS | 223 KiB | N/A | - |
+| `scimark/julia_micro` | 4.598s | 0.772s | 0.713s | 137 KiB | 0.762s | 143 KiB | N/A | - |
+| `adbench/adbench` | 1.216s | 0.186s | 0.055s | 696 KiB | 0.056s | 702 KiB | N/A | - |
+| `clbg/pidigits`（10k） | 6.079s | 16.140s | TIMEOUT (>60s) | 6142 KiB | TIMEOUT (>60s) | 6149 KiB | N/A | - |
+| `clbg/fasta` | 1.386s | 0.095s | 0.164s | 82 KiB | 0.157s | 88 KiB | N/A | - |
+| `clbg/reverse_complement` | 1.501s | 0.187s | 19.160s | 134 KiB | 18.721s | 140 KiB | N/A | - |
+| `clbg/k_nucleotide` | 4.689s | 1.996s | TIMEOUT (>60s) | 157 KiB | TIMEOUT (>60s) | 163 KiB | N/A | - |
+| `clbg/regex_redux` | 1.336s | 0.065s | 0.260s | 6145 KiB | 0.273s | 6152 KiB | N/A | - |
+| `db-benchmark`（1M） | 11.393s | 3.772s | 15.882s | 521 KiB | 15.819s | 527 KiB | N/A | - |
+| `1brc/onebrc`（1M） | 3.767s | 3.171s | 2.260s | 257 KiB | 2.252s | 273 KiB | N/A | - |
 
-- Wasm は `wasmtime compile` で事前コンパイルしたモジュールの実行時間で、`shiki build --target wasm` とコンパイルは含みません。ネイティブの 1.0〜2.1 倍（SciMark は MFLOPS が約 0.64 倍）に収まります。
+- WASI p1 / p2 は Wasmtime 51.0.0（`-W gc=y,function-references=y,exceptions=y,max-wasm-stack=8388608 --env=SHIKI_WASI_CLOCK=1`）で事前コンパイル済みの実行時間のみ計測。数値・AD・1BRC では Native AOT を上回る結果が出ています。
+- 一方、`reverse_complement`（$\alpha=2.00$）と `k_nucleotide`（$\alpha=1.97$）は WASI 側で $O(N^2)$ スケーリングになり、`pidigits`（$\alpha=2.39$）も WASI リアクター経由で急激に悪化します（詳細は [2026-12-25 レポート](reports/2026-12-25-v0.10.0-benchmark.md#6-スケール検証計算量-on--on-log-n--on2-の実測比較)）。
 
 ### TechEmpower（`bench.py --client wrk`、`wrk -t4 -c32 -d5s`、単位 req/s）
 
-| Endpoint | Shiki（インタプリタ） | Go | CPython | PyPy |
-| :--- | ---: | ---: | ---: | ---: |
-| `/plaintext` | 20,000 | 132,559 | 9,873 | 15,035 |
-| `/json` | 19,280 | 135,083 | 7,150 | 16,584 |
-| `/db` | 8,039 | 58,434 | 3,020 | 13,218 |
-| `/fortunes` | 2,853 | 24,795 | 1,039 | 3,138 |
+| Endpoint | Shiki Interp | Shiki Native AOT | Go 1.24 | CPython 3.12 | PyPy 7.3 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `/plaintext` | 23,354 | **42,610** | 59,558 | 4,687 | 8,139 |
+| `/json` | 22,545 | **35,841** | 58,903 | 4,052 | 9,730 |
+| `/db` | 3,317 | **4,501** | 23,023 | 2,113 | 6,354 |
+| `/fortunes` | 2,665 | **2,235** | 10,450 | 666 | 2,064 |
 
-- Shiki のサーバーは `Http`/`Database` を使うためインタプリタでしか動きません。それでも `/plaintext`・`/json` は CPython（`http.server`）より速く、Go の約 7 分の 1 です。Go・CPython・PyPy の列は shiki-lang `4b90df0` のときの計測で、Shiki の列だけ計り直しています。
+- Shiki v0.10.0 では Linux Native AOT でサーバーが動作し、`/plaintext` は **42,610 req/s**（CPython の 9.1 倍・Go の 72%）、`/json` は **35,841 req/s**（CPython の 8.8 倍）を記録しました。
 
 ### VerifyThis（`make prove`）
 
-全6ファイル・16関数すべて `verified`（`binary_search` 0.837s / `dutch_national_flag` 0.367s / `insertion_sort` 0.131s / `max_element` 0.142s / `kadane` 0.142s / `ring_buffer` 0.162s）。
+全6ファイル・16関数すべて `verified`（`binary_search` 0.380s / `dutch_national_flag` 0.661s / `insertion_sort` 0.222s / `max_element` 0.231s / `kadane` 0.247s / `ring_buffer` 0.269s）。
+
+### スケール検証サマリー（実測べき指数 $\alpha$, $T(N) \propto N^\alpha$）
+
+| スイート（理論） | Shiki Interp | Shiki Native | Shiki WASI p1 | Go 1.24 | CPython 3.12 | PyPy 7.3 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1brc` ($O(N)$) | 0.99 ($O(N)$) | 0.91 ($O(N)$) | 1.03 ($O(N)$) | 0.98 ($O(N)$) | 1.00 ($O(N)$) | 0.72* ($O(N)$) |
+| `db-benchmark` ($O(N)$) | 0.96 ($O(N)$) | 1.01 ($O(N)$) | 0.98 ($O(N)$) | 0.92 ($O(N)$) | 1.02 ($O(N)$) | 1.00 ($O(N)$) |
+| `clbg/fasta` ($O(N)$) | 0.99 ($O(N)$) | 1.02 ($O(N)$) | 1.07 ($O(N)$) | 0.99 ($O(N)$) | 1.00 ($O(N)$) | 0.51* ($O(N)$) |
+| `clbg/reverse_complement` ($O(N)$) | 0.97 ($O(N)$) | 1.00 ($O(N)$) | **2.00 ($O(N^2)$)** | 1.00 ($O(N)$) | 1.02 ($O(N)$) | 0.97 ($O(N)$) |
+| `clbg/k_nucleotide` ($O(N \log K)$) | 1.06 ($O(N)$) | 1.02 ($O(N)$) | **1.97 ($O(N^2)$)** | 1.04 ($O(N)$) | 1.02 ($O(N)$) | 0.62* ($O(N)$) |
+| `clbg/pidigits` ($O(N^2)$) | 1.30† ($O(N^2)$) | 1.32† ($O(N^2)$) | **2.39 ($O(N^{2.4})$)** | 1.95 ($O(N^2)$) | 2.04 ($O(N^2)$) | 1.82 ($O(N^2)$) |
+
+詳細グラフとステージ別分析は [`reports/2026-12-25-v0.10.0-benchmark.md`](reports/2026-12-25-v0.10.0-benchmark.md) を参照してください。
 
 ## 制約と注意
 
@@ -222,8 +239,9 @@ make -C techempower bench BENCH_ARGS="--client wrk -d 10 -c 64"
 - **Shiki 側の既知の課題:**
   - db-benchmark を 1,000 万行にすると、Shiki は約 10 GB のメモリを使います（[shiki-lang#436](https://github.com/ks250206/shiki-lang/issues/436)）。`read_csv` の入力は 16 MiB までなので、1,000 万行の CSV は読めません。
   - `Map` は順序付きの B-tree で、ハッシュの索引がありません（[shiki-lang#437](https://github.com/ks250206/shiki-lang/issues/437)）。
-  - `std.exact` の上限近く（数十万桁以上）の `Rational` と `gcd` は、GCD が桁数の 2 乗に比例するので遅くなります（[shiki-lang#435](https://github.com/ks250206/shiki-lang/issues/435)）。pidigits は整数の演算だけなので影響しません。
-- **TechEmpower:** Shiki 版はインタプリタでしか動きません。負荷クライアントは `wrk` か `oha` を使ってください。Python の簡易クライアントでは数千 req/s で頭打ちになります。
+  - WASI（WasmGC ベース）の配列伸長・コレクション更新はインプレース最適化されないため、`reverse_complement`・`k_nucleotide` のようなループ更新は $O(N^2)$ になります。
+  - `std.exact` の上限近く（数十万桁以上）の `Rational` と `gcd` は、GCD が桁数の 2 乗に比例するので遅くなります（[shiki-lang#435](https://github.com/ks250206/shiki-lang/issues/435)）。
+- **TechEmpower:** Shiki v0.10.0 では Linux Native AOT でのビルド・実行に対応しました。負荷クライアントは `wrk` か `oha` を使ってください。Python の簡易クライアントでは数千 req/s で頭打ちになります。
 - **参照実装の位置づけ:** Go / Python 版は「同じ処理を各言語の標準ライブラリだけで素直に書いたもの」で、各言語の最速実装ではありません（CLBG の最速版のような並列化や SIMD は使っていません）。
 
 ## CI
