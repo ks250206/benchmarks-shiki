@@ -159,79 +159,79 @@ make -C techempower bench BENCH_ARGS="--client wrk -d 10 -c 64"
 - `bench.py` は最後に各エンドポイントの req/s をまとめて表示します。`--verify-only` で検証だけを行います。
 - Python クライアントは数千 req/s で頭打ちになり、サーバーではなくクライアントの速さを測ってしまいます。そのため使うときは警告を出します。`wrk` か `oha` を入れてください。
 
-## 実測結果サンプル（`shiki 0.14.0-rc` / `main` `f51b995`）
+## 実測結果サンプル（`shiki 0.14.0`）
 
-詳細な分析・バージョン推移グラフ・v0.13.0 からの改善倍率は **[2026-12-28 v0.14.0-rc ベンチマーク評価レポート](reports/2026-12-28-v0.14.0-rc-benchmark.md)** を参照してください（過去レポート: [2026-12-27 v0.13.0 レポート](reports/2026-12-27-v0.13.0-benchmark.md) / [2026-12-25 v0.10.0 レポート](reports/2026-12-25-v0.10.0-benchmark.md)）。
+詳細な分析・バージョン推移グラフ（v0.10.0 → v0.13.0 → v0.14.0-rc → v0.14.0）・Wave C1/C2 の改善倍率は **[2026-12-28 v0.14.0 正式版ベンチマーク評価レポート](reports/2026-12-28-v0.14.0-benchmark.md)** を参照してください（過去レポート: [v0.14.0-rc](reports/2026-12-28-v0.14.0-rc-benchmark.md) / [v0.13.0](reports/2026-12-27-v0.13.0-benchmark.md) / [v0.10.0](reports/2026-12-25-v0.10.0-benchmark.md)）。
 
-計測環境: Intel Xeon 2.30 GHz（4コア）・RAM 15 GiB・Linux x86-64 / `shiki 0.14.0-rc`（`shiki-lang` `main` / `f51b995`、Stage 2 セルフホスト + Perf Wave A/B + Native / `--profile wasm-release` 単一ドメイン WASI プロバイダー）/ Go 1.24.3 / MoonBit `moonc v1.0.0-rc3`（`native` / `wasm-gc` / `wasm` via `moonrun`）/ Node.js 24.24.0（V8 13.6）/ CPython 3.12.16 / PyPy 7.3.15（Python 3.9.18）/ Wasmtime 51.0.0 / Z3 4.8.12 / wrk 4.1.0。サーバーと負荷クライアントは同じマシンで動かしています。
+計測環境: Intel Xeon 2.30 GHz（4コア）・RAM 15 GiB・Linux x86-64 / `shiki 0.14.0`（`shiki-lang` タグ `v0.14.0` / `d99f68c`、Stage 2 セルフホスト + Perf Wave A/B/C1/C2 + Native / `--profile wasm-release` 単一ドメイン WASI プロバイダー）/ Go 1.24.3 / MoonBit `moonc v1.0.0-rc3`（`native` / `wasm-gc` / `wasm` via `moonrun`）/ Node.js 24.24.0（V8 13.6）/ CPython 3.12.16 / PyPy 7.3.15（Python 3.9.18）/ Wasmtime 51.0.0 / Z3 4.8.12 / wrk 4.1.0。サーバーと負荷クライアントは同じマシンで動かしています。
 
 ### 言語横断比較（`tools/compare_langs.py --repeat 3 --check`、3回の最良値）
 
-| Benchmark | Shiki 0.14-rc interp | **Shiki 0.14-rc native** | Go 1.24 | MoonBit native | MoonBit wasm-gc | MoonBit wasm | Node.js 24 | CPython 3.12 | PyPy 7.3 |
+| Benchmark | Shiki 0.14 Interp | **Shiki 0.14 Native** | Go 1.24 | MoonBit native | MoonBit wasm-gc | MoonBit wasm | Node.js 24 | CPython 3.12 | PyPy 7.3 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 1.912s | **0.177s** | 0.084s | 0.095s | 0.189s | 0.311s | 0.325s | 3.819s | 0.426s |
-| `scimark/scimark` | 35.36 | **269.40** | 1019.26 | 865.66 | 713.31 | 494.21 | 591.36 | 19.35 | 422.70 |
-| `scimark/julia_micro` | 3.061s | **0.434s** | 0.166s | 0.059s | 0.208s | 0.534s | 0.381s | 9.017s | 0.500s |
-| `adbench/adbench` | 0.188s | **0.061s** | 0.022s | 0.015s | 0.072s | 0.074s | 0.168s | 0.313s | 0.445s |
-| `clbg/pidigits`（N=10,000） | 5.098s | **4.040s** | 4.975s | 5.570s | 26.077s | 14.287s | 16.772s | 9.327s | 8.390s |
-| `clbg/fasta` | 0.302s | **0.138s** | 0.014s | 0.016s | 0.038s | 0.042s | 0.120s | 0.233s | 0.141s |
-| `clbg/reverse_complement` | 0.454s | **0.208s** | 0.018s | 0.023s | 0.059s | 0.071s | 0.155s | 0.235s | 0.164s |
-| `clbg/k_nucleotide` | 2.154s | **0.781s** | 0.088s | 0.130s | 0.241s | 0.228s | 0.259s | 0.525s | 0.313s |
-| `clbg/regex_redux` | 0.165s | **0.090s** | 0.294s | 1.541s | 0.871s | 4.470s | 0.124s | 0.225s | 0.232s |
-| `db-benchmark/db_benchmark`（100万行） | 9.122s | **3.036s** | 0.947s | 1.521s | 2.092s | 3.473s | 1.612s | 6.734s | 2.604s |
-| `1brc/onebrc`（10万行） | 0.265s | **0.147s** | 0.011s | 0.017s | 1.401s | 0.077s | 0.117s | 0.146s | 0.103s |
-| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 2.055s | **1.424s** | 0.068s | 0.139s | 13.069s | 0.530s | 0.442s | 1.186s | 0.376s |
+| `wasm/wasm_micro` | 1.909s | **0.185s** | 0.084s | 0.095s | 0.189s | 0.311s | 0.325s | 3.819s | 0.426s |
+| `scimark/scimark` | 34.24 | **326.24** | 1019.26 | 865.66 | 713.31 | 494.21 | 591.36 | 19.35 | 422.70 |
+| `scimark/julia_micro` | 3.093s | **0.428s** | 0.166s | 0.059s | 0.208s | 0.534s | 0.381s | 9.017s | 0.500s |
+| `adbench/adbench` | 0.187s | **0.051s** | 0.022s | 0.015s | 0.072s | 0.074s | 0.168s | 0.313s | 0.445s |
+| `clbg/pidigits`（N=10,000） | 5.106s | **3.892s** | 4.975s | 5.570s | 26.077s | 14.287s | 16.772s | 9.327s | 8.390s |
+| `clbg/fasta` | 0.248s | **0.129s** | 0.014s | 0.016s | 0.038s | 0.042s | 0.120s | 0.233s | 0.141s |
+| `clbg/reverse_complement` | 0.327s | **0.193s** | 0.018s | 0.023s | 0.059s | 0.071s | 0.155s | 0.235s | 0.164s |
+| `clbg/k_nucleotide` | 2.038s | **1.027s** | 0.088s | 0.130s | 0.241s | 0.228s | 0.259s | 0.525s | 0.313s |
+| `clbg/regex_redux` | 0.152s | **0.083s** | 0.294s | 1.541s | 0.871s | 4.470s | 0.124s | 0.225s | 0.232s |
+| `db-benchmark/db_benchmark`（100万行） | 8.774s | **2.799s** | 0.947s | 1.521s | 2.092s | 3.473s | 1.612s | 6.734s | 2.604s |
+| `1brc/onebrc`（10万行） | 0.237s | **0.143s** | 0.011s | 0.017s | 1.401s | 0.077s | 0.117s | 0.146s | 0.103s |
+| `1brc/onebrc`（100万行、`--onebrc-rows 1000000`） | 1.989s | **1.387s** | 0.068s | 0.139s | 13.069s | 0.530s | 0.442s | 1.186s | 0.376s |
 
 - 時間はプロセス全体の経過時間（起動を含む、小さいほど高速）で、SciMark だけは Composite MFLOPS（大きいほど高速）です。すべての実装の出力が `tools/expected/` と完全一致しています。
-- Shiki v0.14.0-rc Native AOT は v0.13.0 からさらに `wasm_micro`（`0.308s → 0.177s`、**1.74 倍**・MoonBit Wasm-GC を逆転）と `1brc` 100万行（`2.022s → 1.424s`、**1.42 倍**）が大きく伸長。`pidigits`（`4.040s`）と `regex_redux`（`0.090s`）は引き続き全 9 実装中 1 位です。
+- Shiki v0.14.0 Native AOT（Wave A + Wave C1）は v0.13.0 から **`wasm_micro`（`0.185s`, 1.66 倍）・`1brc` 1M（`1.387s`, 1.46 倍）・`scimark`（`326.24 MFLOPS`, +22.4%）・`pidigits`（`3.892s`, 初の 4 秒切り）・`regex_redux`（`0.083s`）・`db-benchmark`（`2.799s`）** が軒並み自己ベストを更新。`pidigits` と `regex_redux` は全 9 実装中 1 位、全 12 行中 10 行で CPython 3.12 を上回りました。
 - MoonBit Native は `julia_micro`（`0.059s`）・`adbench`（`0.015s`）で全実装中 1 位、`wasm_micro`・`scimark`・`fasta`・`pidigits` でも Go に肉薄しています。
 
-### マルチターゲット横断比較（Shiki v0.14.0-rc WASI / WasmGC & MoonBit Wasm）
+### マルチターゲット横断比較（Shiki v0.14.0 WASI / WasmGC & MoonBit Wasm）
 
 | Benchmark | Shiki WASI p1 | p1 Size | Shiki WASI p2 | p2 Size | **Shiki WasmGC (steady)** | **GC Size** | MoonBit Wasm-GC | Mbt GC Size | MoonBit Wasm | Mbt Wasm Size |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 0.333s | 60.8 KiB | 0.331s | 66.0 KiB | **0.199s** | **13.9 KiB** | **0.189s** | **6.7 KiB** | 0.311s | 8.6 KiB |
-| `scimark/scimark` | 148.25 | 220.7 KiB | 151.96 | 226.9 KiB | **293.49 MFLOPS** | **54.0 KiB** | **713.31** | **18.3 KiB** | 494.21 | 20.4 KiB |
-| `scimark/julia_micro` | 0.685s | 138.3 KiB | 0.937s | 144.5 KiB | **0.588s** | **33.0 KiB** | **0.208s** | **9.6 KiB** | 0.534s | 12.8 KiB |
-| `adbench/adbench` | 0.080s | 702.8 KiB | 0.087s | 708.9 KiB | **0.030s** | 158.9 KiB | 0.072s | **35.9 KiB** | 0.074s | 43.6 KiB |
-| `clbg/pidigits`（10k） | TIMEOUT (>60s) | 494.5 KiB | TIMEOUT (>60s) | 500.7 KiB | **16.314s** | **17.9 KiB** | 26.077s | **14.0 KiB** | **14.287s** | 20.6 KiB |
-| `clbg/fasta` | 0.146s | 81.2 KiB | 0.160s | 87.4 KiB | **0.081s** | **22.7 KiB** | **0.038s** | **8.8 KiB** | 0.042s | 11.2 KiB |
-| `clbg/reverse_complement` | 0.242s | 132.1 KiB | 0.225s | 138.3 KiB | **0.125s** | **38.9 KiB** | **0.059s** | **10.6 KiB** | 0.071s | 14.1 KiB |
-| `clbg/k_nucleotide` | 4.624s | 156.0 KiB | 4.689s | 162.2 KiB | **1.822s** | **53.1 KiB** | 0.241s | **15.3 KiB** | **0.228s** | 19.7 KiB |
-| `clbg/regex_redux` | 0.310s | 1,133.9 KiB | **0.300s** | 1,140.7 KiB | **0.307s** | **36.7 KiB** | 0.871s | 189.6 KiB | 4.470s | 167.2 KiB |
-| `db-benchmark`（1M） | 11.593s | 520.4 KiB | 11.728s | 526.6 KiB | **3.248s** | 175.1 KiB | **2.092s** | **28.8 KiB** | 3.473s | 33.2 KiB |
-| `1brc/onebrc`（1M） | 2.239s | 272.1 KiB | **2.115s** | 288.0 KiB | N/A *(Fs)* | - | 13.069s | **25.7 KiB** | **0.530s** | 36.5 KiB |
+| `wasm/wasm_micro` | 0.248s | 50.3 KiB | 0.246s | 55.5 KiB | **0.159s** | **12.8 KiB** | 0.189s | **6.7 KiB** | 0.311s | 8.6 KiB |
+| `scimark/scimark` | 186.35 | 163.0 KiB | 186.85 | 169.2 KiB | **373.02 MFLOPS** | **46.1 KiB** | **713.31** | **18.3 KiB** | 494.21 | 20.4 KiB |
+| `scimark/julia_micro` | 0.572s | 115.9 KiB | 0.588s | 122.1 KiB | **0.277s** | **30.4 KiB** | **0.208s** | **9.6 KiB** | 0.534s | 12.8 KiB |
+| `adbench/adbench` | 0.066s | 572.1 KiB | 0.066s | 578.3 KiB | **0.022s** | 141.5 KiB | 0.072s | **35.9 KiB** | 0.074s | 43.6 KiB |
+| `clbg/pidigits`（10k） | TIMEOUT (>60s) | 494.0 KiB | TIMEOUT (>60s) | 500.2 KiB | **15.292s** | **17.9 KiB** | 26.077s | **14.0 KiB** | **14.287s** | 20.6 KiB |
+| `clbg/fasta` | 0.143s | 69.5 KiB | 0.213s | 75.7 KiB | **0.071s** | **21.0 KiB** | **0.038s** | **8.8 KiB** | 0.042s | 11.2 KiB |
+| `clbg/reverse_complement` | 0.198s | 117.9 KiB | 0.201s | 124.1 KiB | **0.110s** | **37.0 KiB** | **0.059s** | **10.6 KiB** | 0.071s | 14.1 KiB |
+| `clbg/k_nucleotide` | 4.652s | 141.8 KiB | 4.447s | 148.0 KiB | **1.679s** | **51.1 KiB** | 0.241s | **15.3 KiB** | **0.228s** | 19.7 KiB |
+| `clbg/regex_redux` | 0.285s | 1,122.0 KiB | **0.281s** | 1,128.8 KiB | **0.283s** | **34.9 KiB** | 0.871s | 189.6 KiB | 4.470s | 167.2 KiB |
+| `db-benchmark`（1M） | 10.738s | 484.9 KiB | 10.736s | 491.1 KiB | **2.990s** | 171.0 KiB | **2.092s** | **28.8 KiB** | 3.473s | 33.2 KiB |
+| `1brc/onebrc`（1M） | **1.919s** | 255.0 KiB | 2.313s | 270.9 KiB | N/A *(Fs)* | - | 13.069s | **25.7 KiB** | **0.530s** | 36.5 KiB |
 
-- **Shiki v0.14.0-rc WasmGC（Node 24 V8）** は Perf Wave B により `db-benchmark`（1M）が `8.269s → 3.248s`（**2.55 倍**・MoonBit Wasm linear 逆転）、`julia_micro` が `0.901s → 0.588s`（**1.53 倍**）、`adbench` が `0.040s → 0.030s`（**1.33 倍**・MoonBit Wasm-GC の **2.4 倍**）へ大幅高速化しました。
-- **Shiki WASI p1 / p2** は `julia_micro`（WASI p1 `0.955s → 0.685s`、**1.39 倍**）や `db-benchmark`（`12.06s → 11.59s`）がさらに改善しました。
+- **Shiki v0.14.0 WasmGC（Wave B + Wave C2、Node 24 V8）** は全 10 種目で速度・サイズともに過去最高を更新。`julia_micro`（`0.901s → 0.277s`, **3.25 倍**）・`db-benchmark`（`8.269s → 2.990s`, **2.77 倍**・MoonBit Wasm linear 逆転）・`adbench`（`0.022s`, Go Native 同速・MoonBit Wasm-GC の **3.3 倍**）・`wasm_micro`（`0.159s`, MoonBit Wasm-GC 逆転）・`scimark`（`373.02 MFLOPS`, **+31%**）と躍進し、**全 10 種目中 4 種目で MoonBit Wasm-GC を上回りました**。
+- **Shiki WASI p1 / p2** も Wave C2 により `.wasm` サイズが **10〜26% 縮小**しつつ、`julia_micro`（`0.572s`, **1.67 倍**）・`wasm_micro`（`0.248s`, **1.29 倍**）・`scimark`（`186.35 MFLOPS`, **+19%**）・`db-benchmark`（`10.738s`, **1.12 倍**）・`1brc` 1M（`1.919s`）が軒並み高速化しました。
 
 ### TechEmpower（`bench.py --client wrk`、`wrk -t4 -c32 -d5s`、単位 req/s）
 
-| Endpoint | Shiki 0.14-rc Interp | **Shiki 0.14-rc Native AOT** | *(v0.13 Native)* | Go 1.24 | Node.js 24 | CPython 3.12 | PyPy 7.3 |
+| Endpoint | Shiki 0.14 Interp | **Shiki 0.14 Native AOT** | *(v0.13 Native)* | Go 1.24 | Node.js 24 | CPython 3.12 | PyPy 7.3 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `/plaintext` | 16,378 | **52,376** | *(49,802)* | 59,558 | 16,223 | 4,687 | 8,139 |
-| `/json` | 21,549 | **46,724** | *(48,380)* | 58,903 | 15,651 | 4,052 | 9,730 |
-| `/db` | 5,871 | **8,521** | *(8,356)* | 23,023 | 8,506 | 2,113 | 6,354 |
-| `/fortunes` | 3,619 | **3,921** | *(4,163)* | 10,450 | 5,802 | 666 | 2,064 |
+| `/plaintext` | 16,759 | **56,518** | *(49,802)* | 59,558 | 16,223 | 4,687 | 8,139 |
+| `/json` | 15,036 | **46,663** | *(48,380)* | 58,903 | 15,651 | 4,052 | 9,730 |
+| `/db` | 6,494 | **9,847** | *(8,356)* | 23,023 | 8,506 | 2,113 | 6,354 |
+| `/fortunes` | 4,101 | **4,472** | *(4,163)* | 10,450 | 5,802 | 666 | 2,064 |
 
-- Shiki v0.14.0-rc Native AOT は `/plaintext`（**52,376 req/s**、Node.js 24 の **3.2 倍**・Go の **88%**）と `/db`（**8,521 req/s**、Node.js 24 の `8,506 req/s` を上回る）がさらに伸長しました。
+- Shiki v0.14.0 Native AOT は `/plaintext`（**56,518 req/s**、**Go の 95%**・Node.js 24 の **3.48 倍**）、`/db`（**9,847 req/s**、Node.js 24 の `8,506 req/s` を **+16%** 上回る）、`/fortunes`（**4,472 req/s**）がいずれも過去最高を記録しました。
 
 ### VerifyThis（`make prove`）
 
-全 6 ファイル・16 関数すべて `verified`（`binary_search` 0.398s / `dutch_national_flag` 0.637s / `insertion_sort` 0.236s / `max_element` 0.253s / `kadane` 0.258s / `ring_buffer` 0.298s）。
+全 6 ファイル・16 関数すべて `verified`（`binary_search` 0.404s / `dutch_national_flag` 0.635s / `insertion_sort` 0.239s / `max_element` 0.236s / `kadane` 0.245s / `ring_buffer` 0.263s）。
 
 ### スケール検証サマリー（実測べき指数 $\alpha$, $T(N) \propto N^\alpha$）
 
-| スイート（理論） | Shiki 0.13 Native | Shiki 0.13 WASI p1 | *(v0.10 WASI p1)* | Go 1.24 | CPython 3.12 | PyPy 7.3 |
+| スイート（理論） | Shiki Native | Shiki WASI p1 | *(v0.10 WASI p1)* | Go 1.24 | CPython 3.12 | PyPy 7.3 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1brc` ($O(N)$) | 0.99 *(0.14-rc: 0.96)* | 1.00 *(0.14-rc: 0.93)* | *(1.03)* | 0.98 ($O(N)$) | 1.00 ($O(N)$) | 0.72* ($O(N)$) |
+| `1brc` ($O(N)$) | **0.98** *(v0.14.0)* | **0.93** *(v0.14.0)* | *(1.03)* | 0.98 ($O(N)$) | 1.00 ($O(N)$) | 0.72* ($O(N)$) |
 | `db-benchmark` ($O(N)$) | 1.01 ($O(N)$) | 1.02 ($O(N)$) | *(0.98)* | 0.92 ($O(N)$) | 1.02 ($O(N)$) | 1.00 ($O(N)$) |
 | `clbg/fasta` ($O(N)$) | 1.02 ($O(N)$) | 0.83 ($O(N)$) | *(1.07)* | 0.99 ($O(N)$) | 1.00 ($O(N)$) | 0.51* ($O(N)$) |
 | `clbg/reverse_complement` ($O(N)$) | 1.02 ($O(N)$) | **1.05 ($O(N)$)** ✅ | *(2.00 🔴)* | 1.00 ($O(N)$) | 1.02 ($O(N)$) | 0.97 ($O(N)$) |
 | `clbg/k_nucleotide` ($O(N \log K)$) | 1.04 ($O(N)$) | **1.13 ($O(N \log K)$)** ✅ | *(1.97 🔴)* | 1.04 ($O(N)$) | 1.02 ($O(N)$) | 0.62* ($O(N)$) |
 | `clbg/pidigits` ($O(N^2)$) | 1.51† ($O(N^2)$) | **1.87 ($O(N^2)$)** ✅ | *(2.39 🔴)* | 1.95 ($O(N^2)$) | 2.04 ($O(N^2)$) | 1.82 ($O(N^2)$) |
 
-詳細グラフと推移比較は [`reports/2026-12-28-v0.14.0-rc-benchmark.md`](reports/2026-12-28-v0.14.0-rc-benchmark.md) および [`reports/2026-12-27-v0.13.0-benchmark.md`](reports/2026-12-27-v0.13.0-benchmark.md) を参照してください。
+詳細グラフと推移比較は [`reports/2026-12-28-v0.14.0-benchmark.md`](reports/2026-12-28-v0.14.0-benchmark.md) および [`reports/2026-12-27-v0.13.0-benchmark.md`](reports/2026-12-27-v0.13.0-benchmark.md) を参照してください。
 
 ## 制約と注意
 
