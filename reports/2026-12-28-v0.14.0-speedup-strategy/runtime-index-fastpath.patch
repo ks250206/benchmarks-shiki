@@ -1,0 +1,38 @@
+--- a/crates/shiki-rt/c/collections.c
++++ b/crates/shiki-rt/c/collections.c
+@@ -1285,7 +1285,7 @@
+   return 1;
+ }
+ 
+-U shiki_rt_value(Context *ctx, Frame *f, const Site *s, U op) {
++static __attribute__((noinline)) U value_slow(Context *ctx, Frame *f, const Site *s, U op) {
+   // Static traps have no operands or result and also serve frameless calls.
+   if (op == 30) return report(ctx, s, (U)s->imm, (const char *)(s->ids + s->n));
+   if (f->counts) ++f->counts->opcode_count;
+@@ -2556,3 +2556,26 @@
+ oom:
+   return report(ctx, s, 7, "allocation failed");
+ }
++
++U shiki_rt_value(Context *ctx, Frame *f, const Site *s, U op) {
++  if (__builtin_expect((op == 15u || op == (15u | BORROW_VALUE) || op == 11u || op == (11u | BORROW_VALUE)) && !f->counts, 1)) {
++    Slot *r = f->slots, *out = &r[s->dst];
++    if ((op & 0xff) == 11u) {
++      Slot *source = &r[s->ids[0]];
++      *out = (op & BORROW_VALUE) ? borrow_slot(project(*source, s->imm)) : retain(f, project(*source, s->imm));
++      return 0;
++    }
++    Slot *array = &r[s->ids[0]];
++    size_t at = (size_t)r[s->ids[1]].word;
++    if (at < array->u.len && array->kind == ARRAY && compact(storage(array->owner))) {
++      const Desc *d = array->owner->desc;
++      if (d->storage != ROWS || (op & BORROW_VALUE)) {
++        Slot child = unpack_item(d, array->owner, (const char *)array->ptr + at * d->stride);
++        if (op & BORROW_VALUE) { *out = borrow_slot(child); return 0; }
++        *out = retain(f, child);
++        return 0;
++      }
++    }
++  }
++  return value_slow(ctx, f, s, op);
++}

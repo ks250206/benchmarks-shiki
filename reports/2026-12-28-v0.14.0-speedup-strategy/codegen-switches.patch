@@ -1,0 +1,41 @@
+--- a/crates/shiki-interpreter/src/native_codegen/emit/slots.rs
++++ b/crates/shiki-interpreter/src/native_codegen/emit/slots.rs
+@@ -2126,7 +2126,10 @@
+     }
+     // One budget per activation, shared across nested loops and versions.
+     let budget = s.body.b.declare_var(I32);
+-    const POLL_INTERVAL: i64 = 64;
++    // EXPERIMENT: SHIKI_EXP_POLL=0 removes polling, N changes the interval.
++    let exp_poll: Option<i64> = std::env::var("SHIKI_EXP_POLL").ok().and_then(|v| v.parse().ok());
++    #[allow(non_snake_case)]
++    let POLL_INTERVAL: i64 = exp_poll.filter(|&v| v > 0).unwrap_or(64);
+     let interval = s.body.b.ins().iconst(I32, POLL_INTERVAL);
+     s.body.b.def_var(budget, interval);
+     s.body.b.ins().jump(blocks[0], &[]);
+@@ -2462,6 +2465,16 @@
+                 }
+                 continue;
+             }
++            // EXPERIMENT: drop the inlined-call depth check (upper bound).
++            if matches!(inst.op, Op::NativeCallCheck(_)) && std::env::var_os("SHIKI_EXP_NOCHECK").is_some() {
++                let unit = s.body.b.ins().iconst(I64, 0);
++                s.define(d.id, unit);
++                if !unread.is_empty() {
++                    s.entry = None;
++                }
++                s.transfer(&[], &[], 0, unread, &[], &[])?;
++                continue;
++            }
+             let effect = match inst.op {
+                 Op::Handle(id, ..) => Some((id, 0)),
+                 Op::HandleGroup(g, ..) => Some((p.groups[g.0].first, 3)),
+@@ -3033,6 +3046,9 @@
+                     .store(MemFlagsData::new(), caller, ctx, offset);
+                 let code = s.body.enter_frame(frame);
+                 s.check(code, failure);
++            } else if polled.contains(&(bi, e.target.0)) && exp_poll == Some(0) {
++                // EXPERIMENT: no decrement and no poll, but keep the SIMD chunk budget full.
++                s.body.b.def_var(budget, interval);
+             } else if polled.contains(&(bi, e.target.0)) {
+                 let remaining = s.body.b.use_var(budget);
+                 let remaining = s.body.b.ins().iadd_imm_s(remaining, -1);
