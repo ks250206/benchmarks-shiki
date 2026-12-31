@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#0f172a" rx="12"/>
+<text x="32" y="40" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Cross-Language Comparison — Shiki v0.14.3 Native vs Go / MoonBit / Node 24 / PyPy</text>
+<text x="32" y="63" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Speedup vs CPython 3.12 = 1.0x (log scale, longer is faster). Shiki v0.14.3 beats Node 24 on 8/12 and is #1 on pidigits &amp; regex_redux.</text>
+<rect x="28" y="80" width="904" height="456" fill="#1e293b" rx="10"/>
+<rect x="160" y="94" width="12" height="12" fill="#10b981" rx="2"/>
+<text x="177" y="104" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11">Shiki v0.14.3 Native</text>
+<rect x="310" y="94" width="12" height="12" fill="#38bdf8" rx="2"/>
+<text x="327" y="104" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11">Go 1.24</text>
+<rect x="460" y="94" width="12" height="12" fill="#a78bfa" rx="2"/>
+<text x="477" y="104" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11">MoonBit Native</text>
+<rect x="610" y="94" width="12" height="12" fill="#f59e0b" rx="2"/>
+<text x="627" y="104" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11">Node.js 24</text>
+<rect x="760" y="94" width="12" height="12" fill="#f472b6" rx="2"/>
+<text x="777" y="104" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11">PyPy 7.3</text>
+<line x1="276.2" y1="120" x2="276.2" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="276.2" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">0.5x</text>
+<line x1="347.6" y1="120" x2="347.6" y2="506" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="347.6" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">1x</text>
+<line x1="419.1" y1="120" x2="419.1" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="419.1" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">2x</text>
+<line x1="513.6" y1="120" x2="513.6" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="513.6" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">5x</text>
+<line x1="585.1" y1="120" x2="585.1" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="585.1" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">10x</text>
+<line x1="679.6" y1="120" x2="679.6" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="679.6" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">25x</text>
+<line x1="751.0" y1="120" x2="751.0" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="751.0" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">50x</text>
+<line x1="822.5" y1="120" x2="822.5" y2="506" stroke="#334155" stroke-width="1"/>
+<text x="822.5" y="524" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">100x</text>
+<text x="142" y="138" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">wasm_micro</text>
+<rect x="152" y="123.0" width="511.2" height="5.4" fill="#10b981" rx="2"/>
+<text x="669.2" y="129.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">21.3x</text>
+<rect x="152" y="128.0" width="589.2" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="133.0" width="576.5" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="138.0" width="449.7" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="143.0" width="421.8" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="170" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">scimark</text>
+<rect x="152" y="155.0" width="509.0" height="5.4" fill="#10b981" rx="2"/>
+<text x="667.0" y="161.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">20.9x</text>
+<rect x="152" y="160.0" width="604.4" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="165.0" width="587.6" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="170.0" width="548.3" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="175.0" width="513.7" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="202" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">julia_micro</text>
+<rect x="152" y="187.0" width="547.3" height="5.4" fill="#10b981" rx="2"/>
+<text x="705.3" y="193.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">30.3x</text>
+<rect x="152" y="192.0" width="607.6" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="197.0" width="714.3" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="202.0" width="521.9" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="207.0" width="493.9" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="234" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">adbench</text>
+<rect x="152" y="219.0" width="398.0" height="5.4" fill="#10b981" rx="2"/>
+<text x="556.0" y="225.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">7.1x</text>
+<rect x="152" y="224.0" width="469.4" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="229.0" width="508.9" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="234.0" width="259.8" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="239.0" width="159.3" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="266" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">pidigits 10k</text>
+<rect x="152" y="251.0" width="291.6" height="5.4" fill="#10b981" rx="2"/>
+<text x="449.6" y="257.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">2.5x</text>
+<rect x="152" y="256.0" width="260.4" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="261.0" width="248.8" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="266.0" width="135.1" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="271.0" width="206.6" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="298" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">fasta</text>
+<rect x="152" y="283.0" width="358.5" height="5.4" fill="#10b981" rx="2"/>
+<text x="516.5" y="289.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">4.9x</text>
+<rect x="152" y="288.0" width="485.6" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="293.0" width="471.8" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="298.0" width="264.1" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="303.0" width="247.4" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="330" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">reverse_comp</text>
+<rect x="152" y="315.0" width="291.2" height="5.4" fill="#10b981" rx="2"/>
+<text x="449.2" y="321.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">2.5x</text>
+<rect x="152" y="320.0" width="460.6" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="325.0" width="435.3" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="330.0" width="238.5" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="335.0" width="232.7" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="362" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">k_nucleotide</text>
+<rect x="152" y="347.0" width="263.8" height="5.4" fill="#10b981" rx="2"/>
+<text x="421.8" y="353.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">1.9x</text>
+<rect x="152" y="352.0" width="379.8" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="357.0" width="339.6" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="362.0" width="268.5" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="367.0" width="249.0" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="394" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">regex_redux</text>
+<rect x="152" y="379.0" width="379.0" height="5.4" fill="#10b981" rx="2"/>
+<text x="537.0" y="385.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">5.9x</text>
+<rect x="152" y="384.0" width="168.1" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="389.0" width="3.0" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="394.0" width="257.1" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="399.0" width="192.5" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="426" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">db-bench 1M</text>
+<rect x="152" y="411.0" width="309.9" height="5.4" fill="#10b981" rx="2"/>
+<text x="467.9" y="417.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">3.0x</text>
+<rect x="152" y="416.0" width="397.9" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="421.0" width="349.1" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="426.0" width="343.1" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="431.0" width="293.6" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="458" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">1brc (100k)</text>
+<rect x="152" y="443.0" width="261.6" height="5.4" fill="#10b981" rx="2"/>
+<text x="419.6" y="449.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">1.9x</text>
+<rect x="152" y="448.0" width="462.3" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="453.0" width="417.4" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="458.0" width="218.5" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="463.0" width="231.6" height="4.2" fill="#f472b6" rx="2"/>
+<text x="142" y="490" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">1brc (1M)</text>
+<rect x="152" y="475.0" width="245.3" height="5.4" fill="#10b981" rx="2"/>
+<text x="403.3" y="481.5" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">1.6x</text>
+<rect x="152" y="480.0" width="490.4" height="4.2" fill="#38bdf8" rx="2"/>
+<rect x="152" y="485.0" width="416.7" height="4.2" fill="#a78bfa" rx="2"/>
+<rect x="152" y="490.0" width="297.4" height="4.2" fill="#f59e0b" rx="2"/>
+<rect x="152" y="495.0" width="314.1" height="4.2" fill="#f472b6" rx="2"/>
+</svg>

@@ -126,10 +126,24 @@
       </div>
 
       <div class="figure-grid">
+        <figure class="figure-card full">
+          <img src="./reports/figures/2026-12-31-v0.14.3/00_bouncing_balls_race_v0143.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.14.3" />
+          <figcaption class="figure-cap">
+            <span>13 言語 Native / Wasm 総合スピードレース（Shiki v0.14.3: Native 1.25× / WasmGC 1.84× / WASI 2.36×）</span>
+            <a href="#langbench" data-jump="langbench">詳細へ</a>
+          </figcaption>
+        </figure>
         <figure class="figure-card">
           <img src="./reports/figures/2026-12-31-v0.14.3/01_core_v0142_vs_v0143.svg" alt="Shiki v0.14.3 Core 8 Suites Speedup vs v0.14.2" loading="lazy" />
           <figcaption class="figure-cap">
             <span>主要 8 スイート v0.14.2 → v0.14.3 改善倍率（12/12 更新）</span>
+            <a href="#core" data-jump="core">詳細へ</a>
+          </figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.3/04_version_progression_v0143.svg" alt="Shiki Native AOT Progression v0.10.0 to v0.14.3" loading="lazy" />
+          <figcaption class="figure-cap">
+            <span>主要スイート長期バージョン推移（v0.10.0 → v0.14.3）</span>
             <a href="#core" data-jump="core">詳細へ</a>
           </figcaption>
         </figure>
@@ -144,13 +158,6 @@
           <img src="./reports/figures/2026-12-31-v0.14.3/03_langbench_v0142_vs_v0143.svg" alt="lang-bench v0.14.2 vs v0.14.3 Same VM" loading="lazy" />
           <figcaption class="figure-cap">
             <span>lang-bench 同一 VM v0.14.2 → v0.14.3（WASI -63.7%）</span>
-            <a href="#langbench" data-jump="langbench">詳細へ</a>
-          </figcaption>
-        </figure>
-        <figure class="figure-card">
-          <img src="./lang-bench/reports/figures/00_bouncing_balls_race.gif" alt="13-Language Bouncing Balls Speed Race" loading="lazy" />
-          <figcaption class="figure-cap">
-            <span>13 言語 Native / Wasm 総合スピードレース（lang-bench）</span>
             <a href="#langbench" data-jump="langbench">詳細へ</a>
           </figcaption>
         </figure>
@@ -198,20 +205,24 @@
       </div>
 
       <div class="section-header">
-        <h2>v0.14.3 &amp; 推移グラフ</h2>
+        <h2>v0.14.3 推移・比較グラフ</h2>
       </div>
       <div class="figure-grid">
-        <figure class="figure-card full">
+        <figure class="figure-card">
           <img src="./reports/figures/2026-12-31-v0.14.3/01_core_v0142_vs_v0143.svg" alt="v0.14.2 vs v0.14.3 Core 8 Suites" loading="lazy" />
           <figcaption class="figure-cap"><span>v0.14.2 → v0.14.3 改善倍率 &amp; WASI / TechEmpower ハイライト</span></figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2026-12-31-v0.14.2/02_version_progression.png" alt="Shiki v0.10.0 to v0.14.2 progression" loading="lazy" />
-          <figcaption class="figure-cap"><span>長期バージョン推移（v0.10.0 → v0.14.2）</span></figcaption>
+          <img src="./reports/figures/2026-12-31-v0.14.3/04_version_progression_v0143.svg" alt="Shiki v0.10.0 to v0.14.3 progression" loading="lazy" />
+          <figcaption class="figure-cap"><span>長期バージョン推移（v0.10.0 → v0.14.3）</span></figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2026-12-31-v0.14.2/03_lang_comparison_v0142.png" alt="Cross-language comparison" loading="lazy" />
-          <figcaption class="figure-cap"><span>他言語比較（v0.14.2 参照グラフ）</span></figcaption>
+          <img src="./reports/figures/2026-12-31-v0.14.3/05_lang_comparison_v0143.svg" alt="Cross-language comparison v0.14.3" loading="lazy" />
+          <figcaption class="figure-cap"><span>他言語比較（Shiki v0.14.3 Native vs Go / MoonBit / Node 24 / PyPy）</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.3/06_wasm_and_techempower_v0143.svg" alt="WASI Size Reduction and TechEmpower v0.14.3" loading="lazy" />
+          <figcaption class="figure-cap"><span>WASI サイズ縮小（-48%〜-78%）&amp; TechEmpower v0.14.3</span></figcaption>
         </figure>
       </div>
     </div>
@@ -358,20 +369,20 @@
       </div>
       <div class="figure-grid">
         <figure class="figure-card full">
-          <img src="./lang-bench/reports/figures/00_bouncing_balls_race.gif" alt="13-Language Bouncing Balls Speed Race" loading="lazy" />
-          <figcaption class="figure-cap"><span>総合スピードレース GIF（バウンド速度 ＝ 相対スループット 1/GeoMean）</span></figcaption>
+          <img src="./reports/figures/2026-12-31-v0.14.3/00_bouncing_balls_race_v0143.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.14.3" />
+          <figcaption class="figure-cap"><span>総合スピードレース GIF（Shiki v0.14.3 反映・バウンド速度 ＝ 相対スループット 1/GeoMean）</span></figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./lang-bench/reports/figures/01_overview_speed.png" alt="13-language overview speed" loading="lazy" />
-          <figcaption class="figure-cap"><span>13 言語 Native &amp; WebAssembly 総合速度</span></figcaption>
+          <img src="./reports/figures/2026-12-31-v0.14.3/07_langbench_13lang_v0143.svg" alt="13-language overview speed v0.14.3" loading="lazy" />
+          <figcaption class="figure-cap"><span>13 言語 Native &amp; WebAssembly 総合速度（Shiki v0.14.3）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./lang-bench/reports/figures/02_per_workload_native_vs_wasm.png" alt="Per workload Native vs WASM" loading="lazy" />
-          <figcaption class="figure-cap"><span>5 種目別 Native vs WebAssembly</span></figcaption>
+          <figcaption class="figure-cap"><span>5 種目別 Native vs WebAssembly（Xeon 8581C ベースライン）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./lang-bench/reports/figures/03_binary_and_wasm_sizes.png" alt="Binary and WASM sizes" loading="lazy" />
-          <figcaption class="figure-cap"><span>バイナリ / WASM サイズ比較</span></figcaption>
+          <figcaption class="figure-cap"><span>バイナリ / WASM サイズ比較（v0.14.3 で Shiki WASI はさらに -63.7% → 34.3 KB）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./lang-bench/reports/figures/04_scaling_loglog.png" alt="Scaling log-log" loading="lazy" />
