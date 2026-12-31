@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500">
+<style>
+  .bg { fill: #ffffff; }
+  .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+  .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e293b; }
+  .lbl-b { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .val { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .track { fill: #f1f5f9; }
+</style>
+<rect class="bg" width="840" height="500" rx="8"/>
+<text x="20" y="30" class="title">Shiki v0.14.0 -> v0.14.2: Top Speedups & Regressions (run.js, log scale)</text>
+<text x="20" y="50" class="sub">Green = faster in v0.14.2 (e.g. CSV::Parse 10.99x) | Red = slower in v0.14.2 (BinaryHeap.min_by_key AStar tasks)</text>
+<line x1="352.5" y1="66" x2="352.5" y2="464" class="grid"/>
+<line x1="485.0" y1="66" x2="485.0" y2="464" class="grid"/>
+<line x1="617.5" y1="66" x2="617.5" y2="464" class="grid"/>
+<line x1="750.0" y1="66" x2="750.0" y2="464" class="grid"/>
+<text x="208" y="90" text-anchor="end" class="lbl-b">CSV::Parse</text>
+<rect x="220" y="78" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="78" width="511.2" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="90" class="val">10.99x</text>
+<text x="208" y="120" text-anchor="end" class="lbl-b">Json::ParseDom</text>
+<rect x="220" y="108" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="108" width="316.3" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="120" class="val">4.41x</text>
+<text x="208" y="150" text-anchor="end" class="lbl-b">Matmul::Single</text>
+<rect x="220" y="138" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="138" width="99.6" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="150" class="val">1.60x</text>
+<text x="208" y="180" text-anchor="end" class="lbl-b">Matmul::T8</text>
+<rect x="220" y="168" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="168" width="85.9" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="180" class="val">1.50x</text>
+<text x="208" y="210" text-anchor="end" class="lbl-b">Calculator::Interpreter</text>
+<rect x="220" y="198" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="198" width="84.1" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="210" class="val">1.48x</text>
+<text x="208" y="240" text-anchor="end" class="lbl-b">Matmul::T16</text>
+<rect x="220" y="228" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="228" width="81.1" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="240" class="val">1.46x</text>
+<text x="208" y="270" text-anchor="end" class="lbl-b">Matmul::T4</text>
+<rect x="220" y="258" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="258" width="79.4" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="270" class="val">1.45x</text>
+<text x="208" y="300" text-anchor="end" class="lbl">Compress::ArithDecode</text>
+<rect x="220" y="288" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="288" width="63.6" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="300" class="val">1.35x</text>
+<text x="208" y="330" text-anchor="end" class="lbl-b">Graph::AStar (slower)</text>
+<rect x="220" y="318" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="318" width="326.2" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="330" class="val">4.62x slow</text>
+<text x="208" y="360" text-anchor="end" class="lbl-b">Maze::AStar (slower)</text>
+<rect x="220" y="348" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="348" width="206.0" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="360" class="val">2.63x slow</text>
+<text x="208" y="390" text-anchor="end" class="lbl">Base64::Encode (slower)</text>
+<rect x="220" y="378" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="378" width="44.7" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="390" class="val">1.23x slow</text>
+<text x="208" y="420" text-anchor="end" class="lbl">Etc::GameOfLife (slower)</text>
+<rect x="220" y="408" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="408" width="27.5" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="420" class="val">1.14x slow</text>
+<text x="208" y="450" text-anchor="end" class="lbl">Template::Parse (slower)</text>
+<rect x="220" y="438" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="438" width="22.6" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="450" class="val">1.11x slow</text>
+</svg>
