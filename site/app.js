@@ -84,28 +84,29 @@
     `).join("");
   }
 
-  // --- 1. Core 8 suites (v0.14.2) tables ---
+  // --- 1. Core 8 suites (v0.14.3) tables ---
   const CORE_LANGS = [
-    ["wasm/wasm_micro", "1.842s", "0.182s", "0.084s", "0.095s", "0.189s", "0.325s", "3.819s", "0.426s", true],
-    ["scimark/scimark (MFLOPS)", "36.30", "332.67", "1019.26", "865.66", "713.31", "591.36", "19.35", "422.70", false],
-    ["scimark/julia_micro", "2.843s", "0.346s", "0.166s", "0.059s", "0.208s", "0.381s", "9.017s", "0.500s", true],
-    ["adbench/adbench", "0.192s", "0.050s", "0.022s", "0.015s", "0.072s", "0.168s", "0.313s", "0.445s", true],
-    ["clbg/pidigits (N=10,000)", "5.154s", "3.859s", "4.975s", "5.570s", "26.077s", "16.772s", "9.327s", "8.390s", true],
-    ["clbg/fasta", "0.237s", "0.054s", "0.014s", "0.016s", "0.038s", "0.120s", "0.233s", "0.141s", true],
-    ["clbg/reverse_complement", "0.317s", "0.109s", "0.018s", "0.023s", "0.059s", "0.155s", "0.235s", "0.164s", true],
-    ["clbg/k_nucleotide", "1.993s", "0.728s", "0.088s", "0.130s", "0.241s", "0.259s", "0.525s", "0.313s", false],
-    ["clbg/regex_redux", "0.151s", "0.042s", "0.294s", "1.541s", "0.871s", "0.124s", "0.225s", "0.232s", true],
-    ["db-benchmark (1M rows)", "8.567s", "3.103s", "0.947s", "1.521s", "2.092s", "1.612s", "6.734s", "2.604s", false],
-    ["1brc (100k rows)", "0.223s", "0.138s", "0.011s", "0.017s", "1.401s", "0.117s", "0.146s", "0.103s", false],
-    ["1brc (1M rows)", "1.937s", "1.364s", "0.068s", "0.139s", "13.069s", "0.442s", "1.186s", "0.376s", false],
+    ["wasm/wasm_micro", "0.182s", "0.179s", "1.02×", "0.084s", "0.095s", "0.189s", "0.325s", "3.819s", "0.426s", true],
+    ["scimark/scimark (MFLOPS)", "332.67", "404.06", "1.21×", "1019.26", "865.66", "713.31", "591.36", "19.35", "422.70", false],
+    ["scimark/julia_micro", "0.346s", "0.298s", "1.16×", "0.166s", "0.059s", "0.208s", "0.381s", "9.017s", "0.500s", true],
+    ["adbench/adbench", "0.050s", "0.044s", "1.14×", "0.022s", "0.015s", "0.072s", "0.168s", "0.313s", "0.445s", true],
+    ["clbg/pidigits (N=10,000)", "3.859s", "3.676s", "1.05×", "4.975s", "5.570s", "26.077s", "16.772s", "9.327s", "8.390s", true],
+    ["clbg/fasta", "0.054s", "0.048s", "1.13×", "0.014s", "0.016s", "0.038s", "0.120s", "0.233s", "0.141s", true],
+    ["clbg/reverse_complement", "0.109s", "0.093s", "1.17×", "0.018s", "0.023s", "0.059s", "0.155s", "0.235s", "0.164s", true],
+    ["clbg/k_nucleotide", "0.728s", "0.271s", "2.69×", "0.088s", "0.130s", "0.241s", "0.259s", "0.525s", "0.313s", false],
+    ["clbg/regex_redux", "0.042s", "0.038s", "1.11×", "0.294s", "1.541s", "0.871s", "0.124s", "0.225s", "0.232s", true],
+    ["db-benchmark (1M rows)", "3.103s", "2.224s", "1.40×", "0.947s", "1.521s", "2.092s", "1.612s", "6.734s", "2.604s", false],
+    ["1brc (100k rows)", "0.138s", "0.077s", "1.79×", "0.011s", "0.017s", "1.401s", "0.117s", "0.146s", "0.103s", true],
+    ["1brc (1M rows)", "1.364s", "0.733s", "1.86×", "0.068s", "0.139s", "13.069s", "0.442s", "1.186s", "0.376s", false],
   ];
 
   document.getElementById("core-lang-table").innerHTML = `
     <thead>
       <tr>
         <th>Benchmark</th>
-        <th class="num">Shiki Interp</th>
-        <th class="num">Shiki Native</th>
+        <th class="num">v0.14.2 Nat</th>
+        <th class="num">v0.14.3 Nat</th>
+        <th class="num">.2→.3</th>
         <th class="num">Go 1.24</th>
         <th class="num">MoonBit Nat</th>
         <th class="num">MoonBit GC</th>
@@ -119,25 +120,26 @@
         <tr>
           <td><code>${r[0]}</code></td>
           <td class="num">${r[1]}</td>
-          <td class="num">${r[9] ? `<span class="tag-good">${r[2]}</span>` : `<strong>${r[2]}</strong>`}</td>
-          <td class="num">${r[3]}</td>
+          <td class="num">${r[10] ? `<span class="tag-good">${r[2]}</span>` : `<strong>${r[2]}</strong>`}</td>
+          <td class="num"><span class="tag-good">${r[3]}</span></td>
           <td class="num">${r[4]}</td>
           <td class="num">${r[5]}</td>
           <td class="num">${r[6]}</td>
           <td class="num">${r[7]}</td>
           <td class="num">${r[8]}</td>
+          <td class="num">${r[9]}</td>
         </tr>
       `).join("")}
     </tbody>`;
 
   const CORE_TE = [
-    ["/plaintext", "44,449", "57,500", "59,558", "16,223", "8,139"],
-    ["/json", "50,554", "49,800", "58,903", "15,651", "9,730"],
-    ["/db", "9,527", "9,599", "23,023", "8,506", "6,354"],
-    ["/fortunes", "5,677", "5,859", "10,450", "5,802", "2,064"],
+    ["/plaintext", "57,500", "52,165", "16,551", "59,558", "16,223"],
+    ["/json", "49,800", "51,009", "15,840", "58,903", "15,651"],
+    ["/db", "9,599", "10,108", "6,494", "23,023", "8,506"],
+    ["/fortunes", "5,859", "5,860", "4,182", "10,450", "5,802"],
   ];
   document.getElementById("core-te-table").innerHTML = `
-    <thead><tr><th>Endpoint</th><th class="num">Shiki Interp</th><th class="num">Shiki Native</th><th class="num">Go 1.24</th><th class="num">Node 24</th><th class="num">PyPy 7.3</th></tr></thead>
+    <thead><tr><th>Endpoint</th><th class="num">v0.14.2 Nat</th><th class="num">v0.14.3 Nat</th><th class="num">v0.14.3 run</th><th class="num">Go 1.24</th><th class="num">Node 24</th></tr></thead>
     <tbody>
       ${CORE_TE.map(r => `
         <tr>
@@ -152,42 +154,44 @@
     </tbody>`;
 
   const CORE_VT = [
-    ["binary_search", "0.539s", "verified"],
-    ["dutch_national_flag", "0.894s", "verified"],
-    ["insertion_sort", "0.384s", "verified"],
-    ["max_element", "0.373s", "verified"],
-    ["kadane", "0.440s", "verified"],
-    ["ring_buffer", "0.476s", "verified"],
+    ["binary_search", "0.539s", "0.425s", "1.27×", "verified"],
+    ["dutch_national_flag", "0.894s", "0.741s", "1.21×", "verified"],
+    ["insertion_sort", "0.384s", "0.321s", "1.20×", "verified"],
+    ["max_element", "0.373s", "0.311s", "1.20×", "verified"],
+    ["kadane", "0.440s", "0.324s", "1.36×", "verified"],
+    ["ring_buffer", "0.476s", "0.365s", "1.30×", "verified"],
   ];
   document.getElementById("core-vt-table").innerHTML = `
-    <thead><tr><th>課題</th><th class="num">v0.14.2 Stage 2</th><th class="num">結果</th></tr></thead>
+    <thead><tr><th>課題</th><th class="num">v0.14.2</th><th class="num">v0.14.3</th><th class="num">倍率</th><th class="num">結果</th></tr></thead>
     <tbody>
       ${CORE_VT.map(r => `
         <tr>
           <td><code>${r[0]}</code></td>
-          <td class="num"><strong>${r[1]}</strong></td>
-          <td class="num"><span class="tag-good">${r[2]}</span></td>
+          <td class="num">${r[1]}</td>
+          <td class="num"><strong>${r[2]}</strong></td>
+          <td class="num">${r[3]}</td>
+          <td class="num"><span class="tag-good">${r[4]}</span></td>
         </tr>
       `).join("")}
     </tbody>`;
 
   const CORE_WASM = [
-    ["wasm/wasm_micro", "0.204s", "51.6 KiB", "0.197s", "56.8 KiB", "0.134s", "13.7 KiB", "0.189s", "6.7 KiB"],
-    ["scimark/scimark", "222.32", "162.6 KiB", "216.88", "168.8 KiB", "425.89", "45.8 KiB", "713.31", "18.3 KiB"],
-    ["scimark/julia_micro", "0.513s", "117.1 KiB", "0.504s", "123.3 KiB", "0.261s", "31.2 KiB", "0.208s", "9.6 KiB"],
-    ["adbench/adbench", "0.058s", "571.6 KiB", "0.056s", "577.7 KiB", "0.021s", "141.0 KiB", "0.072s", "35.9 KiB"],
-    ["clbg/pidigits (10k)", ">60s", "505.9 KiB", ">60s", "512.1 KiB", "15.624s", "18.3 KiB", "26.077s", "14.0 KiB"],
-    ["clbg/fasta", "0.056s", "69.4 KiB", "0.054s", "75.6 KiB", "0.023s", "20.9 KiB", "0.038s", "8.8 KiB"],
-    ["clbg/reverse_complement", "0.106s", "119.4 KiB", "0.131s", "125.6 KiB", "0.059s", "38.1 KiB", "0.059s", "10.6 KiB"],
-    ["clbg/k_nucleotide", "4.528s", "143.3 KiB", "4.379s", "149.5 KiB", "1.686s", "52.2 KiB", "0.241s", "15.3 KiB"],
-    ["clbg/regex_redux", "0.219s", "1,132 KiB", "0.232s", "1,139 KiB", "0.241s", "38.2 KiB", "0.871s", "189.6 KiB"],
-    ["db-benchmark (1M)", "10.912s", "504.3 KiB", "10.795s", "510.5 KiB", "2.997s", "178.3 KiB", "2.092s", "28.8 KiB"],
+    ["wasm/wasm_micro", "0.177s", "23.0 KiB (-55%)", "0.184s", "29.0 KiB", "0.161s", "12.7 KiB", "0.189s", "6.7 KiB"],
+    ["scimark/scimark", "237.21", "61.0 KiB (-62%)", "227.03", "67.0 KiB", "410.53", "38.4 KiB", "713.31", "18.3 KiB"],
+    ["scimark/julia_micro", "0.509s", "47.0 KiB (-60%)", "0.498s", "53.0 KiB", "0.287s", "28.0 KiB", "0.208s", "9.6 KiB"],
+    ["adbench/adbench", "0.048s", "125.0 KiB (-78%)", "0.052s", "131.0 KiB", "0.028s", "99.7 KiB", "0.072s", "35.9 KiB"],
+    ["clbg/pidigits (10k)", "9.581s", "480.0 KiB (-5%)", "9.847s", "486.0 KiB", "7.388s", "14.4 KiB", "26.077s", "14.0 KiB"],
+    ["clbg/fasta", "0.034s", "27.0 KiB (-61%)", "0.039s", "33.0 KiB", "0.021s", "17.0 KiB", "0.038s", "8.8 KiB"],
+    ["clbg/reverse_complement", "0.094s", "41.0 KiB (-66%)", "0.086s", "48.0 KiB", "0.064s", "30.1 KiB", "0.059s", "10.6 KiB"],
+    ["clbg/k_nucleotide", "0.356s", "75.0 KiB (-48%)", "0.345s", "81.0 KiB", "0.335s", "59.5 KiB", "0.241s", "15.3 KiB"],
+    ["clbg/regex_redux", "0.182s", "1,045 KiB (-8%)", "0.196s", "1,052 KiB", "0.246s", "30.5 KiB", "0.871s", "189.6 KiB"],
+    ["db-benchmark (1M)", "12.326s", "193.0 KiB (-62%)", "11.831s", "199.0 KiB", "4.683s", "166.9 KiB", "2.092s", "28.8 KiB"],
   ];
   document.getElementById("core-wasm-table").innerHTML = `
     <thead>
       <tr>
         <th>Benchmark</th>
-        <th class="num">WASI p1</th><th class="num">p1 Size</th>
+        <th class="num">WASI p1</th><th class="num">p1 Size (vs .2)</th>
         <th class="num">WASI p2</th><th class="num">p2 Size</th>
         <th class="num">Shiki WasmGC</th><th class="num">GC Size</th>
         <th class="num">MoonBit GC</th><th class="num">Mbt Size</th>
@@ -197,7 +201,7 @@
       ${CORE_WASM.map(r => `
         <tr>
           <td><code>${r[0]}</code></td>
-          <td class="num">${r[1]}</td><td class="num">${r[2]}</td>
+          <td class="num"><strong>${r[1]}</strong></td><td class="num">${r[2]}</td>
           <td class="num">${r[3]}</td><td class="num">${r[4]}</td>
           <td class="num"><strong>${r[5]}</strong></td><td class="num">${r[6]}</td>
           <td class="num">${r[7]}</td><td class="num">${r[8]}</td>
@@ -208,7 +212,7 @@
   // --- 2. LangArena 50 (dynamic JSON fetch) ---
   async function loadLangArena() {
     try {
-      const res = await fetch("./reports/data/2026-12-31-v0.14.0-0.14.2-langarena.json");
+      const res = await fetch("./reports/data/2026-12-31-v0.14.0-0.14.3-langarena.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
@@ -223,6 +227,7 @@
         { label: "Swift (board)", v: 57.8, kind: "board" },
         { label: "Node.js 22 / V8 (local)", v: 51.7, kind: "local" },
         { label: "Python / PyPy (board)", v: 43.3, kind: "board" },
+        { label: "Shiki v0.14.3 (local)", v: 24.5, kind: "shiki-latest" },
         { label: "Shiki v0.14.1 (local)", v: 22.6, kind: "shiki" },
         { label: "Shiki v0.14.2 (local)", v: 22.4, kind: "shiki" },
         { label: "Shiki v0.14.0 (local)", v: 20.4, kind: "shiki" },
@@ -231,13 +236,14 @@
         label: s.label,
         pct: s.v,
         valText: s.v.toFixed(1),
-        color: s.kind === "shiki" ? "var(--accent)" : s.kind === "local" ? "var(--accent-2)" : "var(--bar-ref)",
-        strong: s.kind === "shiki",
+        color: s.kind === "shiki-latest" ? "var(--good)" : s.kind === "shiki" ? "var(--accent)" : s.kind === "local" ? "var(--accent-2)" : "var(--bar-ref)",
+        strong: s.kind.startsWith("shiki"),
       })));
 
       const r0 = data.run_js["shiki-0.14.0"].tasks;
       const r1 = data.run_js["shiki-0.14.1"].tasks;
       const r2 = data.run_js["shiki-0.14.2"].tasks;
+      const r3 = data.run_js["shiki-0.14.3"].tasks;
       const rr = data.run_js["rust"].tasks;
       const rg = data.run_js["go"].tasks;
       const rn = data.run_js["node"].tasks;
@@ -246,17 +252,18 @@
         const s0 = r0[name].time_s;
         const s1 = r1[name].time_s;
         const s2 = r2[name].time_s;
+        const s3 = r3[name].time_s;
         const rust = rr[name].time_s;
         const go = rg[name].time_s;
         const node = rn[name].time_s;
         return {
           idx, name, cat: name.split("::")[0],
-          s0, s1, s2, rust, go, node,
-          speedup: s0 / s2, vsRust: s2 / rust, vsGo: s2 / go,
+          s0, s1, s2, s3, rust, go, node,
+          sp23: s2 / s3, sp03: s0 / s3, vsRust: s3 / rust, vsGo: s3 / go,
         };
       });
 
-      // Category bars
+      // Category bars (v0.14.3 vs Go)
       const catMap = {};
       tasks.forEach(t => (catMap[t.cat] ||= []).push(t));
       const catRows = Object.entries(catMap).map(([cat, list]) => ({
@@ -271,21 +278,21 @@
         strong: c.vsGo <= 2.5,
       })));
 
-      // Top speedups
-      const topUp = [...tasks].sort((a, b) => b.speedup - a.speedup).slice(0, 8);
+      // Top speedups v0.14.2 -> v0.14.3
+      const topUp = [...tasks].sort((a, b) => b.sp23 - a.sp23).slice(0, 8);
       renderBars(document.getElementById("la-up-bars"), topUp.map(t => ({
         label: t.name,
-        pct: (Math.log10(t.speedup) / Math.log10(12)) * 100,
-        valText: `${t.speedup.toFixed(2)}×`,
+        pct: (t.sp23 / 1.7) * 100,
+        valText: `${t.sp23.toFixed(2)}×`,
         color: "var(--good)",
-        strong: t.speedup >= 1.4,
+        strong: t.sp23 >= 1.4,
       })));
 
       // test.js table
-      const tjOrder = ["rust", "go", "node", "pypy3", "shiki-0.14.2", "shiki-0.14.1", "shiki-0.14.0", "cpython"];
+      const tjOrder = ["rust", "go", "node", "pypy3", "shiki-0.14.3", "shiki-0.14.2", "shiki-0.14.1", "shiki-0.14.0", "cpython"];
       const tjLabels = {
         "rust": "Rust 1.100", "go": "Go 1.27", "node": "Node.js 22", "pypy3": "PyPy3 7.3",
-        "shiki-0.14.2": "Shiki v0.14.2", "shiki-0.14.1": "Shiki v0.14.1", "shiki-0.14.0": "Shiki v0.14.0", "cpython": "CPython 3.12",
+        "shiki-0.14.3": "Shiki v0.14.3", "shiki-0.14.2": "Shiki v0.14.2", "shiki-0.14.1": "Shiki v0.14.1", "shiki-0.14.0": "Shiki v0.14.0", "cpython": "CPython 3.12",
       };
       document.getElementById("la-testjs-table").innerHTML = `
         <thead><tr><th>対象</th><th class="num">計測合計</th><th class="num">実時間</th><th class="num">Peak RSS</th></tr></thead>
@@ -293,7 +300,7 @@
           ${tjOrder.filter(k => data.test_js[k]).map(k => {
             const m = data.test_js[k];
             const isShiki = k.startsWith("shiki");
-            return `<tr class="${isShiki ? "row-highlight" : ""}">
+            return `<tr class="${k === "shiki-0.14.3" ? "row-highlight" : ""}">
               <td>${isShiki ? `<strong>${tjLabels[k]}</strong>` : tjLabels[k]}</td>
               <td class="num">${m.summary_s.toFixed(3)}s</td>
               <td class="num">${m.wall_s.toFixed(3)}s</td>
@@ -321,20 +328,21 @@
         const cat = catSel.value;
         const sort = sortEl.value;
         let list = tasks.filter(t => (cat === "ALL" || t.cat === cat) && t.name.toLowerCase().includes(q));
-        if (sort === "speedup_desc") list.sort((a, b) => b.speedup - a.speedup);
-        else if (sort === "speedup_asc") list.sort((a, b) => a.speedup - b.speedup);
+        if (sort === "sp23_desc") list.sort((a, b) => b.sp23 - a.sp23);
+        else if (sort === "sp23_asc") list.sort((a, b) => a.sp23 - b.sp23);
+        else if (sort === "sp03_desc") list.sort((a, b) => b.sp03 - a.sp03);
         else if (sort === "vs_go_asc") list.sort((a, b) => a.vsGo - b.vsGo);
         else if (sort === "vs_rust_asc") list.sort((a, b) => a.vsRust - b.vsRust);
-        else if (sort === "s2_desc") list.sort((a, b) => b.s2 - a.s2);
+        else if (sort === "s3_desc") list.sort((a, b) => b.s3 - a.s3);
         else list.sort((a, b) => a.idx - b.idx);
 
         countEl.textContent = `${list.length} / ${tasks.length}`;
         tbody.innerHTML = list.map(t => {
-          const spBadge = t.speedup >= 1.15
-            ? `<span class="tag-good">${t.speedup.toFixed(2)}×</span>`
-            : t.speedup <= 0.85
-              ? `<span class="tag-bad">${t.speedup.toFixed(2)}×</span>`
-              : `${t.speedup.toFixed(2)}×`;
+          const spBadge = t.sp23 >= 1.15
+            ? `<span class="tag-good">${t.sp23.toFixed(2)}×</span>`
+            : t.sp23 <= 0.90
+              ? `<span class="tag-bad">${t.sp23.toFixed(2)}×</span>`
+              : `${t.sp23.toFixed(2)}×`;
           const goCell = t.vsGo <= 1.05
             ? `<span class="tag-good">${t.vsGo.toFixed(2)}×</span>`
             : `${t.vsGo.toFixed(2)}×`;
@@ -342,7 +350,8 @@
             <td><code>${t.name}</code></td>
             <td class="num">${t.s0.toFixed(2)}</td>
             <td class="num">${t.s1.toFixed(2)}</td>
-            <td class="num"><strong>${t.s2.toFixed(2)}</strong></td>
+            <td class="num">${t.s2.toFixed(2)}</td>
+            <td class="num"><strong>${t.s3.toFixed(2)}</strong></td>
             <td class="num">${spBadge}</td>
             <td class="num">${t.rust.toFixed(2)}</td>
             <td class="num">${t.go.toFixed(2)}</td>
@@ -357,11 +366,41 @@
       sortEl.addEventListener("change", renderTaskTable);
       renderTaskTable();
     } catch (err) {
-      document.getElementById("la-tbody").innerHTML = `<tr><td colspan="9">データの読み込みに失敗しました (${err.message})</td></tr>`;
+      document.getElementById("la-tbody").innerHTML = `<tr><td colspan="10">データの読み込みに失敗しました (${err.message})</td></tr>`;
     }
   }
 
-  // --- 3. 13-language lang-bench (dynamic JSON fetch) ---
+  // --- 3. 13-language lang-bench (v0.14.2 vs v0.14.3 same-VM table + dynamic JSON fetch) ---
+  const LB_V143_ROWS = [
+    ["sieve (10M)", "99.23", "102.28", "0.97×", "138.60", "141.57", "0.98×", "237.01", "236.68", "1.00×"],
+    ["matmul (512)", "111.77", "88.14", "1.27×", "482.27", "465.76", "1.04×", "996.88", "973.97", "1.02×"],
+    ["quicksort (1M)", "234.71", "207.20", "1.13×", "207.65", "228.07", "0.91×", "288.26", "291.36", "0.99×"],
+    ["nqueens (13)", "102.91", "107.95", "0.95×", "98.02", "99.27", "0.99×", "112.87", "80.93", "1.39×"],
+    ["chacha20 (1M)", "386.47", "380.10", "1.02×", "241.57", "234.85", "1.03×", "414.24", "351.04", "1.18×"],
+    ["幾何平均 (5種)", "—", "—", "1.06×", "—", "—", "0.99×", "—", "—", "1.11×"],
+    ["バイナリサイズ", "871 KB", "879 KB", "+0.9%", "29.7 KB", "24.7 KB", "-16.8%", "94.4 KB", "34.3 KB", "-63.7%"],
+  ];
+  const lbV143El = document.getElementById("lb-v143-table");
+  if (lbV143El) {
+    lbV143El.innerHTML = `
+      <thead>
+        <tr>
+          <th>種目 / 指標</th>
+          <th class="num">Native v14.2</th><th class="num">Native v14.3</th><th class="num">比</th>
+          <th class="num">WasmGC v14.2</th><th class="num">WasmGC v14.3</th><th class="num">比</th>
+          <th class="num">WASI p1 v14.2</th><th class="num">WASI p1 v14.3</th><th class="num">比</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${LB_V143_ROWS.map((r, idx) => `<tr class="${idx >= 5 ? "row-highlight" : ""}">
+          <td><code>${r[0]}</code></td>
+          <td class="num">${r[1]}</td><td class="num"><strong>${r[2]}</strong></td><td class="num">${r[3]}</td>
+          <td class="num">${r[4]}</td><td class="num"><strong>${r[5]}</strong></td><td class="num">${r[6]}</td>
+          <td class="num">${r[7]}</td><td class="num"><strong>${r[8]}</strong></td><td class="num">${r[9]}</td>
+        </tr>`).join("")}
+      </tbody>`;
+  }
+
   const LB_MAX_SCALE = { sieve: "10000000", matmul: "512", quicksort: "1000000", nqueens: "13", chacha20: "1048576" };
   const LB_LABELS = {
     asm: "Assembler", cpp: "C++ (Clang)", rust: "Rust 1.100", blood: "Blood 0.0.24",
@@ -478,6 +517,7 @@
 
   // --- 4. Reports Archive ---
   const REPORTS = [
+    ["2026-12-31", "Shiki v0.14.3", "3 スイート総合", "主要 8 スイート 12/12 更新・WASI pidigits 9.58s & -48〜-78% 小型化・LangArena 24.5・lang-bench 比較", "reports/2026-12-31-v0.14.3-benchmark.md", "reports/data/2026-12-31-v0.14.3-all.json"],
     ["2026-12-31", "Shiki v0.14.0–v0.14.2", "LangArena 50", "公式 LangArena 50 タスク 3 バージョン比較 & Rust / Go / Node / PyPy3 / CPython 横断比較", "reports/2026-12-31-v0.14.0-0.14.2-langarena.md", "reports/data/2026-12-31-v0.14.0-0.14.2-langarena.json"],
     ["2026-12-31", "Shiki v0.14.2", "主要 8 スイート", "v0.14.1 リグレッション解消・WasmGC SciMark 425.9 MFLOPS・TechEmpower 過去最高", "reports/2026-12-31-v0.14.2-benchmark.md", null],
     ["2026-12-27", "13 言語 (Shiki v0.14.2 含む)", "lang-bench", "13 言語 × Native & WebAssembly 同一ロジック 5 種目比較（GIF・グラフ 5 枚付）", "lang-bench/reports/benchmark-report.md", "lang-bench/out/results.json"],

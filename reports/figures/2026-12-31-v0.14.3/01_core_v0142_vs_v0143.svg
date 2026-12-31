@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#0f172a" rx="12"/>
+<text x="32" y="42" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="21" font-weight="700">Shiki v0.14.3 Core 8 Suites — Native AOT Speedup vs v0.14.2 (12/12 Improved)</text>
+<text x="32" y="66" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Higher is faster (&gt;1.00x = faster in v0.14.3). Right panel: WASI / WasmGC breakthroughs &amp; binary size cuts.</text>
+<rect x="28" y="86" width="560" height="446" fill="#1e293b" rx="10"/>
+<line x1="288.9" y1="102" x2="288.9" y2="504" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="288.9" y="522" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11">1.00x</text>
+<line x1="335.3" y1="102" x2="335.3" y2="504" stroke="#334155" stroke-width="1"/>
+<text x="335.3" y="522" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11">1.5x</text>
+<line x1="381.7" y1="102" x2="381.7" y2="504" stroke="#334155" stroke-width="1"/>
+<text x="381.7" y="522" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11">2.0x</text>
+<line x1="428.1" y1="102" x2="428.1" y2="504" stroke="#334155" stroke-width="1"/>
+<text x="428.1" y="522" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11">2.5x</text>
+<text x="186" y="127" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">clbg/k_nucleotide</text>
+<rect x="196" y="114" width="249.4" height="18" fill="#10b981" rx="4"/>
+<text x="453.4" y="127" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">2.69x</text>
+<text x="576" y="127" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.728s -&gt; 0.271s</text>
+<text x="186" y="160" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">1brc (1M rows)</text>
+<rect x="196" y="147" width="172.8" height="18" fill="#10b981" rx="4"/>
+<text x="376.8" y="160" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.86x</text>
+<text x="576" y="160" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">1.364s -&gt; 0.733s</text>
+<text x="186" y="193" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">1brc (100k rows)</text>
+<rect x="196" y="180" width="166.4" height="18" fill="#10b981" rx="4"/>
+<text x="370.4" y="193" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.79x</text>
+<text x="576" y="193" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.138s -&gt; 0.077s</text>
+<text x="186" y="226" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">db-benchmark (1M)</text>
+<rect x="196" y="213" width="129.6" height="18" fill="#10b981" rx="4"/>
+<text x="333.6" y="226" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.40x</text>
+<text x="576" y="226" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">3.103s -&gt; 2.224s</text>
+<text x="186" y="259" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">scimark (MFLOPS)</text>
+<rect x="196" y="246" width="112.8" height="18" fill="#38bdf8" rx="4"/>
+<text x="316.8" y="259" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.21x</text>
+<text x="576" y="259" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">332.7 -&gt; 404.1</text>
+<text x="186" y="292" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">clbg/reverse_comp</text>
+<rect x="196" y="279" width="108.8" height="18" fill="#38bdf8" rx="4"/>
+<text x="312.8" y="292" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.17x</text>
+<text x="576" y="292" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.109s -&gt; 0.093s</text>
+<text x="186" y="325" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">scimark/julia_micro</text>
+<rect x="196" y="312" width="107.8" height="18" fill="#38bdf8" rx="4"/>
+<text x="311.8" y="325" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.16x</text>
+<text x="576" y="325" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.346s -&gt; 0.298s</text>
+<text x="186" y="358" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">adbench/adbench</text>
+<rect x="196" y="345" width="105.5" height="18" fill="#38bdf8" rx="4"/>
+<text x="309.5" y="358" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.14x</text>
+<text x="576" y="358" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.050s -&gt; 0.044s</text>
+<text x="186" y="391" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">clbg/fasta</text>
+<rect x="196" y="378" width="104.5" height="18" fill="#38bdf8" rx="4"/>
+<text x="308.5" y="391" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.12x</text>
+<text x="576" y="391" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.054s -&gt; 0.048s</text>
+<text x="186" y="424" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">clbg/regex_redux</text>
+<rect x="196" y="411" width="102.6" height="18" fill="#a78bfa" rx="4"/>
+<text x="306.6" y="424" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.11x</text>
+<text x="576" y="424" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.042s -&gt; 0.038s</text>
+<text x="186" y="457" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">clbg/pidigits (10k)</text>
+<rect x="196" y="444" width="97.5" height="18" fill="#a78bfa" rx="4"/>
+<text x="301.5" y="457" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.05x</text>
+<text x="576" y="457" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">3.859s -&gt; 3.676s</text>
+<text x="186" y="490" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12">wasm/wasm_micro</text>
+<rect x="196" y="477" width="94.4" height="18" fill="#a78bfa" rx="4"/>
+<text x="298.4" y="490" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.02x</text>
+<text x="576" y="490" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5">0.182s -&gt; 0.179s</text>
+<rect x="608" y="86" width="324" height="166" fill="#1e293b" rx="10"/>
+<text x="624" y="112" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">WASI p1 / p2 Breakthroughs</text>
+<text x="624" y="138" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">pidigits (10k)</text>
+<text x="916" y="138" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">TIMEOUT -&gt; 9.58s</text>
+<text x="624" y="166" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">k_nucleotide</text>
+<text x="916" y="166" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">4.53s -&gt; 0.356s (12.7x)</text>
+<text x="624" y="194" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">WASI Binary Size</text>
+<text x="916" y="194" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">-48% to -78% smaller!</text>
+<text x="624" y="222" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">fasta / adbench</text>
+<text x="916" y="222" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.034s / 0.048s</text>
+<rect x="608" y="266" width="324" height="138" fill="#1e293b" rx="10"/>
+<text x="624" y="292" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">WasmGC Steady-State (V8)</text>
+<text x="624" y="318" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">k_nucleotide</text>
+<text x="916" y="318" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.686s -&gt; 0.335s (5.03x)</text>
+<text x="624" y="346" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">pidigits (10k)</text>
+<text x="916" y="346" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">15.62s -&gt; 7.388s (2.11x)</text>
+<text x="624" y="374" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">WasmGC Size</text>
+<text x="916" y="374" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">-7% to -29% smaller</text>
+<rect x="608" y="418" width="324" height="138" fill="#1e293b" rx="10"/>
+<text x="624" y="444" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">TechEmpower &amp; VerifyThis</text>
+<text x="624" y="470" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">/db (SQLite)</text>
+<text x="916" y="470" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">10,108 req/s (1st &gt;10k!)</text>
+<text x="624" y="498" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">/json</text>
+<text x="916" y="498" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">51,009 req/s (PB)</text>
+<text x="624" y="526" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">VerifyThis (6 files)</text>
+<text x="916" y="526" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.31-0.74s (1.2-1.36x)</text>
+</svg>
