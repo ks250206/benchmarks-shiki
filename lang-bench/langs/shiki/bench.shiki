@@ -1,0 +1,343 @@
+module main
+
+// Shiki implementation of the exact same 5 benchmark kernels
+// Compiles from one source to --target native, --target wasm (WASI p1), and --target wasm-gc.
+
+const MASK32: Int = 4294967295
+const FNV_OFFSET: Int = 2166136261
+const FNV_PRIME: Int = 16777619
+const CHACHA_GOLD: Int = 2654435769
+
+fn rotl32(x: Int, r: Int) -> Int {
+  let v = x & MASK32
+  ((v << r) | (v >> (32 - r))) & MASK32
+}
+
+// 1. Sieve of Eratosthenes (byte/bool array, prime sum)
+fn bench_sieve(n: Int, mut is_comp: Array[Bool]) -> (Int, Array[Bool]) {
+  let sz = n + 1
+  if is_comp.len() < sz {
+    is_comp = Array.filled(sz, false)
+  } else {
+    for i in 0..<sz {
+      is_comp[i] = false
+    }
+  }
+  let mut p = 2
+  while p * p <= n {
+    if !is_comp[p] {
+      let mut m = p * p
+      while m <= n {
+        is_comp[m] = true
+        m += p
+      }
+    }
+    p += 1
+  }
+  let mut sum = 0
+  for i in 2..=n {
+    if !is_comp[i] {
+      sum += i
+    }
+  }
+  (sum, is_comp)
+}
+
+// 2. Dense f64 Matrix Multiply (i-k-j loop order)
+fn bench_matmul(n: Int, mut buf: Array[F64]) -> (Int, Array[F64]) {
+  let nn = n * n
+  let total = nn * 3
+  if buf.len() < total {
+    buf = Array.filled(total, 0.0)
+  }
+  let boff = nn
+  let coff = nn * 2
+  for i in 0..<n {
+    let row = i * n
+    for j in 0..<n {
+      buf[row + j] = ((i * 131 + j * 17) & 255).to_f64() * 0.00390625
+      buf[boff + row + j] = ((i * 19 + j * 97) & 255).to_f64() * 0.00390625
+      buf[coff + row + j] = 0.0
+    }
+  }
+  for i in 0..<n {
+    let irow = i * n
+    let cirow = coff + irow
+    for k in 0..<n {
+      let aik = buf[irow + k]
+      let bkrow = boff + k * n
+      for j in 0..<n {
+        buf[cirow + j] = buf[cirow + j] + aik * buf[bkrow + j]
+      }
+    }
+  }
+  let mut acc = 0.0
+  for idx in 0..<nn {
+    acc = acc + buf[coff + idx]
+  }
+  ((acc * 65536.0).to_int().unwrap(), buf)
+}
+
+// 3. Median-of-3 Hoare Quicksort on u32 array (stored as unsigned 0..2^32-1 in 64-bit Int)
+fn qsort_u32(mut arr: Array[Int], lo_in: Int, hi_in: Int) -> Array[Int] {
+  let mut lo = lo_in
+  let mut hi = hi_in
+  while lo < hi {
+    let mid = lo + ((hi - lo) >> 1)
+    if arr[mid] < arr[lo] {
+      let t = arr[lo]
+      arr[lo] = arr[mid]
+      arr[mid] = t
+    }
+    if arr[hi] < arr[lo] {
+      let t = arr[lo]
+      arr[lo] = arr[hi]
+      arr[hi] = t
+    }
+    if arr[hi] < arr[mid] {
+      let t = arr[mid]
+      arr[mid] = arr[hi]
+      arr[hi] = t
+    }
+    let pivot = arr[mid]
+    let mut i = lo
+    let mut j = hi
+    while true {
+      while arr[i] < pivot { i += 1 }
+      while arr[j] > pivot { j -= 1 }
+      if i >= j { break }
+      let t = arr[i]
+      arr[i] = arr[j]
+      arr[j] = t
+      i += 1
+      j -= 1
+    }
+    if j - lo < hi - j {
+      if lo < j {
+        arr = qsort_u32(arr, lo, j)
+      }
+      lo = j + 1
+    } else {
+      if j + 1 < hi {
+        arr = qsort_u32(arr, j + 1, hi)
+      }
+      hi = j
+    }
+  }
+  arr
+}
+
+fn bench_quicksort(n: Int, mut arr: Array[Int]) -> (Int, Array[Int]) {
+  if arr.len() < n {
+    arr = Array.filled(n, 0)
+  }
+  let mut state = 305419896 // 0x12345678
+  for i in 0..<n {
+    state = (state ^ (state << 13)) & MASK32
+    state = (state ^ (state >> 17)) & MASK32
+    state = (state ^ (state << 5)) & MASK32
+    arr[i] = state
+  }
+  if n > 1 {
+    arr = qsort_u32(arr, 0, n - 1)
+  }
+  let mut h = FNV_OFFSET
+  let mut ok = true
+  for i in 0..<n {
+    if i > 0 && arr[i - 1] > arr[i] {
+      ok = false
+    }
+    h = ((h ^ arr[i]) * FNV_PRIME) & MASK32
+  }
+  let res = if ok { h } else { 0 }
+  (res, arr)
+}
+
+// 4. Bitmask Backtracking N-Queens
+fn solve_nqueens(all_mask: Int, cols: Int, d1: Int, d2: Int) -> Int {
+  if cols == all_mask {
+    return 1
+  }
+  let mut count = 0
+  let mut avail = all_mask & ((cols | d1 | d2) ^ MASK32)
+  while avail != 0 {
+    let bit = avail & ((0 - avail) & MASK32)
+    avail = avail & (avail - 1)
+    count += solve_nqueens(all_mask, cols | bit, ((d1 | bit) << 1) & MASK32, (d2 | bit) >> 1)
+  }
+  count
+}
+
+fn bench_nqueens(n: Int) -> Int {
+  let all_mask = (1 << n) - 1
+  solve_nqueens(all_mask, 0, 0, 0)
+}
+
+// 5. ChaCha20 20-round block stream mixing
+fn bench_chacha20(n_blocks: Int) -> Int {
+  let i0 = 1634760805   // 0x61707865
+  let i1 = 857760878    // 0x3320646e
+  let i2 = 2036477234   // 0x79622d32
+  let i3 = 1797285236   // 0x6b206574
+  let i4 = 50462976     // 0x03020100
+  let i5 = 117835012    // 0x07060504
+  let i6 = 185207048    // 0x0b0a0908
+  let i7 = 252579084    // 0x0f0e0d0c
+  let i8 = 319951120    // 0x13121110
+  let i9 = 387323156    // 0x17161514
+  let i10 = 454695192   // 0x1b1a1918
+  let i11 = 522067228   // 0x1f1e1d1c
+  let i13 = 150994944   // 0x09000000
+  let i14 = 1241513984  // 0x4a000000
+  let i15 = 0
+
+  let mut acc = 0
+  for blk in 0..<n_blocks {
+    let mut x0 = i0
+    let mut x1 = i1
+    let mut x2 = i2
+    let mut x3 = i3
+    let mut x4 = i4
+    let mut x5 = i5
+    let mut x6 = i6
+    let mut x7 = i7
+    let mut x8 = i8
+    let mut x9 = i9
+    let mut x10 = i10
+    let mut x11 = i11
+    let mut x12 = blk
+    let mut x13 = i13
+    let mut x14 = i14
+    let mut x15 = i15
+
+    for _ in 0..<10 {
+      // Col 0
+      x0 = (x0 + x4) & MASK32; x12 = rotl32(x12 ^ x0, 16)
+      x8 = (x8 + x12) & MASK32; x4 = rotl32(x4 ^ x8, 12)
+      x0 = (x0 + x4) & MASK32; x12 = rotl32(x12 ^ x0, 8)
+      x8 = (x8 + x12) & MASK32; x4 = rotl32(x4 ^ x8, 7)
+      // Col 1
+      x1 = (x1 + x5) & MASK32; x13 = rotl32(x13 ^ x1, 16)
+      x9 = (x9 + x13) & MASK32; x5 = rotl32(x5 ^ x9, 12)
+      x1 = (x1 + x5) & MASK32; x13 = rotl32(x13 ^ x1, 8)
+      x9 = (x9 + x13) & MASK32; x5 = rotl32(x5 ^ x9, 7)
+      // Col 2
+      x2 = (x2 + x6) & MASK32; x14 = rotl32(x14 ^ x2, 16)
+      x10 = (x10 + x14) & MASK32; x6 = rotl32(x6 ^ x10, 12)
+      x2 = (x2 + x6) & MASK32; x14 = rotl32(x14 ^ x2, 8)
+      x10 = (x10 + x14) & MASK32; x6 = rotl32(x6 ^ x10, 7)
+      // Col 3
+      x3 = (x3 + x7) & MASK32; x15 = rotl32(x15 ^ x3, 16)
+      x11 = (x11 + x15) & MASK32; x7 = rotl32(x7 ^ x11, 12)
+      x3 = (x3 + x7) & MASK32; x15 = rotl32(x15 ^ x3, 8)
+      x11 = (x11 + x15) & MASK32; x7 = rotl32(x7 ^ x11, 7)
+      // Diag 0
+      x0 = (x0 + x5) & MASK32; x15 = rotl32(x15 ^ x0, 16)
+      x10 = (x10 + x15) & MASK32; x5 = rotl32(x5 ^ x10, 12)
+      x0 = (x0 + x5) & MASK32; x15 = rotl32(x15 ^ x0, 8)
+      x10 = (x10 + x15) & MASK32; x5 = rotl32(x5 ^ x10, 7)
+      // Diag 1
+      x1 = (x1 + x6) & MASK32; x12 = rotl32(x12 ^ x1, 16)
+      x11 = (x11 + x12) & MASK32; x6 = rotl32(x6 ^ x11, 12)
+      x1 = (x1 + x6) & MASK32; x12 = rotl32(x12 ^ x1, 8)
+      x11 = (x11 + x12) & MASK32; x6 = rotl32(x6 ^ x11, 7)
+      // Diag 2
+      x2 = (x2 + x7) & MASK32; x13 = rotl32(x13 ^ x2, 16)
+      x8 = (x8 + x13) & MASK32; x7 = rotl32(x7 ^ x8, 12)
+      x2 = (x2 + x7) & MASK32; x13 = rotl32(x13 ^ x2, 8)
+      x8 = (x8 + x13) & MASK32; x7 = rotl32(x7 ^ x8, 7)
+      // Diag 3
+      x3 = (x3 + x4) & MASK32; x14 = rotl32(x14 ^ x3, 16)
+      x9 = (x9 + x14) & MASK32; x4 = rotl32(x4 ^ x9, 12)
+      x3 = (x3 + x4) & MASK32; x14 = rotl32(x14 ^ x3, 8)
+      x9 = (x9 + x14) & MASK32; x4 = rotl32(x4 ^ x9, 7)
+    }
+
+    acc = ((rotl32(acc, 5) ^ ((x0 + i0) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x1 + i1) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x2 + i2) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x3 + i3) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x4 + i4) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x5 + i5) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x6 + i6) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x7 + i7) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x8 + i8) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x9 + i9) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x10 + i10) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x11 + i11) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x12 + blk) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x13 + i13) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x14 + i14) & MASK32)) + CHACHA_GOLD) & MASK32
+    acc = ((rotl32(acc, 5) ^ ((x15 + i15) & MASK32)) + CHACHA_GOLD) & MASK32
+  }
+  acc
+}
+
+async fn main() -> Result[Unit, String] effects { Async, Clock, Console } {
+  let args = await Cli.args()?
+  if args.len() < 4 {
+    return Err("usage: shiki_bench <bench> <n> <warmup> <runs>")
+  }
+  let bench = args[0]
+  let n = args[1].to_int().unwrap()
+  let warmup = args[2].to_int().unwrap()
+  let runs = args[3].to_int().unwrap()
+
+  let mut u8buf: Array[Bool] = if bench == "sieve" { Array.filled(n + 1, false) } else { [] }
+  let mut f64buf: Array[F64] = if bench == "matmul" { Array.filled(n * n * 3, 0.0) } else { [] }
+  let mut u32buf: Array[Int] = if bench == "quicksort" { Array.filled(n, 0) } else { [] }
+
+  let mut checksum = 0
+  for _ in 0..<warmup {
+    if bench == "sieve" {
+      let (res, next) = bench_sieve(n, u8buf)
+      checksum = res
+      u8buf = next
+    } else if bench == "matmul" {
+      let (res, next) = bench_matmul(n, f64buf)
+      checksum = res
+      f64buf = next
+    } else if bench == "quicksort" {
+      let (res, next) = bench_quicksort(n, u32buf)
+      checksum = res
+      u32buf = next
+    } else if bench == "nqueens" {
+      checksum = bench_nqueens(n)
+    } else if bench == "chacha20" {
+      checksum = bench_chacha20(n)
+    } else {
+      return Err("unknown bench: " + bench)
+    }
+  }
+
+  let mut times: Array[Int] = Array.filled(runs, 0)
+  for r in 0..<runs {
+    let t0 = await Clock.monotonic_nanos()?
+    if bench == "sieve" {
+      let (res, next) = bench_sieve(n, u8buf)
+      checksum = res
+      u8buf = next
+    } else if bench == "matmul" {
+      let (res, next) = bench_matmul(n, f64buf)
+      checksum = res
+      f64buf = next
+    } else if bench == "quicksort" {
+      let (res, next) = bench_quicksort(n, u32buf)
+      checksum = res
+      u32buf = next
+    } else if bench == "nqueens" {
+      checksum = bench_nqueens(n)
+    } else if bench == "chacha20" {
+      checksum = bench_chacha20(n)
+    }
+    let t1 = await Clock.monotonic_nanos()?
+    times[r] = t1 - t0
+  }
+
+  let mut out = checksum.to_string()
+  for r in 0..<runs {
+    out = out + " " + times[r].to_string()
+  }
+  println(out)
+  Ok(())
+}

@@ -1,0 +1,11 @@
+out/native/
+out/native_stripped/
+out/wasm/
+out/cwasm/
+out/*.o
+out/*.bc
+*.o
+langs/moonbit/_build/
+langs/moonbit/.mooncakes/
+langs/ocaml/*.cm*
+langs/ocaml/*.o

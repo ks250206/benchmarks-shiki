@@ -1,0 +1,16 @@
+Package {
+    name: "bench_wasm"
+    version: "0.1.0"
+    toolchain: "0.0.24"
+    caps: []
+    ffi: Ffi {
+        symbols: [
+            "bench_sieve",
+            "bench_matmul",
+            "bench_quicksort",
+            "bench_nqueens",
+            "bench_chacha20",
+            "bench_root"
+        ]
+    }
+}

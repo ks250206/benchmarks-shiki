@@ -2,7 +2,7 @@
 
 [Shiki 言語](https://github.com/ks250206/shiki-lang) の性能・表現力・形式検証能力・マルチターゲット（Interpreter / Native AOT / Wasm）を多角的に評価するためのベンチマーク集です。
 
-`shiki-lang` 本体に含まれる [LangArena](https://github.com/ks250206/shiki-lang/tree/main/benchmarks/langarena)（50種）ではカバーされていない領域を中心に、8つのスイートを収録しています。VerifyThis を除く各ベンチマークには、比較の基準となる **Go / MoonBit（native・wasm-gc・wasm）/ Node.js / Python の参照実装**があり、Shiki と同じ結果を出すことを確かめています（[参照実装](#参照実装go--moonbit--nodejs--python)）。
+`shiki-lang` 本体に含まれる [LangArena](https://github.com/ks250206/shiki-lang/tree/main/benchmarks/langarena)（50種）ではカバーされていない領域を中心に、8つの主要スイートに加えて 13 言語×Native/Wasm 同一ロジック比較スイート [`lang-bench/`](lang-bench/) を収録しています。VerifyThis を除く主要スイートには、比較の基準となる **Go / MoonBit（native・wasm-gc・wasm）/ Node.js / Python の参照実装**があり、Shiki と同じ結果を出すことを確かめています（[参照実装](#参照実装go--moonbit--nodejs--python)）。
 
 ## 収録スイート一覧
 
@@ -16,6 +16,7 @@
 | 6 | [`db-benchmark/`](db-benchmark/) | **H2Oai db-benchmark サブセット** | `std.data` DataFrame の GroupBy（低/高カーディナリティ・NULL）・Join・Filter | ○ | ○ | ○ | Go / MoonBit / Node.js / Python |
 | 7 | [`wasm/`](wasm/) | **Wasm Direct-Path Micro + 3ターゲット比較ハーネス** | WASI p1 / WASI p2 / WasmGC および全 Wasm 対応スイートの Interpreter / Native / Wasm 横断計測 | ○ | ○ | ○ (`p1`/`p2`/`gc`) | Go / MoonBit / Node.js / Python |
 | 8 | [`techempower/`](techempower/) | **TechEmpower Web Framework Benchmarks 軽量版** | `std.http` / `std.web` / `std.html` + SQLite (`Sql.transaction`) の `/plaintext`, `/json`, `/db`, `/fortunes` | ○ | ○ (Linux) | — | Go / Node.js / Python |
+| 9 | [`lang-bench/`](lang-bench/) | **lang-bench（13言語 × Native & WebAssembly）** | 外部ライブラリ不使用・完全同一アルゴリズム 5 種（`sieve` / `matmul` / `quicksort` / `nqueens` / `chacha20`）の速度・スケーリング・サイズ比較（[詳細レポート](lang-bench/reports/benchmark-report.md)） | — | ○ | ○ (`p1`/`gc`) | Blood / ASM / C++ / Rust / Go / Node.js / MoonBit / Zig / Odin / V / OCaml / OxCaml |
 
 ## 前提条件
 

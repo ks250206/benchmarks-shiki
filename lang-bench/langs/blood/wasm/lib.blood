@@ -1,0 +1,368 @@
+@overflow(wrap)
+priv fn rotl32(x: u32, r: u32) -> u32 {
+    (x << r) | (x >> (32u32 - r))
+}
+
+@overflow(wrap)
+priv fn xorshift_next(state: u32) -> u32 {
+    let s1 = state ^ (state << 13u32)
+    let s2 = s1 ^ (s1 >> 17u32)
+    s2 ^ (s2 << 5u32)
+}
+
+@overflow(wrap)
+priv fn fnv_step(h: u32, x: u32) -> u32 {
+    (h ^ x) * 16777619u32
+}
+
+@overflow(wrap)
+priv fn neg_u32(x: u32) -> u32 {
+    0u32 - x
+}
+
+priv fn do_sieve(n: i32) -> u64 {
+    let nu = n.to_u64()
+    let sz = nu + 1u64
+    let is_comp: Vec<u8> = Vec.filled(sz, 0u8)
+    let p: u64 = 2u64
+    while p * p <= nu {
+        if is_comp[p] == 0u8 {
+            let m: u64 = p * p
+            while m <= nu {
+                is_comp[m] = 1u8
+                m += p
+            }
+        }
+        p += 1u64
+    }
+    let sum: u64 = 0u64
+    for i in 2u64..=nu {
+        if is_comp[i] == 0u8 {
+            sum += i
+        }
+    }
+    sum
+}
+
+priv fn do_matmul(n: i32) -> u64 {
+    let nu = n.to_u64()
+    let nn = nu * nu
+    let buf: Vec<f64> = Vec.filled(nn * 3u64, 0.0)
+    let boff = nn
+    let coff = nn * 2u64
+    for i in 0u64..nu {
+        let row = i * nu
+        for j in 0u64..nu {
+            let va = ((i * 131u64 + j * 17u64) & 255u64).to_f64() * 0.00390625
+            let vb = ((i * 19u64 + j * 97u64) & 255u64).to_f64() * 0.00390625
+            buf[row + j] = va
+            buf[boff + row + j] = vb
+        }
+    }
+    for i in 0u64..nu {
+        let irow = i * nu
+        let cirow = coff + irow
+        for k in 0u64..nu {
+            let aik = buf[irow + k]
+            let bkrow = boff + k * nu
+            for j in 0u64..nu {
+                buf[cirow + j] = buf[cirow + j] + aik * buf[bkrow + j]
+            }
+        }
+    }
+    let acc: f64 = 0.0
+    for idx in 0u64..nn {
+        acc = acc + buf[coff + idx]
+    }
+    (acc * 65536.0).to_u64()
+}
+
+priv fn qsort_u32(mut arr: [u32], lo_in: u64, hi_in: u64) {
+    let lo = lo_in
+    let hi = hi_in
+    while lo < hi {
+        let mid = lo + ((hi - lo) >> 1u64)
+        if arr[mid] < arr[lo] {
+            let t = arr[lo]
+            arr[lo] = arr[mid]
+            arr[mid] = t
+        }
+        if arr[hi] < arr[lo] {
+            let t = arr[lo]
+            arr[lo] = arr[hi]
+            arr[hi] = t
+        }
+        if arr[hi] < arr[mid] {
+            let t = arr[mid]
+            arr[mid] = arr[hi]
+            arr[hi] = t
+        }
+        let pivot = arr[mid]
+        let i = lo
+        let j = hi
+        while true {
+            while arr[i] < pivot {
+                i += 1u64
+            }
+            while arr[j] > pivot {
+                j -= 1u64
+            }
+            if i >= j {
+                break
+            }
+            let t = arr[i]
+            arr[i] = arr[j]
+            arr[j] = t
+            i += 1u64
+            j -= 1u64
+        }
+        if j - lo < hi - j {
+            if lo < j {
+                qsort_u32(mut arr, lo, j)
+            }
+            lo = j + 1u64
+        } else {
+            if j + 1u64 < hi {
+                qsort_u32(mut arr, j + 1u64, hi)
+            }
+            hi = j
+        }
+    }
+}
+
+priv fn do_quicksort(n: i32) -> u64 {
+    let nu = n.to_u64()
+    let arr: Vec<u32> = Vec.filled(nu, 0u32)
+    let state: u32 = 0x1234_5678u32
+    for i in 0u64..nu {
+        state = xorshift_next(state)
+        arr[i] = state
+    }
+    if nu > 1u64 {
+        qsort_u32(mut arr.items.slice_mut(0u64, nu), 0u64, nu - 1u64)
+    }
+    let h: u32 = 2166136261u32
+    for i in 0u64..nu {
+        if i > 0u64 && arr[i - 1u64] > arr[i] {
+            return 0u64
+        }
+        h = fnv_step(h, arr[i])
+    }
+    h.to_u64()
+}
+
+priv fn solve_nqueens(all_mask: u32, cols: u32, d1: u32, d2: u32) -> u64 {
+    if cols == all_mask {
+        return 1u64
+    }
+    let count: u64 = 0u64
+    let avail: u32 = all_mask & ~(cols | d1 | d2)
+    while avail != 0u32 {
+        let bit = avail & neg_u32(avail)
+        avail = avail & (avail - 1u32)
+        count += solve_nqueens(all_mask, cols | bit, (d1 | bit) << 1u32, (d2 | bit) >> 1u32)
+    }
+    count
+}
+
+priv fn do_nqueens(n: i32) -> u64 {
+    let all_mask = (1u32 << n.to_u32()) - 1u32
+    solve_nqueens(all_mask, 0u32, 0u32, 0u32)
+}
+
+@overflow(wrap)
+priv fn do_chacha20(n_blocks: i32) -> u64 {
+    let i0: u32 = 0x61707865u32
+    let i1: u32 = 0x3320646eu32
+    let i2: u32 = 0x79622d32u32
+    let i3: u32 = 0x6b206574u32
+    let i4: u32 = 0x03020100u32
+    let i5: u32 = 0x07060504u32
+    let i6: u32 = 0x0b0a0908u32
+    let i7: u32 = 0x0f0e0d0cu32
+    let i8: u32 = 0x13121110u32
+    let i9: u32 = 0x17161514u32
+    let i10: u32 = 0x1b1a1918u32
+    let i11: u32 = 0x1f1e1d1cu32
+    let i13: u32 = 0x09000000u32
+    let i14: u32 = 0x4a000000u32
+    let i15: u32 = 0x00000000u32
+
+    let acc: u32 = 0u32
+    let nb = n_blocks.to_u32()
+    let blk: u32 = 0u32
+    while blk < nb {
+        let x0 = i0
+        let x1 = i1
+        let x2 = i2
+        let x3 = i3
+        let x4 = i4
+        let x5 = i5
+        let x6 = i6
+        let x7 = i7
+        let x8 = i8
+        let x9 = i9
+        let x10 = i10
+        let x11 = i11
+        let x12 = blk
+        let x13 = i13
+        let x14 = i14
+        let x15 = i15
+
+        let r: u32 = 0u32
+        while r < 10u32 {
+            x0 += x4
+            x12 ^= x0
+            x12 = rotl32(x12, 16u32)
+            x8 += x12
+            x4 ^= x8
+            x4 = rotl32(x4, 12u32)
+            x0 += x4
+            x12 ^= x0
+            x12 = rotl32(x12, 8u32)
+            x8 += x12
+            x4 ^= x8
+            x4 = rotl32(x4, 7u32)
+
+            x1 += x5
+            x13 ^= x1
+            x13 = rotl32(x13, 16u32)
+            x9 += x13
+            x5 ^= x9
+            x5 = rotl32(x5, 12u32)
+            x1 += x5
+            x13 ^= x1
+            x13 = rotl32(x13, 8u32)
+            x9 += x13
+            x5 ^= x9
+            x5 = rotl32(x5, 7u32)
+
+            x2 += x6
+            x14 ^= x2
+            x14 = rotl32(x14, 16u32)
+            x10 += x14
+            x6 ^= x10
+            x6 = rotl32(x6, 12u32)
+            x2 += x6
+            x14 ^= x2
+            x14 = rotl32(x14, 8u32)
+            x10 += x14
+            x6 ^= x10
+            x6 = rotl32(x6, 7u32)
+
+            x3 += x7
+            x15 ^= x3
+            x15 = rotl32(x15, 16u32)
+            x11 += x15
+            x7 ^= x11
+            x7 = rotl32(x7, 12u32)
+            x3 += x7
+            x15 ^= x3
+            x15 = rotl32(x15, 8u32)
+            x11 += x15
+            x7 ^= x11
+            x7 = rotl32(x7, 7u32)
+
+            x0 += x5
+            x15 ^= x0
+            x15 = rotl32(x15, 16u32)
+            x10 += x15
+            x5 ^= x10
+            x5 = rotl32(x5, 12u32)
+            x0 += x5
+            x15 ^= x0
+            x15 = rotl32(x15, 8u32)
+            x10 += x15
+            x5 ^= x10
+            x5 = rotl32(x5, 7u32)
+
+            x1 += x6
+            x12 ^= x1
+            x12 = rotl32(x12, 16u32)
+            x11 += x12
+            x6 ^= x11
+            x6 = rotl32(x6, 12u32)
+            x1 += x6
+            x12 ^= x1
+            x12 = rotl32(x12, 8u32)
+            x11 += x12
+            x6 ^= x11
+            x6 = rotl32(x6, 7u32)
+
+            x2 += x7
+            x13 ^= x2
+            x13 = rotl32(x13, 16u32)
+            x8 += x13
+            x7 ^= x8
+            x7 = rotl32(x7, 12u32)
+            x2 += x7
+            x13 ^= x2
+            x13 = rotl32(x13, 8u32)
+            x8 += x13
+            x7 ^= x8
+            x7 = rotl32(x7, 7u32)
+
+            x3 += x4
+            x14 ^= x3
+            x14 = rotl32(x14, 16u32)
+            x9 += x14
+            x4 ^= x9
+            x4 = rotl32(x4, 12u32)
+            x3 += x4
+            x14 ^= x3
+            x14 = rotl32(x14, 8u32)
+            x9 += x14
+            x4 ^= x9
+            x4 = rotl32(x4, 7u32)
+
+            r += 1u32
+        }
+
+        acc = (rotl32(acc, 5u32) ^ (x0 + i0)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x1 + i1)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x2 + i2)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x3 + i3)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x4 + i4)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x5 + i5)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x6 + i6)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x7 + i7)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x8 + i8)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x9 + i9)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x10 + i10)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x11 + i11)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x12 + blk)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x13 + i13)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x14 + i14)) + 0x9e3779b9u32
+        acc = (rotl32(acc, 5u32) ^ (x15 + i15)) + 0x9e3779b9u32
+
+        blk += 1u32
+    }
+    acc.to_u64()
+}
+
+@export("bench_sieve")
+pub fn bench_sieve(n: i32) -> u64 { do_sieve(n) }
+
+@export("bench_matmul")
+pub fn bench_matmul(n: i32) -> u64 { do_matmul(n) }
+
+@export("bench_quicksort")
+pub fn bench_quicksort(n: i32) -> u64 { do_quicksort(n) }
+
+@export("bench_nqueens")
+pub fn bench_nqueens(n: i32) -> u64 { do_nqueens(n) }
+
+@export("bench_chacha20")
+pub fn bench_chacha20(n: i32) -> u64 { do_chacha20(n) }
+
+@export("bench_root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 0x424c_4431 {
+        let _ = bench_sieve(10)
+        let _ = bench_matmul(4)
+        let _ = bench_quicksort(10)
+        let _ = bench_nqueens(4)
+        let _ = bench_chacha20(1)
+    }
+    0x424c_4431
+}

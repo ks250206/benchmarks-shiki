@@ -1,0 +1,10 @@
+import {
+  "bench/langbench",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "native-stub": [ "clock_stub.c" ],
+)
