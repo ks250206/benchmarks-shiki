@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470">
+<style>
+  .bg { fill: #ffffff; }
+  .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+  .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e293b; }
+  .lbl-b { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .val { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .track { fill: #f1f5f9; }
+</style>
+<rect class="bg" width="840" height="470" rx="8"/>
+<text x="20" y="30" class="title">LangArena Runtime Score (0-100, Higher is Better)</text>
+<text x="20" y="50" class="sub">Rust-scaled against official LangArena board (2026-11-28, docs/gen.rb formula) | Blue=same-VM local, Gray=official board, Orange/Red=Shiki</text>
+<line x1="352.5" y1="66" x2="352.5" y2="434" class="grid"/>
+<line x1="485.0" y1="66" x2="485.0" y2="434" class="grid"/>
+<line x1="617.5" y1="66" x2="617.5" y2="434" class="grid"/>
+<line x1="750.0" y1="66" x2="750.0" y2="434" class="grid"/>
+<text x="208" y="90" text-anchor="end" class="lbl">Rust (local / board)</text>
+<rect x="220" y="78" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="78" width="480.2" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="90" class="val">90.6</text>
+<text x="208" y="120" text-anchor="end" class="lbl">C++ / G++ (board)</text>
+<rect x="220" y="108" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="108" width="468.5" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="120" class="val">88.4</text>
+<text x="208" y="150" text-anchor="end" class="lbl">C / GCC (board)</text>
+<rect x="220" y="138" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="138" width="461.6" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="150" class="val">87.1</text>
+<text x="208" y="180" text-anchor="end" class="lbl">Zig (board)</text>
+<rect x="220" y="168" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="168" width="428.8" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="180" class="val">80.9</text>
+<text x="208" y="210" text-anchor="end" class="lbl">Java / OpenJDK (board)</text>
+<rect x="220" y="198" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="198" width="423.5" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="210" class="val">79.9</text>
+<text x="208" y="240" text-anchor="end" class="lbl">Go 1.27 (local)</text>
+<rect x="220" y="228" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="228" width="384.2" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="240" class="val">72.5</text>
+<text x="208" y="270" text-anchor="end" class="lbl">Swift (board)</text>
+<rect x="220" y="258" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="258" width="306.3" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="270" class="val">57.8</text>
+<text x="208" y="300" text-anchor="end" class="lbl">Node.js 22 / V8 (local)</text>
+<rect x="220" y="288" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="288" width="274.0" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="300" class="val">51.7</text>
+<text x="208" y="330" text-anchor="end" class="lbl">Python / PyPy (board)</text>
+<rect x="220" y="318" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="318" width="229.5" height="18" rx="4" fill="#94a3b8"/>
+<text x="760" y="330" class="val">43.3</text>
+<text x="208" y="360" text-anchor="end" class="lbl-b">Shiki v0.14.1 (local)</text>
+<rect x="220" y="348" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="348" width="119.8" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="360" class="val">22.6</text>
+<text x="208" y="390" text-anchor="end" class="lbl-b">Shiki v0.14.2 (local)</text>
+<rect x="220" y="378" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="378" width="118.7" height="18" rx="4" fill="#dc2626"/>
+<text x="760" y="390" class="val">22.4</text>
+<text x="208" y="420" text-anchor="end" class="lbl-b">Shiki v0.14.0 (local)</text>
+<rect x="220" y="408" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="408" width="108.1" height="18" rx="4" fill="#f97316"/>
+<text x="760" y="420" class="val">20.4</text>
+</svg>

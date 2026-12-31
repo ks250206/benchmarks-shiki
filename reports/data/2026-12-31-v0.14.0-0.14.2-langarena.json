@@ -1,0 +1,2625 @@
+{
+  "date": "2026-12-31",
+  "suite": "shiki-lang/benchmarks/langarena (kostya/LangArena d16f6f6)",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.30GHz (4 physical cores, 1 thread/core)",
+    "memory": "15 GiB",
+    "os": "Ubuntu 24.04 (Linux x86_64)",
+    "shiki_releases": {
+      "v0.14.0": {
+        "build_wall_s": 62.82,
+        "binary_mib": 12
+      },
+      "v0.14.1": {
+        "build_wall_s": 63.12,
+        "binary_mib": 12
+      },
+      "v0.14.2": {
+        "build_wall_s": 59.21,
+        "binary_mib": 12
+      }
+    },
+    "references": {
+      "rust": "rustc 1.100.0 (--release)",
+      "go": "go 1.27.1",
+      "node": "Node.js v22.23.5 (V8)",
+      "pypy3": "PyPy 7.3.15 (Python 3.9.18)",
+      "cpython": "CPython 3.12.16"
+    }
+  },
+  "langarena_runtime_scores_rust_scaled": {
+    "local": {
+      "rust": 90.6,
+      "go": 72.5,
+      "node": 51.7,
+      "shiki-0.14.1": 22.6,
+      "shiki-0.14.2": 22.4,
+      "shiki-0.14.0": 20.4
+    },
+    "official_board_2026_11_28": {
+      "Rust": 90.6,
+      "C++/G++": 88.4,
+      "C/Gcc": 87.1,
+      "Zig": 80.9,
+      "Java/OpenJDK": 79.9,
+      "C#/JIT": 79.4,
+      "Go": 77.5,
+      "TypeScript/Node/Default": 58.1,
+      "Swift": 57.8,
+      "Ruby/Spinel/Clang": 51.5,
+      "Python/PYPY": 43.3
+    }
+  },
+  "astar_native_counts_test_js": {
+    "Graph::AStar": {
+      "v0.14.0": {
+        "alloc": 1406,
+        "free": 1406,
+        "retain": 3174,
+        "release": 4580
+      },
+      "v0.14.1": {
+        "alloc": 1578,
+        "free": 1578,
+        "retain": 8694,
+        "release": 10272
+      },
+      "v0.14.2": {
+        "alloc": 1578,
+        "free": 1578,
+        "retain": 8694,
+        "release": 10272
+      }
+    },
+    "Maze::AStar": {
+      "v0.14.0": {
+        "alloc": 148881,
+        "free": 148881,
+        "retain": 320775,
+        "release": 469656
+      },
+      "v0.14.1": {
+        "alloc": 164127,
+        "free": 164127,
+        "retain": 718803,
+        "release": 882930
+      },
+      "v0.14.2": {
+        "alloc": 164127,
+        "free": 164127,
+        "retain": 718803,
+        "release": 882930
+      }
+    }
+  },
+  "run_js": {
+    "shiki-0.14.0": {
+      "summary_s": 4318.558,
+      "wall_s": 4318.558,
+      "peak_rss_mib": 666.13,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 46.445,
+          "raw_time_s": 9.289,
+          "scale": 5.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 44.975,
+          "raw_time_s": 8.995,
+          "scale": 5.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 19.415,
+          "raw_time_s": 19.415,
+          "scale": 1.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 183.763,
+          "raw_time_s": 183.763,
+          "scale": 1.0
+        },
+        "Matmul::Single": {
+          "time_s": 22.962,
+          "raw_time_s": 22.962,
+          "scale": 1.0
+        },
+        "Matmul::T4": {
+          "time_s": 6.399,
+          "raw_time_s": 6.399,
+          "scale": 1.0
+        },
+        "Matmul::T8": {
+          "time_s": 6.568,
+          "raw_time_s": 6.568,
+          "scale": 1.0
+        },
+        "Matmul::T16": {
+          "time_s": 6.217,
+          "raw_time_s": 6.217,
+          "scale": 1.0
+        },
+        "Base64::Encode": {
+          "time_s": 57.18,
+          "raw_time_s": 2.859,
+          "scale": 20.0
+        },
+        "Base64::Decode": {
+          "time_s": 3.475,
+          "raw_time_s": 3.475,
+          "scale": 1.0
+        },
+        "Json::Generate": {
+          "time_s": 49.66,
+          "raw_time_s": 4.966,
+          "scale": 10.0
+        },
+        "Json::ParseDom": {
+          "time_s": 133.14,
+          "raw_time_s": 13.314,
+          "scale": 10.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 39.04,
+          "raw_time_s": 3.904,
+          "scale": 10.0
+        },
+        "CSV::Parse": {
+          "time_s": 441.14,
+          "raw_time_s": 44.114,
+          "scale": 10.0
+        },
+        "Etc::Sieve": {
+          "time_s": 37.09,
+          "raw_time_s": 3.709,
+          "scale": 10.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 222.03,
+          "raw_time_s": 22.203,
+          "scale": 10.0
+        },
+        "Etc::NeuralNet": {
+          "time_s": 772.75,
+          "raw_time_s": 15.455,
+          "scale": 50.0
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 48.8,
+          "raw_time_s": 2.44,
+          "scale": 20.0
+        },
+        "Etc::GameOfLife": {
+          "time_s": 154.15,
+          "raw_time_s": 15.415,
+          "scale": 10.0
+        },
+        "Etc::Words": {
+          "time_s": 79.11,
+          "raw_time_s": 7.911,
+          "scale": 10.0
+        },
+        "Etc::LogParser": {
+          "time_s": 9.013,
+          "raw_time_s": 9.013,
+          "scale": 1.0
+        },
+        "Template::Regex": {
+          "time_s": 111.43,
+          "raw_time_s": 11.143,
+          "scale": 10.0
+        },
+        "Template::Parse": {
+          "time_s": 152.25,
+          "raw_time_s": 15.225,
+          "scale": 10.0
+        },
+        "Sort::Quick": {
+          "time_s": 6.57,
+          "raw_time_s": 0.657,
+          "scale": 10.0
+        },
+        "Sort::Merge": {
+          "time_s": 22.88,
+          "raw_time_s": 2.288,
+          "scale": 10.0
+        },
+        "Sort::Self": {
+          "time_s": 1.107,
+          "raw_time_s": 1.107,
+          "scale": 1.0
+        },
+        "Graph::BFS": {
+          "time_s": 15.84,
+          "raw_time_s": 3.168,
+          "scale": 5.0
+        },
+        "Graph::DFS": {
+          "time_s": 102.535,
+          "raw_time_s": 20.507,
+          "scale": 5.0
+        },
+        "Graph::AStar": {
+          "time_s": 257.2,
+          "raw_time_s": 12.86,
+          "scale": 20.0
+        },
+        "Hash::SHA256": {
+          "time_s": 59.2,
+          "raw_time_s": 2.96,
+          "scale": 20.0
+        },
+        "Hash::CRC32": {
+          "time_s": 7.67,
+          "raw_time_s": 7.67,
+          "scale": 1.0
+        },
+        "Calculator::Ast": {
+          "time_s": 154.41,
+          "raw_time_s": 15.441,
+          "scale": 10.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 40.89,
+          "raw_time_s": 4.089,
+          "scale": 10.0
+        },
+        "Maze::Generator": {
+          "time_s": 61.792,
+          "raw_time_s": 61.792,
+          "scale": 1.0
+        },
+        "Maze::BFS": {
+          "time_s": 18.06,
+          "raw_time_s": 1.806,
+          "scale": 10.0
+        },
+        "Maze::AStar": {
+          "time_s": 98.76,
+          "raw_time_s": 9.876,
+          "scale": 10.0
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 6.3,
+          "raw_time_s": 0.63,
+          "scale": 10.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 3.081,
+          "raw_time_s": 3.081,
+          "scale": 1.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 61.92,
+          "raw_time_s": 3.096,
+          "scale": 20.0
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 13.669,
+          "raw_time_s": 13.669,
+          "scale": 1.0
+        },
+        "Compress::BWTEncode": {
+          "time_s": 177.25,
+          "raw_time_s": 35.45,
+          "scale": 5.0
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.83,
+          "raw_time_s": 0.883,
+          "scale": 10.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.01,
+          "raw_time_s": 2.301,
+          "scale": 10.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 301.1,
+          "raw_time_s": 30.11,
+          "scale": 10.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 39.75,
+          "raw_time_s": 3.975,
+          "scale": 10.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 86.18,
+          "raw_time_s": 8.618,
+          "scale": 10.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.062,
+          "raw_time_s": 7.062,
+          "scale": 1.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 72.34,
+          "raw_time_s": 3.617,
+          "scale": 20.0
+        },
+        "Distance::Jaro": {
+          "time_s": 10.8,
+          "raw_time_s": 1.08,
+          "scale": 10.0
+        },
+        "Distance::NGram": {
+          "time_s": 13.35,
+          "raw_time_s": 1.335,
+          "scale": 10.0
+        }
+      }
+    },
+    "shiki-0.14.1": {
+      "summary_s": 4943.965,
+      "wall_s": 4943.965,
+      "peak_rss_mib": 729.17,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 45.935,
+          "raw_time_s": 9.187,
+          "scale": 5.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 45.1,
+          "raw_time_s": 9.02,
+          "scale": 5.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 20.384,
+          "raw_time_s": 20.384,
+          "scale": 1.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 191.732,
+          "raw_time_s": 191.732,
+          "scale": 1.0
+        },
+        "Matmul::Single": {
+          "time_s": 15.671,
+          "raw_time_s": 15.671,
+          "scale": 1.0
+        },
+        "Matmul::T4": {
+          "time_s": 4.537,
+          "raw_time_s": 4.537,
+          "scale": 1.0
+        },
+        "Matmul::T8": {
+          "time_s": 4.711,
+          "raw_time_s": 4.711,
+          "scale": 1.0
+        },
+        "Matmul::T16": {
+          "time_s": 4.417,
+          "raw_time_s": 4.417,
+          "scale": 1.0
+        },
+        "Base64::Encode": {
+          "time_s": 67.62,
+          "raw_time_s": 3.381,
+          "scale": 20.0
+        },
+        "Base64::Decode": {
+          "time_s": 3.316,
+          "raw_time_s": 3.316,
+          "scale": 1.0
+        },
+        "Json::Generate": {
+          "time_s": 47.29,
+          "raw_time_s": 4.729,
+          "scale": 10.0
+        },
+        "Json::ParseDom": {
+          "time_s": 30.29,
+          "raw_time_s": 3.029,
+          "scale": 10.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 38.51,
+          "raw_time_s": 3.851,
+          "scale": 10.0
+        },
+        "CSV::Parse": {
+          "time_s": 39.92,
+          "raw_time_s": 3.992,
+          "scale": 10.0
+        },
+        "Etc::Sieve": {
+          "time_s": 33.24,
+          "raw_time_s": 3.324,
+          "scale": 10.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 213.89,
+          "raw_time_s": 21.389,
+          "scale": 10.0
+        },
+        "Etc::NeuralNet": {
+          "time_s": 792.1,
+          "raw_time_s": 15.842,
+          "scale": 50.0
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 48.36,
+          "raw_time_s": 2.418,
+          "scale": 20.0
+        },
+        "Etc::GameOfLife": {
+          "time_s": 166.69,
+          "raw_time_s": 16.669,
+          "scale": 10.0
+        },
+        "Etc::Words": {
+          "time_s": 78.74,
+          "raw_time_s": 7.874,
+          "scale": 10.0
+        },
+        "Etc::LogParser": {
+          "time_s": 8.57,
+          "raw_time_s": 8.57,
+          "scale": 1.0
+        },
+        "Template::Regex": {
+          "time_s": 108.59,
+          "raw_time_s": 10.859,
+          "scale": 10.0
+        },
+        "Template::Parse": {
+          "time_s": 171.75,
+          "raw_time_s": 17.175,
+          "scale": 10.0
+        },
+        "Sort::Quick": {
+          "time_s": 6.11,
+          "raw_time_s": 0.611,
+          "scale": 10.0
+        },
+        "Sort::Merge": {
+          "time_s": 22.52,
+          "raw_time_s": 2.252,
+          "scale": 10.0
+        },
+        "Sort::Self": {
+          "time_s": 1.202,
+          "raw_time_s": 1.202,
+          "scale": 1.0
+        },
+        "Graph::BFS": {
+          "time_s": 15.955,
+          "raw_time_s": 3.191,
+          "scale": 5.0
+        },
+        "Graph::DFS": {
+          "time_s": 104.52,
+          "raw_time_s": 20.904,
+          "scale": 5.0
+        },
+        "Graph::AStar": {
+          "time_s": 1202.84,
+          "raw_time_s": 60.142,
+          "scale": 20.0
+        },
+        "Hash::SHA256": {
+          "time_s": 59.74,
+          "raw_time_s": 2.987,
+          "scale": 20.0
+        },
+        "Hash::CRC32": {
+          "time_s": 7.564,
+          "raw_time_s": 7.564,
+          "scale": 1.0
+        },
+        "Calculator::Ast": {
+          "time_s": 156.72,
+          "raw_time_s": 15.672,
+          "scale": 10.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 28.0,
+          "raw_time_s": 2.8,
+          "scale": 10.0
+        },
+        "Maze::Generator": {
+          "time_s": 62.391,
+          "raw_time_s": 62.391,
+          "scale": 1.0
+        },
+        "Maze::BFS": {
+          "time_s": 17.77,
+          "raw_time_s": 1.777,
+          "scale": 10.0
+        },
+        "Maze::AStar": {
+          "time_s": 252.64,
+          "raw_time_s": 25.264,
+          "scale": 10.0
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.84,
+          "raw_time_s": 0.584,
+          "scale": 10.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.498,
+          "raw_time_s": 2.498,
+          "scale": 1.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 63.62,
+          "raw_time_s": 3.181,
+          "scale": 20.0
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 14.746,
+          "raw_time_s": 14.746,
+          "scale": 1.0
+        },
+        "Compress::BWTEncode": {
+          "time_s": 197.11,
+          "raw_time_s": 39.422,
+          "scale": 5.0
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.38,
+          "raw_time_s": 0.838,
+          "scale": 10.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.2,
+          "raw_time_s": 2.32,
+          "scale": 10.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 308.88,
+          "raw_time_s": 30.888,
+          "scale": 10.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 41.09,
+          "raw_time_s": 4.109,
+          "scale": 10.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 61.78,
+          "raw_time_s": 6.178,
+          "scale": 10.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.286,
+          "raw_time_s": 7.286,
+          "scale": 1.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 67.18,
+          "raw_time_s": 3.359,
+          "scale": 20.0
+        },
+        "Distance::Jaro": {
+          "time_s": 10.11,
+          "raw_time_s": 1.011,
+          "scale": 10.0
+        },
+        "Distance::NGram": {
+          "time_s": 12.91,
+          "raw_time_s": 1.291,
+          "scale": 10.0
+        }
+      }
+    },
+    "shiki-0.14.2": {
+      "summary_s": 4945.757,
+      "wall_s": 4945.757,
+      "peak_rss_mib": 729.8,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 46.73,
+          "raw_time_s": 9.346,
+          "scale": 5.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 45.09,
+          "raw_time_s": 9.018,
+          "scale": 5.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 19.694,
+          "raw_time_s": 19.694,
+          "scale": 1.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 189.725,
+          "raw_time_s": 189.725,
+          "scale": 1.0
+        },
+        "Matmul::Single": {
+          "time_s": 14.393,
+          "raw_time_s": 14.393,
+          "scale": 1.0
+        },
+        "Matmul::T4": {
+          "time_s": 4.411,
+          "raw_time_s": 4.411,
+          "scale": 1.0
+        },
+        "Matmul::T8": {
+          "time_s": 4.39,
+          "raw_time_s": 4.39,
+          "scale": 1.0
+        },
+        "Matmul::T16": {
+          "time_s": 4.25,
+          "raw_time_s": 4.25,
+          "scale": 1.0
+        },
+        "Base64::Encode": {
+          "time_s": 70.5,
+          "raw_time_s": 3.525,
+          "scale": 20.0
+        },
+        "Base64::Decode": {
+          "time_s": 3.447,
+          "raw_time_s": 3.447,
+          "scale": 1.0
+        },
+        "Json::Generate": {
+          "time_s": 48.58,
+          "raw_time_s": 4.858,
+          "scale": 10.0
+        },
+        "Json::ParseDom": {
+          "time_s": 30.22,
+          "raw_time_s": 3.022,
+          "scale": 10.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 38.64,
+          "raw_time_s": 3.864,
+          "scale": 10.0
+        },
+        "CSV::Parse": {
+          "time_s": 40.15,
+          "raw_time_s": 4.015,
+          "scale": 10.0
+        },
+        "Etc::Sieve": {
+          "time_s": 33.68,
+          "raw_time_s": 3.368,
+          "scale": 10.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 216.95,
+          "raw_time_s": 21.695,
+          "scale": 10.0
+        },
+        "Etc::NeuralNet": {
+          "time_s": 787.05,
+          "raw_time_s": 15.741,
+          "scale": 50.0
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 49.66,
+          "raw_time_s": 2.483,
+          "scale": 20.0
+        },
+        "Etc::GameOfLife": {
+          "time_s": 175.36,
+          "raw_time_s": 17.536,
+          "scale": 10.0
+        },
+        "Etc::Words": {
+          "time_s": 80.81,
+          "raw_time_s": 8.081,
+          "scale": 10.0
+        },
+        "Etc::LogParser": {
+          "time_s": 8.445,
+          "raw_time_s": 8.445,
+          "scale": 1.0
+        },
+        "Template::Regex": {
+          "time_s": 109.83,
+          "raw_time_s": 10.983,
+          "scale": 10.0
+        },
+        "Template::Parse": {
+          "time_s": 169.3,
+          "raw_time_s": 16.93,
+          "scale": 10.0
+        },
+        "Sort::Quick": {
+          "time_s": 6.57,
+          "raw_time_s": 0.657,
+          "scale": 10.0
+        },
+        "Sort::Merge": {
+          "time_s": 22.08,
+          "raw_time_s": 2.208,
+          "scale": 10.0
+        },
+        "Sort::Self": {
+          "time_s": 1.112,
+          "raw_time_s": 1.112,
+          "scale": 1.0
+        },
+        "Graph::BFS": {
+          "time_s": 16.67,
+          "raw_time_s": 3.334,
+          "scale": 5.0
+        },
+        "Graph::DFS": {
+          "time_s": 104.27,
+          "raw_time_s": 20.854,
+          "scale": 5.0
+        },
+        "Graph::AStar": {
+          "time_s": 1187.08,
+          "raw_time_s": 59.354,
+          "scale": 20.0
+        },
+        "Hash::SHA256": {
+          "time_s": 61.24,
+          "raw_time_s": 3.062,
+          "scale": 20.0
+        },
+        "Hash::CRC32": {
+          "time_s": 7.755,
+          "raw_time_s": 7.755,
+          "scale": 1.0
+        },
+        "Calculator::Ast": {
+          "time_s": 154.27,
+          "raw_time_s": 15.427,
+          "scale": 10.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 27.56,
+          "raw_time_s": 2.756,
+          "scale": 10.0
+        },
+        "Maze::Generator": {
+          "time_s": 62.916,
+          "raw_time_s": 62.916,
+          "scale": 1.0
+        },
+        "Maze::BFS": {
+          "time_s": 17.55,
+          "raw_time_s": 1.755,
+          "scale": 10.0
+        },
+        "Maze::AStar": {
+          "time_s": 259.38,
+          "raw_time_s": 25.938,
+          "scale": 10.0
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.82,
+          "raw_time_s": 0.582,
+          "scale": 10.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.555,
+          "raw_time_s": 2.555,
+          "scale": 1.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 63.34,
+          "raw_time_s": 3.167,
+          "scale": 20.0
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 14.784,
+          "raw_time_s": 14.784,
+          "scale": 1.0
+        },
+        "Compress::BWTEncode": {
+          "time_s": 193.885,
+          "raw_time_s": 38.777,
+          "scale": 5.0
+        },
+        "Compress::BWTDecode": {
+          "time_s": 9.26,
+          "raw_time_s": 0.926,
+          "scale": 10.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.16,
+          "raw_time_s": 2.316,
+          "scale": 10.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 304.63,
+          "raw_time_s": 30.463,
+          "scale": 10.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 40.93,
+          "raw_time_s": 4.093,
+          "scale": 10.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 63.96,
+          "raw_time_s": 6.396,
+          "scale": 10.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.185,
+          "raw_time_s": 7.185,
+          "scale": 1.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 73.16,
+          "raw_time_s": 3.658,
+          "scale": 20.0
+        },
+        "Distance::Jaro": {
+          "time_s": 10.06,
+          "raw_time_s": 1.006,
+          "scale": 10.0
+        },
+        "Distance::NGram": {
+          "time_s": 13.27,
+          "raw_time_s": 1.327,
+          "scale": 10.0
+        }
+      }
+    },
+    "rust": {
+      "summary_s": 131.5249,
+      "wall_s": 164.2389,
+      "peak_rss_mib": 200.86,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 5.732
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.727
+        },
+        "Brainfuck::Array": {
+          "time_s": 2.655
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 3.31
+        },
+        "Matmul::Single": {
+          "time_s": 18.984
+        },
+        "Matmul::T4": {
+          "time_s": 3.943
+        },
+        "Matmul::T8": {
+          "time_s": 3.796
+        },
+        "Matmul::T16": {
+          "time_s": 3.504
+        },
+        "Base64::Encode": {
+          "time_s": 0.423
+        },
+        "Base64::Decode": {
+          "time_s": 0.49
+        },
+        "Json::Generate": {
+          "time_s": 0.504
+        },
+        "Json::ParseDom": {
+          "time_s": 2.27
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.77
+        },
+        "CSV::Parse": {
+          "time_s": 1.823
+        },
+        "Etc::Sieve": {
+          "time_s": 3.321
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 2.257
+        },
+        "Etc::NeuralNet": {
+          "time_s": 2.492
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 1.584
+        },
+        "Etc::GameOfLife": {
+          "time_s": 3.388
+        },
+        "Etc::Words": {
+          "time_s": 1.646
+        },
+        "Etc::LogParser": {
+          "time_s": 0.647
+        },
+        "Template::Regex": {
+          "time_s": 8.595
+        },
+        "Template::Parse": {
+          "time_s": 2.263
+        },
+        "Sort::Quick": {
+          "time_s": 2.087
+        },
+        "Sort::Merge": {
+          "time_s": 2.783
+        },
+        "Sort::Self": {
+          "time_s": 0.665
+        },
+        "Graph::BFS": {
+          "time_s": 2.104
+        },
+        "Graph::DFS": {
+          "time_s": 2.23
+        },
+        "Graph::AStar": {
+          "time_s": 5.282
+        },
+        "Hash::SHA256": {
+          "time_s": 2.039
+        },
+        "Hash::CRC32": {
+          "time_s": 0.385
+        },
+        "Calculator::Ast": {
+          "time_s": 1.83
+        },
+        "Calculator::Interpreter": {
+          "time_s": 2.584
+        },
+        "Maze::Generator": {
+          "time_s": 2.099
+        },
+        "Maze::BFS": {
+          "time_s": 2.203
+        },
+        "Maze::AStar": {
+          "time_s": 4.195
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 2.362
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.153
+        },
+        "CLBG::Nbody": {
+          "time_s": 2.268
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 1.861
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.993
+        },
+        "Compress::BWTDecode": {
+          "time_s": 1.647
+        },
+        "Compress::HuffEncode": {
+          "time_s": 1.311
+        },
+        "Compress::HuffDecode": {
+          "time_s": 1.697
+        },
+        "Compress::ArithEncode": {
+          "time_s": 2.494
+        },
+        "Compress::ArithDecode": {
+          "time_s": 3.21
+        },
+        "Compress::LZWEncode": {
+          "time_s": 1.316
+        },
+        "Compress::LZWDecode": {
+          "time_s": 1.402
+        },
+        "Distance::Jaro": {
+          "time_s": 2.277
+        },
+        "Distance::NGram": {
+          "time_s": 0.921
+        }
+      }
+    },
+    "go": {
+      "summary_s": 205.5087,
+      "wall_s": 274.4736,
+      "peak_rss_mib": 2410.32,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 3.061
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.664
+        },
+        "Brainfuck::Array": {
+          "time_s": 4.041
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 3.051
+        },
+        "Matmul::Single": {
+          "time_s": 13.153
+        },
+        "Matmul::T4": {
+          "time_s": 3.332
+        },
+        "Matmul::T8": {
+          "time_s": 3.292
+        },
+        "Matmul::T16": {
+          "time_s": 3.3
+        },
+        "Base64::Encode": {
+          "time_s": 4.734
+        },
+        "Base64::Decode": {
+          "time_s": 3.493
+        },
+        "Json::Generate": {
+          "time_s": 3.924
+        },
+        "Json::ParseDom": {
+          "time_s": 2.552
+        },
+        "Json::ParseMapping": {
+          "time_s": 3.935
+        },
+        "CSV::Parse": {
+          "time_s": 5.391
+        },
+        "Etc::Sieve": {
+          "time_s": 4.154
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 3.257
+        },
+        "Etc::NeuralNet": {
+          "time_s": 3.564
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 3.293
+        },
+        "Etc::GameOfLife": {
+          "time_s": 2.381
+        },
+        "Etc::Words": {
+          "time_s": 2.095
+        },
+        "Etc::LogParser": {
+          "time_s": 1.831
+        },
+        "Template::Regex": {
+          "time_s": 21.531
+        },
+        "Template::Parse": {
+          "time_s": 2.8
+        },
+        "Sort::Quick": {
+          "time_s": 2.406
+        },
+        "Sort::Merge": {
+          "time_s": 3.05
+        },
+        "Sort::Self": {
+          "time_s": 2.339
+        },
+        "Graph::BFS": {
+          "time_s": 4.551
+        },
+        "Graph::DFS": {
+          "time_s": 2.456
+        },
+        "Graph::AStar": {
+          "time_s": 8.755
+        },
+        "Hash::SHA256": {
+          "time_s": 2.542
+        },
+        "Hash::CRC32": {
+          "time_s": 5.502
+        },
+        "Calculator::Ast": {
+          "time_s": 1.717
+        },
+        "Calculator::Interpreter": {
+          "time_s": 1.904
+        },
+        "Maze::Generator": {
+          "time_s": 2.478
+        },
+        "Maze::BFS": {
+          "time_s": 8.352
+        },
+        "Maze::AStar": {
+          "time_s": 11.237
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 2.123
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.811
+        },
+        "CLBG::Nbody": {
+          "time_s": 3.141
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 1.765
+        },
+        "Compress::BWTEncode": {
+          "time_s": 8.026
+        },
+        "Compress::BWTDecode": {
+          "time_s": 3.525
+        },
+        "Compress::HuffEncode": {
+          "time_s": 1.857
+        },
+        "Compress::HuffDecode": {
+          "time_s": 2.225
+        },
+        "Compress::ArithEncode": {
+          "time_s": 2.669
+        },
+        "Compress::ArithDecode": {
+          "time_s": 2.705
+        },
+        "Compress::LZWEncode": {
+          "time_s": 5.106
+        },
+        "Compress::LZWDecode": {
+          "time_s": 6.171
+        },
+        "Distance::Jaro": {
+          "time_s": 1.789
+        },
+        "Distance::NGram": {
+          "time_s": 1.48
+        }
+      }
+    },
+    "node": {
+      "summary_s": 400.7892,
+      "wall_s": 503.7668,
+      "peak_rss_mib": 2345.18,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 8.43
+        },
+        "Binarytrees::Arena": {
+          "time_s": 8.624
+        },
+        "Brainfuck::Array": {
+          "time_s": 8.143
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 8.908
+        },
+        "Matmul::Single": {
+          "time_s": 19.016
+        },
+        "Matmul::T4": {
+          "time_s": 21.197
+        },
+        "Matmul::T8": {
+          "time_s": 13.847
+        },
+        "Matmul::T16": {
+          "time_s": 16.256
+        },
+        "Base64::Encode": {
+          "time_s": 3.702
+        },
+        "Base64::Decode": {
+          "time_s": 2.475
+        },
+        "Json::Generate": {
+          "time_s": 2.478
+        },
+        "Json::ParseDom": {
+          "time_s": 1.114
+        },
+        "Json::ParseMapping": {
+          "time_s": 2.73
+        },
+        "CSV::Parse": {
+          "time_s": 9.313
+        },
+        "Etc::Sieve": {
+          "time_s": 5.429
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 8.298
+        },
+        "Etc::NeuralNet": {
+          "time_s": 6.365
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 3.536
+        },
+        "Etc::GameOfLife": {
+          "time_s": 6.573
+        },
+        "Etc::Words": {
+          "time_s": 5.196
+        },
+        "Etc::LogParser": {
+          "time_s": 2.408
+        },
+        "Template::Regex": {
+          "time_s": 7.474
+        },
+        "Template::Parse": {
+          "time_s": 28.164
+        },
+        "Sort::Quick": {
+          "time_s": 4.487
+        },
+        "Sort::Merge": {
+          "time_s": 7.213
+        },
+        "Sort::Self": {
+          "time_s": 10.639
+        },
+        "Graph::BFS": {
+          "time_s": 5.354
+        },
+        "Graph::DFS": {
+          "time_s": 6.209
+        },
+        "Graph::AStar": {
+          "time_s": 16.325
+        },
+        "Hash::SHA256": {
+          "time_s": 11.477
+        },
+        "Hash::CRC32": {
+          "time_s": 6.223
+        },
+        "Calculator::Ast": {
+          "time_s": 1.721
+        },
+        "Calculator::Interpreter": {
+          "time_s": 8.579
+        },
+        "Maze::Generator": {
+          "time_s": 6.246
+        },
+        "Maze::BFS": {
+          "time_s": 9.94
+        },
+        "Maze::AStar": {
+          "time_s": 7.962
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 3.503
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.199
+        },
+        "CLBG::Nbody": {
+          "time_s": 4.375
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 3.515
+        },
+        "Compress::BWTEncode": {
+          "time_s": 12.228
+        },
+        "Compress::BWTDecode": {
+          "time_s": 5.277
+        },
+        "Compress::HuffEncode": {
+          "time_s": 4.472
+        },
+        "Compress::HuffDecode": {
+          "time_s": 21.687
+        },
+        "Compress::ArithEncode": {
+          "time_s": 3.875
+        },
+        "Compress::ArithDecode": {
+          "time_s": 2.485
+        },
+        "Compress::LZWEncode": {
+          "time_s": 6.255
+        },
+        "Compress::LZWDecode": {
+          "time_s": 21.797
+        },
+        "Distance::Jaro": {
+          "time_s": 4.218
+        },
+        "Distance::NGram": {
+          "time_s": 2.854
+        }
+      }
+    }
+  },
+  "test_js": {
+    "shiki-0.14.0": {
+      "summary_s": 1.7064,
+      "wall_s": 2.7306,
+      "peak_rss_mib": 11.85,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001
+        },
+        "Matmul::Single": {
+          "time_s": 0.002
+        },
+        "Matmul::T4": {
+          "time_s": 0.002
+        },
+        "Matmul::T8": {
+          "time_s": 0.003
+        },
+        "Matmul::T16": {
+          "time_s": 0.003
+        },
+        "Base64::Encode": {
+          "time_s": 0.09
+        },
+        "Base64::Decode": {
+          "time_s": 0.073
+        },
+        "Json::Generate": {
+          "time_s": 0.001
+        },
+        "Json::ParseDom": {
+          "time_s": 0.004
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001
+        },
+        "CSV::Parse": {
+          "time_s": 0.002
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.103
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.934
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.016
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001
+        },
+        "Etc::Words": {
+          "time_s": 0.004
+        },
+        "Etc::LogParser": {
+          "time_s": 0.009
+        },
+        "Template::Regex": {
+          "time_s": 0.001
+        },
+        "Template::Parse": {
+          "time_s": 0.001
+        },
+        "Sort::Quick": {
+          "time_s": 0.065
+        },
+        "Sort::Merge": {
+          "time_s": 0.223
+        },
+        "Sort::Self": {
+          "time_s": 0.01
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.001
+        },
+        "Graph::AStar": {
+          "time_s": 0.0
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009
+        },
+        "Maze::Generator": {
+          "time_s": 0.033
+        },
+        "Maze::BFS": {
+          "time_s": 0.007
+        },
+        "Maze::AStar": {
+          "time_s": 0.038
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.001
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.001
+        }
+      }
+    },
+    "shiki-0.14.1": {
+      "summary_s": 1.7105,
+      "wall_s": 2.741,
+      "peak_rss_mib": 12.34,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001
+        },
+        "Matmul::Single": {
+          "time_s": 0.002
+        },
+        "Matmul::T4": {
+          "time_s": 0.002
+        },
+        "Matmul::T8": {
+          "time_s": 0.002
+        },
+        "Matmul::T16": {
+          "time_s": 0.003
+        },
+        "Base64::Encode": {
+          "time_s": 0.093
+        },
+        "Base64::Decode": {
+          "time_s": 0.072
+        },
+        "Json::Generate": {
+          "time_s": 0.001
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001
+        },
+        "CSV::Parse": {
+          "time_s": 0.0
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.099
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.947
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.016
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001
+        },
+        "Etc::Words": {
+          "time_s": 0.004
+        },
+        "Etc::LogParser": {
+          "time_s": 0.001
+        },
+        "Template::Regex": {
+          "time_s": 0.001
+        },
+        "Template::Parse": {
+          "time_s": 0.001
+        },
+        "Sort::Quick": {
+          "time_s": 0.067
+        },
+        "Sort::Merge": {
+          "time_s": 0.222
+        },
+        "Sort::Self": {
+          "time_s": 0.01
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.001
+        },
+        "Graph::AStar": {
+          "time_s": 0.001
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009
+        },
+        "Maze::Generator": {
+          "time_s": 0.033
+        },
+        "Maze::BFS": {
+          "time_s": 0.006
+        },
+        "Maze::AStar": {
+          "time_s": 0.098
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.001
+        }
+      }
+    },
+    "shiki-0.14.2": {
+      "summary_s": 1.6803,
+      "wall_s": 2.7246,
+      "peak_rss_mib": 12.5,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001
+        },
+        "Matmul::Single": {
+          "time_s": 0.002
+        },
+        "Matmul::T4": {
+          "time_s": 0.002
+        },
+        "Matmul::T8": {
+          "time_s": 0.002
+        },
+        "Matmul::T16": {
+          "time_s": 0.002
+        },
+        "Base64::Encode": {
+          "time_s": 0.093
+        },
+        "Base64::Decode": {
+          "time_s": 0.08
+        },
+        "Json::Generate": {
+          "time_s": 0.001
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001
+        },
+        "CSV::Parse": {
+          "time_s": 0.0
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.104
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.894
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.017
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001
+        },
+        "Etc::Words": {
+          "time_s": 0.004
+        },
+        "Etc::LogParser": {
+          "time_s": 0.001
+        },
+        "Template::Regex": {
+          "time_s": 0.001
+        },
+        "Template::Parse": {
+          "time_s": 0.001
+        },
+        "Sort::Quick": {
+          "time_s": 0.064
+        },
+        "Sort::Merge": {
+          "time_s": 0.224
+        },
+        "Sort::Self": {
+          "time_s": 0.01
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.001
+        },
+        "Graph::AStar": {
+          "time_s": 0.001
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009
+        },
+        "Maze::Generator": {
+          "time_s": 0.034
+        },
+        "Maze::BFS": {
+          "time_s": 0.006
+        },
+        "Maze::AStar": {
+          "time_s": 0.1
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.001
+        }
+      }
+    },
+    "rust": {
+      "summary_s": 0.078,
+      "wall_s": 0.1388,
+      "peak_rss_mib": 11.75,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0
+        },
+        "Matmul::Single": {
+          "time_s": 0.0
+        },
+        "Matmul::T4": {
+          "time_s": 0.002
+        },
+        "Matmul::T8": {
+          "time_s": 0.003
+        },
+        "Matmul::T16": {
+          "time_s": 0.009
+        },
+        "Base64::Encode": {
+          "time_s": 0.001
+        },
+        "Base64::Decode": {
+          "time_s": 0.001
+        },
+        "Json::Generate": {
+          "time_s": 0.0
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0
+        },
+        "CSV::Parse": {
+          "time_s": 0.0
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.001
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.003
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.001
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0
+        },
+        "Etc::Words": {
+          "time_s": 0.0
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0
+        },
+        "Template::Regex": {
+          "time_s": 0.0
+        },
+        "Template::Parse": {
+          "time_s": 0.0
+        },
+        "Sort::Quick": {
+          "time_s": 0.019
+        },
+        "Sort::Merge": {
+          "time_s": 0.026
+        },
+        "Sort::Self": {
+          "time_s": 0.007
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.0
+        },
+        "Graph::AStar": {
+          "time_s": 0.0
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.0
+        },
+        "Maze::Generator": {
+          "time_s": 0.001
+        },
+        "Maze::BFS": {
+          "time_s": 0.0
+        },
+        "Maze::AStar": {
+          "time_s": 0.001
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.0
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.0
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.0
+        }
+      }
+    },
+    "go": {
+      "summary_s": 0.0891,
+      "wall_s": 0.2977,
+      "peak_rss_mib": 12.34,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0
+        },
+        "Matmul::Single": {
+          "time_s": 0.0
+        },
+        "Matmul::T4": {
+          "time_s": 0.001
+        },
+        "Matmul::T8": {
+          "time_s": 0.0
+        },
+        "Matmul::T16": {
+          "time_s": 0.001
+        },
+        "Base64::Encode": {
+          "time_s": 0.002
+        },
+        "Base64::Decode": {
+          "time_s": 0.002
+        },
+        "Json::Generate": {
+          "time_s": 0.0
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0
+        },
+        "CSV::Parse": {
+          "time_s": 0.0
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.002
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.004
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.001
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0
+        },
+        "Etc::Words": {
+          "time_s": 0.0
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0
+        },
+        "Template::Regex": {
+          "time_s": 0.0
+        },
+        "Template::Parse": {
+          "time_s": 0.0
+        },
+        "Sort::Quick": {
+          "time_s": 0.021
+        },
+        "Sort::Merge": {
+          "time_s": 0.028
+        },
+        "Sort::Self": {
+          "time_s": 0.021
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.0
+        },
+        "Graph::AStar": {
+          "time_s": 0.0
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.0
+        },
+        "Maze::Generator": {
+          "time_s": 0.001
+        },
+        "Maze::BFS": {
+          "time_s": 0.001
+        },
+        "Maze::AStar": {
+          "time_s": 0.002
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.0
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.0
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.0
+        }
+      }
+    },
+    "node": {
+      "summary_s": 0.3202,
+      "wall_s": 0.7384,
+      "peak_rss_mib": 55.23,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0
+        },
+        "Matmul::Single": {
+          "time_s": 0.005
+        },
+        "Matmul::T4": {
+          "time_s": 0.003
+        },
+        "Matmul::T8": {
+          "time_s": 0.003
+        },
+        "Matmul::T16": {
+          "time_s": 0.008
+        },
+        "Base64::Encode": {
+          "time_s": 0.006
+        },
+        "Base64::Decode": {
+          "time_s": 0.004
+        },
+        "Json::Generate": {
+          "time_s": 0.0
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0
+        },
+        "CSV::Parse": {
+          "time_s": 0.0
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.02
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.011
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.003
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001
+        },
+        "Etc::Words": {
+          "time_s": 0.001
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0
+        },
+        "Template::Regex": {
+          "time_s": 0.0
+        },
+        "Template::Parse": {
+          "time_s": 0.0
+        },
+        "Sort::Quick": {
+          "time_s": 0.044
+        },
+        "Sort::Merge": {
+          "time_s": 0.068
+        },
+        "Sort::Self": {
+          "time_s": 0.098
+        },
+        "Graph::BFS": {
+          "time_s": 0.0
+        },
+        "Graph::DFS": {
+          "time_s": 0.0
+        },
+        "Graph::AStar": {
+          "time_s": 0.0
+        },
+        "Hash::SHA256": {
+          "time_s": 0.001
+        },
+        "Hash::CRC32": {
+          "time_s": 0.001
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.006
+        },
+        "Maze::Generator": {
+          "time_s": 0.005
+        },
+        "Maze::BFS": {
+          "time_s": 0.008
+        },
+        "Maze::AStar": {
+          "time_s": 0.009
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.003
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.001
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.003
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0
+        },
+        "Distance::NGram": {
+          "time_s": 0.0
+        }
+      }
+    },
+    "pypy3": {
+      "summary_s": 0.6859,
+      "wall_s": 3.3608,
+      "peak_rss_mib": 101.9,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.001
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.002
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.006
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.003
+        },
+        "Matmul::Single": {
+          "time_s": 0.005
+        },
+        "Matmul::T4": {
+          "time_s": 0.012
+        },
+        "Matmul::T8": {
+          "time_s": 0.018
+        },
+        "Matmul::T16": {
+          "time_s": 0.03
+        },
+        "Base64::Encode": {
+          "time_s": 0.008
+        },
+        "Base64::Decode": {
+          "time_s": 0.005
+        },
+        "Json::Generate": {
+          "time_s": 0.003
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001
+        },
+        "CSV::Parse": {
+          "time_s": 0.001
+        },
+        "Etc::Sieve": {
+          "time_s": 0.004
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.015
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.07
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.026
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.012
+        },
+        "Etc::Words": {
+          "time_s": 0.006
+        },
+        "Etc::LogParser": {
+          "time_s": 0.007
+        },
+        "Template::Regex": {
+          "time_s": 0.002
+        },
+        "Template::Parse": {
+          "time_s": 0.004
+        },
+        "Sort::Quick": {
+          "time_s": 0.082
+        },
+        "Sort::Merge": {
+          "time_s": 0.147
+        },
+        "Sort::Self": {
+          "time_s": 0.04
+        },
+        "Graph::BFS": {
+          "time_s": 0.002
+        },
+        "Graph::DFS": {
+          "time_s": 0.004
+        },
+        "Graph::AStar": {
+          "time_s": 0.002
+        },
+        "Hash::SHA256": {
+          "time_s": 0.004
+        },
+        "Hash::CRC32": {
+          "time_s": 0.002
+        },
+        "Calculator::Ast": {
+          "time_s": 0.005
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.044
+        },
+        "Maze::Generator": {
+          "time_s": 0.014
+        },
+        "Maze::BFS": {
+          "time_s": 0.004
+        },
+        "Maze::AStar": {
+          "time_s": 0.031
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.007
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.005
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.004
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.005
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.007
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.002
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.002
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.002
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.003
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.005
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.003
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.002
+        },
+        "Distance::Jaro": {
+          "time_s": 0.001
+        },
+        "Distance::NGram": {
+          "time_s": 0.008
+        }
+      }
+    },
+    "cpython": {
+      "summary_s": 2.4491,
+      "wall_s": 4.9886,
+      "peak_rss_mib": 29.72,
+      "ok": 50,
+      "total_tasks": 50,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.001
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.001
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001
+        },
+        "Matmul::Single": {
+          "time_s": 0.014
+        },
+        "Matmul::T4": {
+          "time_s": 0.02
+        },
+        "Matmul::T8": {
+          "time_s": 0.027
+        },
+        "Matmul::T16": {
+          "time_s": 0.037
+        },
+        "Base64::Encode": {
+          "time_s": 0.006
+        },
+        "Base64::Decode": {
+          "time_s": 0.008
+        },
+        "Json::Generate": {
+          "time_s": 0.001
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001
+        },
+        "CSV::Parse": {
+          "time_s": 0.001
+        },
+        "Etc::Sieve": {
+          "time_s": 0.001
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.269
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.197
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.007
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.002
+        },
+        "Etc::Words": {
+          "time_s": 0.001
+        },
+        "Etc::LogParser": {
+          "time_s": 0.002
+        },
+        "Template::Regex": {
+          "time_s": 0.001
+        },
+        "Template::Parse": {
+          "time_s": 0.001
+        },
+        "Sort::Quick": {
+          "time_s": 0.524
+        },
+        "Sort::Merge": {
+          "time_s": 1.023
+        },
+        "Sort::Self": {
+          "time_s": 0.056
+        },
+        "Graph::BFS": {
+          "time_s": 0.001
+        },
+        "Graph::DFS": {
+          "time_s": 0.001
+        },
+        "Graph::AStar": {
+          "time_s": 0.001
+        },
+        "Hash::SHA256": {
+          "time_s": 0.005
+        },
+        "Hash::CRC32": {
+          "time_s": 0.008
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.028
+        },
+        "Maze::Generator": {
+          "time_s": 0.05
+        },
+        "Maze::BFS": {
+          "time_s": 0.019
+        },
+        "Maze::AStar": {
+          "time_s": 0.031
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.002
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.027
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.02
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.027
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.001
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.001
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.001
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.001
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.001
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001
+        },
+        "Distance::Jaro": {
+          "time_s": 0.001
+        },
+        "Distance::NGram": {
+          "time_s": 0.002
+        }
+      }
+    }
+  }
+}

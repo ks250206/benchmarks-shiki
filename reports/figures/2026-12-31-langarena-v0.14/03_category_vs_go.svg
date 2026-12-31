@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="590" viewBox="0 0 840 590">
+<style>
+  .bg { fill: #ffffff; }
+  .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+  .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1e293b; }
+  .lbl-b { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+  .val { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .track { fill: #f1f5f9; }
+</style>
+<rect class="bg" width="840" height="590" rx="8"/>
+<text x="20" y="30" class="title">Shiki v0.14.2 vs Go 1.27 by Category (Geometric Mean Ratio, Lower is Better)</text>
+<text x="20" y="50" class="sub">run.js across 16 categories (50 tasks) | Green <= 2.5x Go (Matmul 1.26x, Sort 2.11x)</text>
+<line x1="352.5" y1="66" x2="352.5" y2="554" class="grid"/>
+<line x1="485.0" y1="66" x2="485.0" y2="554" class="grid"/>
+<line x1="617.5" y1="66" x2="617.5" y2="554" class="grid"/>
+<line x1="750.0" y1="66" x2="750.0" y2="554" class="grid"/>
+<text x="208" y="90" text-anchor="end" class="lbl-b">Matmul (4)</text>
+<rect x="220" y="78" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="78" width="32.7" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="90" class="val">1.26x Go</text>
+<text x="208" y="120" text-anchor="end" class="lbl-b">Sort (3)</text>
+<rect x="220" y="108" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="108" width="107.3" height="18" rx="4" fill="#16a34a"/>
+<text x="760" y="120" class="val">2.11x Go</text>
+<text x="208" y="150" text-anchor="end" class="lbl">Base64 (2)</text>
+<rect x="220" y="138" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="138" width="193.1" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="150" class="val">3.83x Go</text>
+<text x="208" y="180" text-anchor="end" class="lbl">CLBG (4)</text>
+<rect x="220" y="168" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="168" width="217.0" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="180" class="val">4.53x Go</text>
+<text x="208" y="210" text-anchor="end" class="lbl">Hash (2)</text>
+<rect x="220" y="198" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="198" width="253.2" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="210" class="val">5.83x Go</text>
+<text x="208" y="240" text-anchor="end" class="lbl">Distance (2)</text>
+<rect x="220" y="228" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="228" width="281.6" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="240" class="val">7.10x Go</text>
+<text x="208" y="270" text-anchor="end" class="lbl">CSV (1)</text>
+<rect x="220" y="258" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="258" width="288.5" height="18" rx="4" fill="#2563eb"/>
+<text x="760" y="270" class="val">7.45x Go</text>
+<text x="208" y="300" text-anchor="end" class="lbl">Maze (3)</text>
+<rect x="220" y="288" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="288" width="340.8" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="300" class="val">10.72x Go</text>
+<text x="208" y="330" text-anchor="end" class="lbl">Json (3)</text>
+<rect x="220" y="318" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="318" width="348.3" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="330" class="val">11.29x Go</text>
+<text x="208" y="360" text-anchor="end" class="lbl">Compress (8)</text>
+<rect x="220" y="348" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="348" width="364.6" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="360" class="val">12.65x Go</text>
+<text x="208" y="390" text-anchor="end" class="lbl">Brainfuck (2)</text>
+<rect x="220" y="378" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="378" width="410.5" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="390" class="val">17.41x Go</text>
+<text x="208" y="420" text-anchor="end" class="lbl">Template (2)</text>
+<rect x="220" y="408" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="408" width="411.7" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="420" class="val">17.56x Go</text>
+<text x="208" y="450" text-anchor="end" class="lbl">Graph (3)</text>
+<rect x="220" y="438" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="438" width="476.8" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="450" class="val">27.63x Go</text>
+<text x="208" y="480" text-anchor="end" class="lbl">Etc (7)</text>
+<rect x="220" y="468" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="468" width="490.2" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="480" class="val">30.32x Go</text>
+<text x="208" y="510" text-anchor="end" class="lbl">Binarytrees (2)</text>
+<rect x="220" y="498" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="498" width="498.8" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="510" class="val">32.20x Go</text>
+<text x="208" y="540" text-anchor="end" class="lbl">Calculator (2)</text>
+<rect x="220" y="528" width="530" height="18" rx="4" class="track"/>
+<rect x="220" y="528" width="515.1" height="18" rx="4" fill="#ea580c"/>
+<text x="760" y="540" class="val">36.06x Go</text>
+</svg>
