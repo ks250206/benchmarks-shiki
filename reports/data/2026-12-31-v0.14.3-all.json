@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-31",
+  "version": "v0.14.3",
+  "commit": "ca56c3fa",
+  "package": "shiki-0.14.3-x86_64-unknown-linux-gnu.zip",
+  "environment": {
+    "cpu": "Intel Xeon @ 2.30 GHz (4 physical cores, 1 thread/core)",
+    "ram_gib": 15,
+    "os": "Ubuntu 24.04 Linux x86_64",
+    "z3": "4.8.12",
+    "wrk": "4.1.0",
+    "wasmtime": "52.0.1",
+    "node": "v22.23.5"
+  },
+  "core_8_suites": {
+    "make_check_s": 13.171,
+    "make_check_files": 18,
+    "verifythis_prove_s": {
+      "binary_search": {
+        "v0.14.2": 0.539,
+        "v0.14.3": 0.425
+      },
+      "dutch_national_flag": {
+        "v0.14.2": 0.894,
+        "v0.14.3": 0.741
+      },
+      "insertion_sort": {
+        "v0.14.2": 0.384,
+        "v0.14.3": 0.321
+      },
+      "max_element": {
+        "v0.14.2": 0.373,
+        "v0.14.3": 0.311
+      },
+      "kadane": {
+        "v0.14.2": 0.44,
+        "v0.14.3": 0.324
+      },
+      "ring_buffer": {
+        "v0.14.2": 0.476,
+        "v0.14.3": 0.365
+      }
+    },
+    "native_aot": [
+      {
+        "name": "wasm/wasm_micro",
+        "unit": "s",
+        "v0.14.2": 0.182,
+        "v0.14.3": 0.179,
+        "interp_stage2": 2.029
+      },
+      {
+        "name": "scimark/scimark",
+        "unit": "MFLOPS",
+        "v0.14.2": 332.67,
+        "v0.14.3": 404.06,
+        "interp_stage2": 38.44
+      },
+      {
+        "name": "scimark/julia_micro",
+        "unit": "s",
+        "v0.14.2": 0.346,
+        "v0.14.3": 0.298,
+        "interp_stage2": 3.45
+      },
+      {
+        "name": "adbench/adbench",
+        "unit": "s",
+        "v0.14.2": 0.05,
+        "v0.14.3": 0.044,
+        "interp_stage2": 0.622
+      },
+      {
+        "name": "clbg/pidigits (N=10,000)",
+        "unit": "s",
+        "v0.14.2": 3.859,
+        "v0.14.3": 3.676,
+        "interp_stage2": 5.579
+      },
+      {
+        "name": "clbg/fasta",
+        "unit": "s",
+        "v0.14.2": 0.054,
+        "v0.14.3": 0.048,
+        "interp_stage2": 1.291
+      },
+      {
+        "name": "clbg/reverse_complement",
+        "unit": "s",
+        "v0.14.2": 0.109,
+        "v0.14.3": 0.093,
+        "interp_stage2": 1.418
+      },
+      {
+        "name": "clbg/k_nucleotide",
+        "unit": "s",
+        "v0.14.2": 0.728,
+        "v0.14.3": 0.271,
+        "interp_stage2": 3.062
+      },
+      {
+        "name": "clbg/regex_redux",
+        "unit": "s",
+        "v0.14.2": 0.042,
+        "v0.14.3": 0.038,
+        "interp_stage2": 1.291
+      },
+      {
+        "name": "db-benchmark (1M)",
+        "unit": "s",
+        "v0.14.2": 3.103,
+        "v0.14.3": 2.224,
+        "interp_stage2": 12.65
+      },
+      {
+        "name": "1brc (100k)",
+        "unit": "s",
+        "v0.14.2": 0.138,
+        "v0.14.3": 0.077,
+        "interp_stage2": 1.466
+      },
+      {
+        "name": "1brc (1M)",
+        "unit": "s",
+        "v0.14.2": 1.364,
+        "v0.14.3": 0.733,
+        "interp_stage2": 3.136
+      }
+    ],
+    "wasm": [
+      {
+        "name": "wasm/wasm_micro",
+        "unit": "s",
+        "p1_s": 0.177,
+        "p1_kib": 23.0,
+        "p2_s": 0.184,
+        "p2_kib": 29.0,
+        "gc_s": 0.161,
+        "gc_kib": 12.7
+      },
+      {
+        "name": "scimark/scimark",
+        "unit": "MFLOPS",
+        "p1_s": 237.21,
+        "p1_kib": 61.0,
+        "p2_s": 227.03,
+        "p2_kib": 67.0,
+        "gc_s": 410.53,
+        "gc_kib": 38.4
+      },
+      {
+        "name": "scimark/julia_micro",
+        "unit": "s",
+        "p1_s": 0.509,
+        "p1_kib": 47.0,
+        "p2_s": 0.498,
+        "p2_kib": 53.0,
+        "gc_s": 0.287,
+        "gc_kib": 28.0
+      },
+      {
+        "name": "adbench/adbench",
+        "unit": "s",
+        "p1_s": 0.048,
+        "p1_kib": 125.0,
+        "p2_s": 0.052,
+        "p2_kib": 131.0,
+        "gc_s": 0.028,
+        "gc_kib": 99.7
+      },
+      {
+        "name": "clbg/pidigits (10k)",
+        "unit": "s",
+        "p1_s": 9.581,
+        "p1_kib": 480.0,
+        "p2_s": 9.847,
+        "p2_kib": 486.0,
+        "gc_s": 7.388,
+        "gc_kib": 14.4
+      },
+      {
+        "name": "clbg/fasta",
+        "unit": "s",
+        "p1_s": 0.034,
+        "p1_kib": 27.0,
+        "p2_s": 0.039,
+        "p2_kib": 33.0,
+        "gc_s": 0.021,
+        "gc_kib": 17.0
+      },
+      {
+        "name": "clbg/reverse_complement",
+        "unit": "s",
+        "p1_s": 0.094,
+        "p1_kib": 41.0,
+        "p2_s": 0.086,
+        "p2_kib": 48.0,
+        "gc_s": 0.064,
+        "gc_kib": 30.1
+      },
+      {
+        "name": "clbg/k_nucleotide",
+        "unit": "s",
+        "p1_s": 0.356,
+        "p1_kib": 75.0,
+        "p2_s": 0.345,
+        "p2_kib": 81.0,
+        "gc_s": 0.335,
+        "gc_kib": 59.5
+      },
+      {
+        "name": "clbg/regex_redux",
+        "unit": "s",
+        "p1_s": 0.182,
+        "p1_kib": 1045.0,
+        "p2_s": 0.196,
+        "p2_kib": 1052.0,
+        "gc_s": 0.246,
+        "gc_kib": 30.5
+      },
+      {
+        "name": "db-benchmark (1M)",
+        "unit": "s",
+        "p1_s": 12.326,
+        "p1_kib": 193.0,
+        "p2_s": 11.831,
+        "p2_kib": 199.0,
+        "gc_s": 4.683,
+        "gc_kib": 166.9
+      }
+    ],
+    "techempower_req_s": {
+      "native_aot": {
+        "/plaintext": 52165,
+        "/json": 51009,
+        "/db": 10108,
+        "/fortunes": 5860
+      },
+      "interp_stage2": {
+        "/plaintext": 16551,
+        "/json": 15840,
+        "/db": 6494,
+        "/fortunes": 4182
+      }
+    }
+  },
+  "langarena_50_summary": {
+    "data_file": "reports/data/2026-12-31-v0.14.0-0.14.3-langarena.json",
+    "scores": {
+      "shiki-0.14.0": 20.4,
+      "shiki-0.14.1": 22.6,
+      "shiki-0.14.2": 22.4,
+      "shiki-0.14.3": 24.5,
+      "node": 51.7,
+      "go": 72.5,
+      "rust": 90.6
+    },
+    "run_js_total_s": {
+      "shiki-0.14.0": 4318.558,
+      "shiki-0.14.1": 4943.965,
+      "shiki-0.14.2": 4945.757,
+      "shiki-0.14.3": 4181.961
+    },
+    "test_js_total_s": {
+      "shiki-0.14.0": 1.706,
+      "shiki-0.14.1": 1.71,
+      "shiki-0.14.2": 1.68,
+      "shiki-0.14.3": 1.37
+    },
+    "geomean_speedup_v0142_to_v0143": 1.1192,
+    "geomean_speedup_v0140_to_v0143": 1.1966,
+    "geomean_v0143_vs_rust": 15.305,
+    "geomean_v0143_vs_go": 8.988,
+    "geomean_v0143_vs_node": 4.803
+  },
+  "lang_bench_local_comparison": {
+    "note": "Measured side-by-side on the same Intel Xeon 2.30 GHz VM to avoid mixing CPUs with lang-bench/out/results.json (Xeon 8581C).",
+    "v0.14.2": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 99.235,
+          "checksum": "3203324994356"
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 111.774,
+          "checksum": "2181876940800"
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 234.714,
+          "checksum": "1523830870"
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 102.909,
+          "checksum": "73712"
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 386.469,
+          "checksum": "308103210"
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 138.602,
+          "checksum": "3203324994356"
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 482.272,
+          "checksum": "2181876940800"
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 207.648,
+          "checksum": "1523830870"
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 98.021,
+          "checksum": "73712"
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 241.574,
+          "checksum": "308103210"
+        }
+      },
+      "wasi_p1_wasmtime": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 237.009,
+          "checksum": null
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 996.88,
+          "checksum": null
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 288.258,
+          "checksum": null
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 112.872,
+          "checksum": null
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 414.237,
+          "checksum": null
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 891184,
+          "stripped_bytes": 870616
+        },
+        "wasm_p1": {
+          "raw_bytes": 94385,
+          "gzip_bytes": 15516,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 29662,
+          "gzip_bytes": 8428,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "v0.14.3": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 102.275,
+          "checksum": "3203324994356"
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 88.139,
+          "checksum": "2181876940800"
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 207.196,
+          "checksum": "1523830870"
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 107.954,
+          "checksum": "73712"
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 380.099,
+          "checksum": "308103210"
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 141.569,
+          "checksum": "3203324994356"
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 465.762,
+          "checksum": "2181876940800"
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 228.073,
+          "checksum": "1523830870"
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 99.274,
+          "checksum": "73712"
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 234.852,
+          "checksum": "308103210"
+        }
+      },
+      "wasi_p1_wasmtime": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 236.68,
+          "checksum": null
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 973.968,
+          "checksum": null
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 291.36,
+          "checksum": null
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 80.932,
+          "checksum": null
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 351.042,
+          "checksum": null
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 899504,
+          "stripped_bytes": 878808
+        },
+        "wasm_p1": {
+          "raw_bytes": 34296,
+          "gzip_bytes": 11630,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 24664,
+          "gzip_bytes": 7811,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "geomean_speedup_v0142_to_v0143": {
+      "native": 1.062,
+      "wasm_gc": 0.987,
+      "wasi_p1_wasmtime": 1.108
+    }
+  }
+}
