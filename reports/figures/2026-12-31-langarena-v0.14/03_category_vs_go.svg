@@ -11,7 +11,7 @@
 </style>
 <rect class="bg" width="840" height="590" rx="8"/>
 <text x="20" y="30" class="title">Shiki v0.14.2 vs Go 1.27 by Category (Geometric Mean Ratio, Lower is Better)</text>
-<text x="20" y="50" class="sub">run.js across 16 categories (50 tasks) | Green <= 2.5x Go (Matmul 1.26x, Sort 2.11x)</text>
+<text x="20" y="50" class="sub">run.js across 16 categories (50 tasks) | Green &lt;= 2.5x Go (Matmul 1.26x, Sort 2.11x)</text>
 <line x1="352.5" y1="66" x2="352.5" y2="554" class="grid"/>
 <line x1="485.0" y1="66" x2="485.0" y2="554" class="grid"/>
 <line x1="617.5" y1="66" x2="617.5" y2="554" class="grid"/>
