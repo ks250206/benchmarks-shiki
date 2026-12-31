@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>benchmarks-shiki — Shiki 言語ベンチマーク結果・比較ダッシュボード</title>
+  <meta name="description" content="Shiki 言語（v0.14.2）の主要 8 スイート、公式 LangArena 50 タスク（v0.14.0–v0.14.2）、13 言語×Native/WebAssembly 同一ロジック比較（lang-bench）のベンチマーク結果と推移グラフ。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview" id="brand-home">
+        <span>benchmarks-shiki</span>
+        <span class="brand-sub">v0.14.2</span>
+      </a>
+      <nav class="nav-tabs" aria-label="ベンチマーク種別">
+        <button class="nav-tab active" data-view="overview" id="nav-overview">概要</button>
+        <button class="nav-tab" data-view="core" id="nav-core">主要 8 スイート</button>
+        <button class="nav-tab" data-view="langarena" id="nav-langarena">LangArena 50</button>
+        <button class="nav-tab" data-view="langbench" id="nav-langbench">13 言語 lang-bench</button>
+        <button class="nav-tab" data-view="reports" id="nav-reports">レポート一覧</button>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn-ghost" id="theme-toggle" type="button" aria-label="配色切替">テーマ切替</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Shiki 言語 ベンチマーク結果</h1>
+        <p class="hero-lead">
+          Interpreter / Native AOT / WASI p1 &amp; p2 / WasmGC のマルチターゲット性能、形式検証（Z3）、および Rust・C++・Go・MoonBit・Node.js・Python・Blood など他言語との同一アルゴリズム横断比較をまとめた公開ハブです。
+        </p>
+        <div class="hero-meta">
+          <span>最新計測: Shiki v0.14.2 (2026-12-31)</span>
+          <span>環境: Intel Xeon 2.30 GHz 4コア / Linux x86_64</span>
+          <span>全スイート出力・チェックサム完全一致</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="https://github.com/ks250206/shiki-lang" target="_blank" rel="noopener">shiki-lang 本体</a>
+        <a class="btn-ghost" href="https://github.com/ks250206/awesome-shiki" target="_blank" rel="noopener">awesome-shiki</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- OVERVIEW -->
+    <div class="view-panel active" id="view-overview">
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-label">主要 8 スイート (v0.14.2 Native)</div>
+          <div class="kpi-value">7 / 12 勝</div>
+          <div class="kpi-sub">対 Node.js 24（pidigits・regex_redux 全実装 1 位）</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">WasmGC SciMark (v0.14.2)</div>
+          <div class="kpi-value">425.9 MFLOPS</div>
+          <div class="kpi-sub">v0.14.1 比 +12.5%・PyPy 7.3 (422.7) 逆転</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">TechEmpower Native AOT</div>
+          <div class="kpi-value">57,500 req/s</div>
+          <div class="kpi-sub">/plaintext Go 比 96.5%・全 4 EP で Node 24 超え</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">LangArena 50 (v0.14.0→v0.14.2)</div>
+          <div class="kpi-value">20.4 → 22.4</div>
+          <div class="kpi-sub">CSV 11× / JsonDom 4.4× / Matmul Rust 超え</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>3 つのベンチマーク柱</h2>
+        <p class="section-desc">目的ごとに独立した 3 系統のベンチマークを収録しています。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card pillar-card">
+          <div>
+            <div class="pillar-kicker">Suite 1–8 · Multi-Target</div>
+            <h3>主要 8 スイート（v0.10 → v0.14.2）</h3>
+            <p class="card-sub">SciMark・ADBench・VerifyThis (Z3)・1BRC・CLBG・db-benchmark・Wasm・TechEmpower を Interpreter / Native / WASI / WasmGC で横断計測。Go・MoonBit・Node.js・Python と比較。</p>
+          </div>
+          <div class="pillar-links">
+            <button class="btn-ghost" data-jump="core" type="button">詳細タブを開く</button>
+            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2026-12-31-v0.14.2-benchmark.md" target="_blank" rel="noopener">Markdown レポート</a>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div>
+            <div class="pillar-kicker">50 Tasks · Official Suite</div>
+            <h3>公式 LangArena（v0.14.0–v0.14.2）</h3>
+            <p class="card-sub">`shiki-lang/benchmarks/langarena` 全 50 タスクを v0.14.0 / v0.14.1 / v0.14.2 と Rust / Go / Node.js / PyPy3 / CPython で計測。改善・後退（BinaryHeap AStar）を診断。</p>
+          </div>
+          <div class="pillar-links">
+            <button class="btn-ghost" data-jump="langarena" type="button">全 50 タスクを探索</button>
+            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2026-12-31-v0.14.0-0.14.2-langarena.md" target="_blank" rel="noopener">Markdown レポート</a>
+          </div>
+        </article>
+
+        <article class="card pillar-card">
+          <div>
+            <div class="pillar-kicker">13 Languages · Identical Logic</div>
+            <h3>lang-bench（13 言語 × Native &amp; Wasm）</h3>
+            <p class="card-sub">外部ライブラリゼロ・完全同一アルゴリズム 5 種目（sieve / matmul / quicksort / nqueens / chacha20）で Blood・ASM・C++・Rust・Zig・Odin・MoonBit 等 13 言語と比較。</p>
+          </div>
+          <div class="pillar-links">
+            <button class="btn-ghost" data-jump="langbench" type="button">13 言語比較を見る</button>
+            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/lang-bench/reports/benchmark-report.md" target="_blank" rel="noopener">Markdown レポート</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-header">
+        <h2>注目ビジュアル</h2>
+        <p class="section-desc">画像をクリックすると拡大表示できます。</p>
+      </div>
+
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.2/02_version_progression.png" alt="Shiki v0.10.0 to v0.14.2 progression" loading="lazy" />
+          <figcaption class="figure-cap">
+            <span>主要スイート バージョン推移（v0.10.0 → v0.14.2）</span>
+            <a href="#core" data-jump="core">詳細へ</a>
+          </figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./lang-bench/reports/figures/00_bouncing_balls_race.gif" alt="13-Language Bouncing Balls Speed Race" loading="lazy" />
+          <figcaption class="figure-cap">
+            <span>13 言語 Native / Wasm 総合スピードレース（lang-bench）</span>
+            <a href="#langbench" data-jump="langbench">詳細へ</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- CORE 8 SUITES -->
+    <div class="view-panel" id="view-core">
+      <div class="section-header">
+        <h2>主要 8 スイート比較（Shiki v0.14.2）</h2>
+        <p class="section-desc">同一 VM（Intel Xeon 2.30 GHz 4コア / Linux x86_64）・3 回計測の最良値・全出力 `tools/expected/` と一致。</p>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>言語横断比較（Native AOT / Interpreter vs Go / MoonBit / Node.js / Python）</h3>
+        <p class="card-sub">経過時間は小さいほど高速。`scimark` のみ MFLOPS（大きいほど高速）。</p>
+        <div class="table-wrap">
+          <table id="core-lang-table"></table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>TechEmpower HTTP + SQLite（req/s, 高いほど高速）</h3>
+          <p class="card-sub">`wrk -t4 -c32 -d5s`、v0.14.2 Native AOT は全 4 エンドポイントで Node.js 24 超え</p>
+          <div class="table-wrap">
+            <table id="core-te-table"></table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>VerifyThis / DafnyBench 形式検証（`make prove`）</h3>
+          <p class="card-sub">全 6 ファイル・16 関数 verified。v0.14.2 組込 Stage 2 で 3.8〜8.1× 高速化</p>
+          <div class="table-wrap">
+            <table id="core-vt-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>WASI p1 / WASI p2 / WasmGC 比較（Shiki v0.14.2 vs MoonBit Wasm）</h3>
+        <p class="card-sub">実行時間（MFLOPS for SciMark）とバイナリサイズ（KiB）</p>
+        <div class="table-wrap">
+          <table id="core-wasm-table"></table>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>v0.14.2 推移・比較グラフ</h2>
+      </div>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.2/01_v0141_vs_v0142_speedup.png" alt="v0.14.1 vs v0.14.2 speedup" loading="lazy" />
+          <figcaption class="figure-cap"><span>v0.14.1 → v0.14.2 改善倍率</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.2/03_lang_comparison_v0142.png" alt="Cross-language comparison v0.14.2" loading="lazy" />
+          <figcaption class="figure-cap"><span>他言語比較（v0.14.2）</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.2/04_wasm_v0142_vs_moonbit.png" alt="Wasm comparison vs MoonBit" loading="lazy" />
+          <figcaption class="figure-cap"><span>WASI / WasmGC vs MoonBit</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./reports/figures/2026-12-31-v0.14.2/05_techempower_v0142.png" alt="TechEmpower v0.14.2" loading="lazy" />
+          <figcaption class="figure-cap"><span>TechEmpower スループット比較</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- LANGARENA 50 -->
+    <div class="view-panel" id="view-langarena">
+      <div class="section-header">
+        <h2>公式 LangArena 50 タスク比較（v0.14.0 / v0.14.1 / v0.14.2）</h2>
+        <p class="section-desc">生データ <a href="./reports/data/2026-12-31-v0.14.0-0.14.2-langarena.json" target="_blank" rel="noopener">JSON</a> から動的描画しています。</p>
+      </div>
+
+      <div class="callout">
+        <strong>要点:</strong> `v0.14.0 → v0.14.2` の全 50 タスク幾何平均は <strong>1.07× 高速化</strong>（LangArena Score: 20.4 → 22.4）。特に <code>CSV::Parse</code>（10.99×）・<code>Json::ParseDom</code>（4.41×）・<code>Matmul</code>（1.45–1.60×、<code>Matmul::Single</code> は Rust 超え）が大きく伸長しました。一方 <code>v0.14.1</code> 以降 <code>BinaryHeap.min_by_key</code> を使う <code>Graph::AStar</code>（4.62×悪化）と <code>Maze::AStar</code>（2.63×悪化）で <code>retain_count</code> が 2.2–2.7× 増加しており、この 2 件を除く 48 タスクでは合計時間 12% 短縮・幾何平均 1.13× 改善しています。
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>LangArena Runtime Score（0–100, 高いほど高速）</h3>
+          <p class="card-sub">上流 docs/gen.rb 式・本マシン実測は Rust 基準でスケーリング</p>
+          <div class="hbar-list" id="la-score-bars"></div>
+        </div>
+        <div class="card">
+          <h3>カテゴリ別 Shiki v0.14.2 対 Go 幾何平均比（低いほど高速）</h3>
+          <p class="card-sub">16 カテゴリ（50 タスク）・対数スケール</p>
+          <div class="hbar-list" id="la-cat-bars"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <h3>v0.14.0 → v0.14.2 改善トップ 8</h3>
+          <p class="card-sub">run.js 実測倍率（高いほど高速化）</p>
+          <div class="hbar-list" id="la-up-bars"></div>
+        </div>
+        <div class="card">
+          <h3>軽量セット test.js（全 50 タスク・時間 &amp; Peak RSS）</h3>
+          <p class="card-sub">Shiki は CPython より高速かつ Rust / Go 並みの 12.5 MiB</p>
+          <div class="table-wrap">
+            <table id="la-testjs-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>全 50 タスク詳細テーブル（`run.js` 本番入力・秒）</h3>
+        <p class="card-sub">カテゴリ絞り込み・タスク名検索・ソートに対応</p>
+        <div class="controls">
+          <input class="input" id="la-search" type="search" placeholder="タスク名で絞り込み (例: Matmul, AStar, Json)" />
+          <select class="select" id="la-cat-select">
+            <option value="ALL">すべてのカテゴリ (50)</option>
+          </select>
+          <select class="select" id="la-sort-select">
+            <option value="order">標準順 (1–50)</option>
+            <option value="speedup_desc">0.14.0→0.14.2 改善倍率 降順</option>
+            <option value="speedup_asc">0.14.0→0.14.2 後退順</option>
+            <option value="vs_go_asc">対 Go 比が速い順</option>
+            <option value="vs_rust_asc">対 Rust 比が速い順</option>
+            <option value="s2_desc">Shiki v0.14.2 時間 降順</option>
+          </select>
+          <span id="la-count" style="margin-left:auto;font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono)">50 / 50</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>タスク</th>
+                <th class="num">v0.14.0 (s)</th>
+                <th class="num">v0.14.1 (s)</th>
+                <th class="num">v0.14.2 (s)</th>
+                <th class="num">0.14.0→.2</th>
+                <th class="num">Rust (s)</th>
+                <th class="num">Go (s)</th>
+                <th class="num">Node (s)</th>
+                <th class="num">v14.2 / Go</th>
+              </tr>
+            </thead>
+            <tbody id="la-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13-LANGUAGE LANG-BENCH -->
+    <div class="view-panel" id="view-langbench">
+      <div class="section-header">
+        <h2>lang-bench — 13 言語 × Native &amp; WebAssembly 同一ロジック比較</h2>
+        <p class="section-desc">生データ <a href="./lang-bench/out/results.json" target="_blank" rel="noopener">results.json</a> から動的描画しています。</p>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>ワークロード別 13 言語比較（最大スケール中央値・ms）</h3>
+        <p class="card-sub">外部ライブラリ不使用・全言語 100% 同一アルゴリズム・64-bit チェックサム完全一致</p>
+        <div class="controls">
+          <div class="seg-group" id="lb-target-seg">
+            <button class="seg-btn active" data-target="native" type="button">Native AOT</button>
+            <button class="seg-btn" data-target="wasm" type="button">WASM (V8 / 主計測)</button>
+            <button class="seg-btn" data-target="wasmtime" type="button">Wasmtime AOT</button>
+          </div>
+          <div class="seg-group" id="lb-bench-seg">
+            <button class="seg-btn active" data-bench="geomean" type="button">総合幾何平均</button>
+            <button class="seg-btn" data-bench="sieve" type="button">sieve</button>
+            <button class="seg-btn" data-bench="matmul" type="button">matmul</button>
+            <button class="seg-btn" data-bench="quicksort" type="button">quicksort</button>
+            <button class="seg-btn" data-bench="nqueens" type="button">nqueens</button>
+            <button class="seg-btn" data-bench="chacha20" type="button">chacha20</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="hbar-list" id="lb-bars"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="lb-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>lang-bench グラフ集</h2>
+        <p class="section-desc"><a href="https://github.com/ks250206/benchmarks-shiki/blob/main/lang-bench/reports/benchmark-report.md" target="_blank" rel="noopener">詳細 Markdown レポートを開く</a></p>
+      </div>
+      <div class="figure-grid">
+        <figure class="figure-card full">
+          <img src="./lang-bench/reports/figures/00_bouncing_balls_race.gif" alt="13-Language Bouncing Balls Speed Race" loading="lazy" />
+          <figcaption class="figure-cap"><span>総合スピードレース GIF（バウンド速度 ＝ 相対スループット 1/GeoMean）</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./lang-bench/reports/figures/01_overview_speed.png" alt="13-language overview speed" loading="lazy" />
+          <figcaption class="figure-cap"><span>13 言語 Native &amp; WebAssembly 総合速度</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./lang-bench/reports/figures/02_per_workload_native_vs_wasm.png" alt="Per workload Native vs WASM" loading="lazy" />
+          <figcaption class="figure-cap"><span>5 種目別 Native vs WebAssembly</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./lang-bench/reports/figures/03_binary_and_wasm_sizes.png" alt="Binary and WASM sizes" loading="lazy" />
+          <figcaption class="figure-cap"><span>バイナリ / WASM サイズ比較</span></figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="./lang-bench/reports/figures/04_scaling_loglog.png" alt="Scaling log-log" loading="lazy" />
+          <figcaption class="figure-cap"><span>スケーリング特性（両対数プロット）</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- REPORTS ARCHIVE -->
+    <div class="view-panel" id="view-reports">
+      <div class="section-header">
+        <h2>ベンチマークレポート・生データ一覧</h2>
+        <p class="section-desc">すべての Markdown レポートと生データ JSON のアーカイブです。</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日付</th>
+                <th>対象 / バージョン</th>
+                <th>種別</th>
+                <th>主な内容</th>
+                <th>リンク</th>
+              </tr>
+            </thead>
+            <tbody id="reports-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>benchmarks-shiki · MIT License · <a href="https://github.com/ks250206/shiki-lang" target="_blank" rel="noopener">Shiki Language</a></span>
+      <span>Deployed automatically via GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
