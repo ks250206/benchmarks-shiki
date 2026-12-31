@@ -1,0 +1,5 @@
+import {
+  "bench/langbench",
+}
+
+pkgtype(kind: "foreign_library")
