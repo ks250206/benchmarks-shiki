@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+<rect width="960" height="470" fill="#0f172a" rx="12"/>
+<text x="32" y="38" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">13-Language lang-bench — Shiki v0.15.1 Reaches 1.05x of C++!</text>
+<text x="32" y="60" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Same-VM comparison (v0.14.2 -&gt; v0.15.1): Native chacha20 2.33x faster (477 -&gt; 205 ms), Native geomean 1.24x vs v0.15.0.</text>
+<rect x="28" y="78" width="540" height="366" fill="#1e293b" rx="10"/>
+<text x="44" y="103" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Native AOT Median Time (ms, lower is better)</text>
+<text x="44" y="121" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="10.5">Gray=v0.14.2  Blue=v0.14.3  Purple=v0.15.0  Green=v0.15.1</text>
+<text x="112" y="164" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">sieve</text>
+<rect x="122" y="138" width="67.5" height="8.5" fill="#64748b" rx="2"/>
+<rect x="122" y="149" width="69.5" height="8.5" fill="#38bdf8" rx="2"/>
+<rect x="122" y="160" width="59.4" height="8.5" fill="#818cf8" rx="2"/>
+<text x="187.4" y="168" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">87.4ms</text>
+<rect x="122" y="171" width="61.0" height="8.5" fill="#10b981" rx="2"/>
+<text x="189.0" y="179" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">89.7ms</text>
+<text x="112" y="224" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">matmul</text>
+<rect x="122" y="198" width="76.0" height="8.5" fill="#64748b" rx="2"/>
+<rect x="122" y="209" width="59.9" height="8.5" fill="#38bdf8" rx="2"/>
+<rect x="122" y="220" width="68.9" height="8.5" fill="#818cf8" rx="2"/>
+<text x="196.9" y="228" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">101.4ms</text>
+<rect x="122" y="231" width="58.1" height="8.5" fill="#10b981" rx="2"/>
+<text x="186.1" y="239" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">85.4ms</text>
+<text x="112" y="284" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">quicksort</text>
+<rect x="122" y="258" width="159.6" height="8.5" fill="#64748b" rx="2"/>
+<rect x="122" y="269" width="140.9" height="8.5" fill="#38bdf8" rx="2"/>
+<rect x="122" y="280" width="149.5" height="8.5" fill="#818cf8" rx="2"/>
+<text x="277.5" y="288" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">219.9ms</text>
+<rect x="122" y="291" width="139.0" height="8.5" fill="#10b981" rx="2"/>
+<text x="267.0" y="299" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">204.4ms</text>
+<text x="112" y="344" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">nqueens</text>
+<rect x="122" y="318" width="70.0" height="8.5" fill="#64748b" rx="2"/>
+<rect x="122" y="329" width="73.4" height="8.5" fill="#38bdf8" rx="2"/>
+<rect x="122" y="340" width="69.1" height="8.5" fill="#818cf8" rx="2"/>
+<text x="197.1" y="348" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">101.6ms</text>
+<rect x="122" y="351" width="68.3" height="8.5" fill="#10b981" rx="2"/>
+<text x="196.3" y="359" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">100.5ms</text>
+<text x="112" y="404" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">chacha20</text>
+<rect x="122" y="378" width="262.8" height="8.5" fill="#64748b" rx="2"/>
+<rect x="122" y="389" width="258.5" height="8.5" fill="#38bdf8" rx="2"/>
+<rect x="122" y="400" width="324.3" height="8.5" fill="#818cf8" rx="2"/>
+<text x="452.3" y="408" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">476.9ms</text>
+<rect x="122" y="411" width="139.4" height="8.5" fill="#10b981" rx="2"/>
+<text x="267.4" y="419" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">205.0ms</text>
+<rect x="584" y="78" width="348" height="175" fill="#1e293b" stroke="#10b981" stroke-width="1.2" rx="10"/>
+<text x="600" y="104" fill="#10b981" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">8581C-Scaled Ratio vs C++ (-O3)</text>
+<text x="600" y="132" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">Native AOT (v14.2-&gt;v15.1)</text>
+<text x="916" y="132" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.33x -&gt; 1.05x</text>
+<text x="600" y="158" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">WasmGC (V8)</text>
+<text x="916" y="158" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1.81x -&gt; 1.78x</text>
+<text x="600" y="184" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11.5">WASI p1 (Wasmtime 52)</text>
+<text x="916" y="184" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">2.61x -&gt; 2.31x</text>
+<text x="600" y="214" fill="#e2e8f0" font-family="Inter,system-ui,sans-serif" font-size="11">Native AOT beats Go (1.57x), MoonBit (1.26x),</text>
+<text x="600" y="232" fill="#e2e8f0" font-family="Inter,system-ui,sans-serif" font-size="11">Odin (1.24x), V (1.22x) — right behind C++/Rust!</text>
+<rect x="584" y="268" width="348" height="176" fill="#1e293b" rx="10"/>
+<text x="600" y="294" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">v0.15.0 -&gt; v0.15.1 Target Summary</text>
+<text x="600" y="324" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">Native AOT geomean</text>
+<text x="916" y="324" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.240x (chacha20 2.33x!)</text>
+<text x="600" y="350" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">WASI p1 geomean</text>
+<text x="916" y="350" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.037x (all 5 faster)</text>
+<text x="600" y="376" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">WasmGC geomean</text>
+<text x="916" y="376" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.002x (24.1 KB)</text>
+<text x="600" y="406" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">Native stripped size</text>
+<text x="916" y="406" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">860.8 KB (-4.8% vs .0)</text>
+<text x="600" y="430" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">WASI p1 size</text>
+<text x="916" y="430" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">33.6 KB (-64.4% vs .14.2)</text>
+</svg>
