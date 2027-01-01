@@ -39,8 +39,8 @@
           Interpreter / Native AOT / WASI p1 &amp; p2 / WasmGC のマルチターゲット性能、形式検証（Z3）、および Rust・C++・Go・MoonBit・Node.js・Python・Blood など他言語との同一アルゴリズム横断比較をまとめた公開ハブです。
         </p>
         <div class="hero-meta">
-          <span>最新計測: Shiki v0.15.0 相当 / PR #1236 (2027-01-01)</span>
-          <span>環境: Intel Xeon 2.30 GHz 4コア / Linux x86_64</span>
+          <span>最新計測: Shiki v0.15.1 相当 / PR #1251 (2027-01-01)</span>
+          <span>環境: Intel Xeon 2.30 GHz 4コア / Linux x86_64 · clang 18.1</span>
           <span>全スイート出力・チェックサム検証済み</span>
         </div>
       </div>
@@ -56,24 +56,24 @@
     <div class="view-panel active" id="view-overview">
       <div class="kpi-strip">
         <div class="kpi">
-          <div class="kpi-label">LangArena 50 (v0.14.0→v0.15.0)</div>
-          <div class="kpi-value">20.4 → 29.9</div>
-          <div class="kpi-sub">合計半減 4,182s→2,008s (2.08×)・幾何平均 1.47×</div>
+          <div class="kpi-label">LangArena 50 (v0.14.0→v0.15.1)</div>
+          <div class="kpi-value">20.4 → 37.2</div>
+          <div class="kpi-sub">初の 1,000 秒切り 2,008s→949s (2.12×)・対 Node 1.98×</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">WASI db-benchmark (1M)</div>
-          <div class="kpi-value">7.17s (1.72×)</div>
-          <div class="kpi-sub">WASI p1 12.33s→7.17s・WasmGC SciMark 413.3</div>
+          <div class="kpi-label">lang-bench Native (vs C++)</div>
+          <div class="kpi-value">1.05× (1.24×)</div>
+          <div class="kpi-sub">chacha20 2.33× (205ms)・Go/MoonBit/Odin 圧倒</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">TechEmpower /plaintext · /json</div>
-          <div class="kpi-value">57.3k · 55.1k</div>
-          <div class="kpi-sub">Native AOT /json +8.1% PB・全 4 EP 完走（/db 9.1k）</div>
+          <div class="kpi-value">63.8k · 58.2k</div>
+          <div class="kpi-sub">/plaintext Go 1.24 (59.6k) 超え #1・全 4 EP PB 更新</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">LangArena test.js (50 tasks)</div>
-          <div class="kpi-value">0.987s</div>
-          <div class="kpi-sub">初の 1 秒切り・実時間 1.63s（PyPy3 の 2 倍高速）</div>
+          <div class="kpi-label">Core db-benchmark / SciMark</div>
+          <div class="kpi-value">1.74s · 418.1</div>
+          <div class="kpi-sub">db-bench 1.41× PB・test.js 0.570s (wall 0.99s)</div>
         </div>
       </div>
 
@@ -86,24 +86,24 @@
         <article class="card pillar-card">
           <div>
             <div class="pillar-kicker">Suite 1–8 · Multi-Target</div>
-            <h3>主要 8 スイート（v0.10 → v0.15.0）</h3>
-            <p class="card-sub">WASI db-benchmark 1.72×・TechEmpower /plaintext 57.3k &amp; /json 55.1k PB・make check -10.6%・VerifyThis 16/16 通過。</p>
+            <h3>主要 8 スイート（v0.10 → v0.15.1）</h3>
+            <p class="card-sub">Native db-benchmark 1.41× (1.74s PB)・SciMark 418.1 PB・TechEmpower /plaintext 63.8k (#1, Go 超え) &amp; 全 4 EP PB・WasmGC db-bench 1.25×。</p>
           </div>
           <div class="pillar-links">
             <button class="btn-ghost" data-jump="core" type="button">詳細タブを開く</button>
-            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2027-01-01-v0.15.0-pr1236-benchmark.md" target="_blank" rel="noopener">v0.15.0 レポート</a>
+            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2027-01-01-v0.15.1-pr1251-benchmark.md" target="_blank" rel="noopener">v0.15.1 レポート</a>
           </div>
         </article>
 
         <article class="card pillar-card">
           <div>
             <div class="pillar-kicker">50 Tasks · Official Suite</div>
-            <h3>公式 LangArena（v0.14.0–v0.15.0）</h3>
-            <p class="card-sub">50 タスク合計 2.08× 高速化（2,008s）・Score 29.9（+5.4 pt）。Base64::Encode 25.3×・Graph::AStar 20.3×・HuffDecode 13.6×・Json::Generate 3.83×。</p>
+            <h3>公式 LangArena（v0.14.0–v0.15.1）</h3>
+            <p class="card-sub">50 タスク合計 2.12× 高速化（949s）・Score 37.2（+7.3 pt）・対 Node 1.98×。SHA256 15.5×・Spectralnorm 9.71×・Json::ParseMapping 7.40×・Maze::AStar 4.27×。</p>
           </div>
           <div class="pillar-links">
             <button class="btn-ghost" data-jump="langarena" type="button">全 50 タスクを探索</button>
-            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2027-01-01-v0.15.0-pr1236-benchmark.md" target="_blank" rel="noopener">v0.15.0 レポート</a>
+            <a class="btn-ghost" href="https://github.com/ks250206/benchmarks-shiki/blob/main/reports/2027-01-01-v0.15.1-pr1251-benchmark.md" target="_blank" rel="noopener">v0.15.1 レポート</a>
           </div>
         </article>
 
@@ -111,7 +111,7 @@
           <div>
             <div class="pillar-kicker">13 Languages · Identical Logic</div>
             <h3>lang-bench（13 言語 × Native &amp; Wasm）</h3>
-            <p class="card-sub">外部ライブラリゼロ 5 種目。v0.15.0 は WasmGC 1.03×（1.78×）・Native sieve 1.17× 改善、一方 Native chacha20 0.80× 後退を検出。</p>
+            <p class="card-sub">外部ライブラリゼロ 5 種目。v0.15.1 で Native chacha20 2.33×・幾何平均 1.24× 跳躍し、8581C 換算 1.05× vs C++ 到達！WASI p1 も全 5 種改善。</p>
           </div>
           <div class="pillar-links">
             <button class="btn-ghost" data-jump="langbench" type="button">13 言語比較を見る</button>
@@ -121,43 +121,43 @@
       </div>
 
       <div class="section-header">
-        <h2>注目ビジュアル（v0.15.0 PR #1236）</h2>
+        <h2>注目ビジュアル（v0.15.1 PR #1251）</h2>
         <p class="section-desc">画像をクリックすると拡大表示できます。</p>
       </div>
 
       <div class="figure-grid">
         <figure class="figure-card full">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/00_bouncing_balls_race_v0150.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.15.0" />
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/00_bouncing_balls_race_v0151.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.15.1" />
           <figcaption class="figure-cap">
-            <span>13 言語 Native / Wasm 総合スピードレース（Shiki v0.15.0 PR #1236: Native 1.30× / WasmGC 1.78× / WASI 2.40×）</span>
+            <span>13 言語 Native / Wasm 総合スピードレース（Shiki v0.15.1 PR #1251: Native 1.05× vs C++ / WasmGC 1.78× / WASI 2.31×）</span>
             <a href="#langbench" data-jump="langbench">詳細へ</a>
           </figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/01_langarena_v0140_to_v0150.svg" alt="LangArena 50 v0.15.0 Breakthrough" loading="lazy" />
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/01_langarena_v0140_to_v0151.svg" alt="LangArena 50 v0.15.1 Breakthrough" loading="lazy" />
           <figcaption class="figure-cap">
-            <span>公式 LangArena 50 タスク（v0.15.0: Score 29.9・合計時間半減）</span>
+            <span>公式 LangArena 50 タスク（v0.15.1: Score 37.2・初の 1,000 秒切り 949s）</span>
             <a href="#langarena" data-jump="langarena">詳細へ</a>
           </figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/02_core_v0143_vs_v0150.svg" alt="Core 8 Suites v0.15.0 Highlights" loading="lazy" />
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/02_core_v0150_vs_v0151.svg" alt="Core 8 Suites v0.15.1 Highlights" loading="lazy" />
           <figcaption class="figure-cap">
-            <span>主要 8 スイート v0.14.3 → v0.15.0 &amp; TechEmpower 全 4 EP</span>
+            <span>主要 8 スイート v0.15.0 → v0.15.1 &amp; TechEmpower 全 4 EP PB</span>
             <a href="#core" data-jump="core">詳細へ</a>
           </figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/04_version_progression_v0150.svg" alt="Shiki Native AOT Progression v0.10.0 to v0.15.0" loading="lazy" />
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/04_version_progression_v0151.svg" alt="Shiki Native AOT Progression v0.10.0 to v0.15.1" loading="lazy" />
           <figcaption class="figure-cap">
-            <span>主要スイート長期バージョン推移（v0.10.0 → v0.15.0）</span>
+            <span>主要スイート長期バージョン推移（v0.10.0 → v0.15.1）</span>
             <a href="#core" data-jump="core">詳細へ</a>
           </figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/03_langbench_v0142_to_v0150.svg" alt="lang-bench v0.14.3 vs v0.15.0 Same VM" loading="lazy" />
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/03_langbench_v0142_to_v0151.svg" alt="lang-bench v0.14.2 to v0.15.1 Same VM" loading="lazy" />
           <figcaption class="figure-cap">
-            <span>lang-bench 同一 VM v0.14.3 → v0.15.0（WasmGC +3%・sieve +17%）</span>
+            <span>lang-bench 同一 VM v0.14.2 → v0.15.1（Native 1.24×・C++ 比 1.05× 到達）</span>
             <a href="#langbench" data-jump="langbench">詳細へ</a>
           </figcaption>
         </figure>
@@ -167,17 +167,17 @@
     <!-- CORE 8 SUITES -->
     <div class="view-panel" id="view-core">
       <div class="section-header">
-        <h2>主要 8 スイート比較（Shiki v0.15.0 相当 / PR #1236）</h2>
-        <p class="section-desc">同一 VM（Intel Xeon 2.30 GHz 4コア / Linux x86_64）・3 回計測の最良値・全 12 項目出力一致。</p>
+        <h2>主要 8 スイート比較（Shiki v0.15.1 相当 / PR #1251）</h2>
+        <p class="section-desc">同一 VM（Intel Xeon 2.30 GHz 4コア / Linux x86_64 · clang 18.1）・3 回計測の最良値・全 12 項目出力一致。</p>
       </div>
 
       <div class="callout">
-        <strong>CI 候補アーカイブのリンク補足:</strong> PR <code>#1236</code> の <code>ci.yml</code>（<code>ubuntu-latest</code> = GCC 15.2）生成 <code>libshiki_host_providers.a</code> を Ubuntu 24.04（GNU <code>ld 2.42</code>）でリンクする際、<a href="https://github.com/ks250206/shiki-lang/issues/1064" target="_blank" rel="noopener"><code>shiki-lang#1064</code></a> と同一の GNU Binutils PR31956 により <code>-Wl,--no-relax</code> 指定が必要です（公式 <code>release.yml</code> は <code>ubuntu-24.04</code> 固定・キャッシュ分離済みのため影響なし）。
+        <strong>CI 候補アーカイブのリンク補足:</strong> PR <code>#1251</code> 同一コードツリーの <code>ci.yml</code>（<code>ubuntu-latest</code> = GCC 15.2）生成 <code>libshiki_host_providers.a</code> を Ubuntu 24.04（GNU <code>ld 2.42</code>）でリンクする際、Wave 1 (<code>#1243</code>) の Clang 優先を維持しつつ <a href="https://github.com/ks250206/shiki-lang/issues/1064" target="_blank" rel="noopener"><code>shiki-lang#1064</code></a> を回避するため <code>CC="clang -Wl,--no-relax"</code> を指定しています（公式 <code>release.yml</code> は <code>ubuntu-24.04</code> 固定のため影響なし）。
       </div>
 
       <div class="card" style="margin-bottom:18px">
-        <h3>言語横断比較（Shiki v0.14.3 / v0.15.0 Native AOT vs Go / MoonBit / Node.js / Python）</h3>
-        <p class="card-sub">経過時間は小さいほど高速。`scimark` のみ MFLOPS（大きいほど高速）。`make check` は `11.781s`（-10.6%）。</p>
+        <h3>言語横断比較（Shiki v0.15.0 / v0.15.1 Native AOT vs Go / MoonBit / Node.js / Python）</h3>
+        <p class="card-sub">経過時間は小さいほど高速。`scimark` のみ MFLOPS（大きいほど高速）。`db-benchmark` 1.41× PB・`scimark` 418.1 PB・`make check` 13.97s。</p>
         <div class="table-wrap">
           <table id="core-lang-table"></table>
         </div>
@@ -186,7 +186,7 @@
       <div class="grid-2" style="margin-bottom:18px">
         <div class="card">
           <h3>TechEmpower HTTP + SQLite（req/s, 高いほど高速）</h3>
-          <p class="card-sub">全 4 EP 正常動作。`/plaintext` `57,347`（+9.9%）・`/json` `55,134`（+8.1% PB）・`/db` `9,135`（Node 24 超え）</p>
+          <p class="card-sub">全 4 EP 過去最高更新！`/plaintext` `63,777`（Go 1.24 超え #1）・`/json` `58,214`・`/db` `10,743`・`/fortunes` `6,455`</p>
           <div class="table-wrap">
             <table id="core-te-table"></table>
           </div>
@@ -201,24 +201,24 @@
       </div>
 
       <div class="card" style="margin-bottom:18px">
-        <h3>WASI p1 / WASI p2 / WasmGC 比較（Shiki v0.15.0 vs MoonBit Wasm）</h3>
-        <p class="card-sub">WASI `db-benchmark` が `12.33s → 7.17s`（1.72× 高速化）、WasmGC `scimark 413.29 MFLOPS`・`k_nucleotide 0.300s`。（WasmGC は Node v22.23.5 で計測）</p>
+        <h3>WASI p1 / WASI p2 / WasmGC 比較（Shiki v0.15.1 vs MoonBit Wasm）</h3>
+        <p class="card-sub">WasmGC `db-benchmark` が `4.59s → 3.68s`（1.25×）・`scimark 420.49 MFLOPS`・`k_nucleotide 0.283s`、WASI p2 `db-benchmark 6.90s`。（WasmGC は Node v22.23.5 で計測）</p>
         <div class="table-wrap">
           <table id="core-wasm-table"></table>
         </div>
       </div>
 
       <div class="section-header">
-        <h2>v0.15.0 推移・比較グラフ</h2>
+        <h2>v0.15.1 推移・比較グラフ</h2>
       </div>
       <div class="figure-grid">
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/02_core_v0143_vs_v0150.svg" alt="v0.14.3 vs v0.15.0 Core 8 Suites" loading="lazy" />
-          <figcaption class="figure-cap"><span>v0.14.3 → v0.15.0 ハイライト &amp; リリース前ブロッカー</span></figcaption>
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/02_core_v0150_vs_v0151.svg" alt="v0.15.0 vs v0.15.1 Core 8 Suites" loading="lazy" />
+          <figcaption class="figure-cap"><span>v0.15.0 → v0.15.1 ハイライト &amp; TechEmpower 全 4 EP PB</span></figcaption>
         </figure>
         <figure class="figure-card">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/04_version_progression_v0150.svg" alt="Shiki v0.10.0 to v0.15.0 progression" loading="lazy" />
-          <figcaption class="figure-cap"><span>長期バージョン推移（v0.10.0 → v0.15.0）</span></figcaption>
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/04_version_progression_v0151.svg" alt="Shiki v0.10.0 to v0.15.1 progression" loading="lazy" />
+          <figcaption class="figure-cap"><span>長期バージョン推移（v0.10.0 → v0.15.1）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./reports/figures/2026-12-31-v0.14.3/05_lang_comparison_v0143.svg" alt="Cross-language comparison" loading="lazy" />
@@ -226,7 +226,7 @@
         </figure>
         <figure class="figure-card">
           <img src="./reports/figures/2026-12-31-v0.14.3/06_wasm_and_techempower_v0143.svg" alt="WASI Size Reduction" loading="lazy" />
-          <figcaption class="figure-cap"><span>WASI サイズ縮小推移（v0.14.2 → v0.14.3、v0.15.0 でさらに小型化）</span></figcaption>
+          <figcaption class="figure-cap"><span>WASI サイズ縮小推移（v0.14.2 → v0.14.3、v0.15.1 でも維持）</span></figcaption>
         </figure>
       </div>
     </div>
@@ -234,18 +234,18 @@
     <!-- LANGARENA 50 -->
     <div class="view-panel" id="view-langarena">
       <div class="section-header">
-        <h2>公式 LangArena 50 タスク比較（v0.14.0 – v0.15.0 PR #1236）</h2>
-        <p class="section-desc">生データ <a href="./reports/data/2027-01-01-v0.14.0-0.15.0-langarena.json" target="_blank" rel="noopener">JSON</a> から動的描画しています。</p>
+        <h2>公式 LangArena 50 タスク比較（v0.14.0 – v0.15.1 PR #1251）</h2>
+        <p class="section-desc">生データ <a href="./reports/data/2027-01-01-v0.14.0-0.15.1-langarena.json" target="_blank" rel="noopener">JSON</a> から動的描画しています。</p>
       </div>
 
       <div class="callout">
-        <strong>要点:</strong> <code>v0.14.3 → v0.15.0</code>（PR #1236）で 50 タスク合計時間が <strong>4,182s → 2,008s（2.08× 高速化 / -2,174 秒）</strong>、幾何平均 <strong>1.47× 高速化</strong>（v0.14.0 比 1.75×・LangArena Score: 20.4 → 24.5 → <strong>29.9</strong>）。<code>Base64::Encode</code>（25.3×, Go/Node 超え）・<code>Graph::AStar</code>（20.3×, <code>retain_count -88%</code>）・<code>Compress::HuffDecode</code>（13.6×, Node 超え）・<code>Compress::BWTEncode</code>（4.66×）・<code>Brainfuck::Recursion</code>（4.14×）・<code>Etc::GameOfLife</code>（4.12×）・<code>Json::Generate</code>（3.83×）・<code>Maze::AStar</code>（2.36×）が軒並み劇的に改善しました。軽量 <code>test.js</code> も初の 1 秒切り（<strong>0.987s</strong>・実時間 1.63s）。
+        <strong>要点:</strong> <code>v0.15.0 → v0.15.1</code>（PR #1251 / Wave 0–3）で 50 タスク合計時間が <strong>2,008s → 949s（2.12× 高速化・初の 1,000 秒切り / v0.14.0 比 4.55×）</strong>、幾何平均 <strong>1.66× 高速化</strong>（LangArena Score: 20.4 → 24.5 → 29.9 → <strong>37.2</strong>）。対 Node.js 比はついに <strong>1.98×</strong>（2 倍未満）に突入し、<strong>13/50 タスク</strong>で Rust / Go / Node のいずれかを上回りました。<code>Hash::SHA256</code>（15.5×, Node の 2.6 倍高速）・<code>CLBG::Spectralnorm</code>（9.71×, Node 超え）・<code>Json::ParseMapping</code>（7.40×）・<code>Etc::TextRaytracer</code>（5.31×）・<code>Template::Parse</code>（4.45×, Node 超え）・<code>Maze::AStar</code>（4.27×）が軒並み激変。軽量 <code>test.js</code> も <strong>0.570s</strong>（実時間 <strong>0.989s</strong>・初の wall 1 秒切り）。
       </div>
 
       <div class="figure-grid" style="margin-bottom:18px">
         <figure class="figure-card full">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/01_langarena_v0140_to_v0150.svg" alt="LangArena 50 v0.14.0 to v0.15.0" loading="lazy" />
-          <figcaption class="figure-cap"><span>LangArena 50 タスク v0.14.0 → v0.15.0 推移・上位高速化トップ 10</span></figcaption>
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/01_langarena_v0140_to_v0151.svg" alt="LangArena 50 v0.14.0 to v0.15.1" loading="lazy" />
+          <figcaption class="figure-cap"><span>LangArena 50 タスク v0.14.0 → v0.15.1 推移・上位高速化トップ 10</span></figcaption>
         </figure>
       </div>
 
@@ -256,7 +256,7 @@
           <div class="hbar-list" id="la-score-bars"></div>
         </div>
         <div class="card">
-          <h3>カテゴリ別 Shiki v0.15.0 対 Go 幾何平均比（低いほど高速）</h3>
+          <h3>カテゴリ別 Shiki v0.15.1 対 Go 幾何平均比（低いほど高速）</h3>
           <p class="card-sub">16 カテゴリ（50 タスク）・対数スケール</p>
           <div class="hbar-list" id="la-cat-bars"></div>
         </div>
@@ -264,13 +264,13 @@
 
       <div class="grid-2" style="margin-bottom:18px">
         <div class="card">
-          <h3>v0.14.3 → v0.15.0 改善トップ 8</h3>
+          <h3>v0.15.0 → v0.15.1 改善トップ 8</h3>
           <p class="card-sub">run.js 実測倍率（対数スケール・高いほど高速化）</p>
           <div class="hbar-list" id="la-up-bars"></div>
         </div>
         <div class="card">
           <h3>軽量セット test.js（全 50 タスク・時間 &amp; Peak RSS）</h3>
-          <p class="card-sub">v0.15.0 は 0.987s（実時間 1.631s = PyPy3 の 2 倍高速）・RSS 12.6 MiB</p>
+          <p class="card-sub">v0.15.1 は 0.570s（実時間 0.989s = 初の wall 1 秒切り）・RSS 12.3 MiB</p>
           <div class="table-wrap">
             <table id="la-testjs-table"></table>
           </div>
@@ -281,18 +281,18 @@
         <h3>全 50 タスク詳細テーブル（`run.js` 本番入力・秒）</h3>
         <p class="card-sub">カテゴリ絞り込み・タスク名検索・ソートに対応</p>
         <div class="controls">
-          <input class="input" id="la-search" type="search" placeholder="タスク名で絞り込み (例: Base64, AStar, Huff, Json)" />
+          <input class="input" id="la-search" type="search" placeholder="タスク名で絞り込み (例: SHA256, Spectralnorm, AStar, Json)" />
           <select class="select" id="la-cat-select">
             <option value="ALL">すべてのカテゴリ (50)</option>
           </select>
           <select class="select" id="la-sort-select">
             <option value="order">標準順 (1–50)</option>
-            <option value="sp35_desc">0.14.3→0.15.0 改善倍率 降順</option>
-            <option value="sp35_asc">0.14.3→0.15.0 後退順</option>
-            <option value="sp05_desc">0.14.0→0.15.0 累積改善 降順</option>
+            <option value="sp5051_desc">0.15.0→0.15.1 改善倍率 降順</option>
+            <option value="sp5051_asc">0.15.0→0.15.1 後退順</option>
+            <option value="sp051_desc">0.14.0→0.15.1 累積改善 降順</option>
             <option value="vs_go_asc">対 Go 比が速い順</option>
             <option value="vs_rust_asc">対 Rust 比が速い順</option>
-            <option value="s5_desc">Shiki v0.15.0 時間 降順</option>
+            <option value="s51_desc">Shiki v0.15.1 時間 降順</option>
           </select>
           <span id="la-count" style="margin-left:auto;font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono)">50 / 50</span>
         </div>
@@ -302,14 +302,14 @@
               <tr>
                 <th>タスク</th>
                 <th class="num">v0.14.0</th>
-                <th class="num">v0.14.2</th>
                 <th class="num">v0.14.3</th>
                 <th class="num">v0.15.0</th>
-                <th class="num">.3→.15</th>
+                <th class="num">v0.15.1</th>
+                <th class="num">.0→.1</th>
                 <th class="num">Rust</th>
                 <th class="num">Go</th>
                 <th class="num">Node</th>
-                <th class="num">v15/Go</th>
+                <th class="num">v15.1/Go</th>
               </tr>
             </thead>
             <tbody id="la-tbody"></tbody>
@@ -322,16 +322,16 @@
     <div class="view-panel" id="view-langbench">
       <div class="section-header">
         <h2>lang-bench — 13 言語 × Native &amp; WebAssembly 同一ロジック比較</h2>
-        <p class="section-desc">13 言語横断生データ <a href="./lang-bench/out/results.json" target="_blank" rel="noopener">results.json</a> ＋ 同一 VM での Shiki v0.14.2→v0.14.3→v0.15.0 比較。</p>
+        <p class="section-desc">13 言語横断生データ <a href="./lang-bench/out/results.json" target="_blank" rel="noopener">results.json</a> ＋ 同一 VM での Shiki v0.14.2→v0.15.1 比較。</p>
       </div>
 
       <div class="card" style="margin-bottom:18px">
-        <h3>Shiki v0.14.2 → v0.14.3 → v0.15.0 同一 VM 直接比較（Intel Xeon 2.30 GHz）</h3>
-        <p class="card-sub">WasmGC は v0.14.3 比 1.03×（サイズ 24.1 KB）、Native sieve は 1.17× 改善。一方 Native chacha20 は 0.80×（380→477 ms）へ後退。</p>
+        <h3>Shiki v0.15.0 → v0.15.1 同一 VM 直接比較（Intel Xeon 2.30 GHz）</h3>
+        <p class="card-sub">Native AOT が chacha20 2.33×（205ms）・matmul 1.19×（85.4ms）で幾何平均 1.24× 跳躍（8581C 換算 1.05× vs C++ 到達！）。WASI p1 も全 5 種改善。</p>
         <div class="figure-grid" style="margin-bottom:14px">
           <figure class="figure-card full">
-            <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/03_langbench_v0142_to_v0150.svg" alt="lang-bench Shiki v0.14.3 vs v0.15.0" loading="lazy" />
-            <figcaption class="figure-cap"><span>lang-bench 5 種目 v0.14.3 → v0.15.0（Native / WasmGC / WASI p1）</span></figcaption>
+            <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/03_langbench_v0142_to_v0151.svg" alt="lang-bench Shiki v0.14.2 to v0.15.1" loading="lazy" />
+            <figcaption class="figure-cap"><span>lang-bench 5 種目 v0.14.2 → v0.15.1（Native 1.05× vs C++ / WasmGC 1.78× / WASI p1 2.31×）</span></figcaption>
           </figure>
         </div>
         <div class="table-wrap">
@@ -373,8 +373,8 @@
       </div>
       <div class="figure-grid">
         <figure class="figure-card full">
-          <img src="./reports/figures/2027-01-01-v0.15.0-pr1236/00_bouncing_balls_race_v0150.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.15.0" />
-          <figcaption class="figure-cap"><span>総合スピードレース GIF（Shiki v0.15.0 PR #1236 反映・バウンド速度 ＝ 相対スループット 1/GeoMean）</span></figcaption>
+          <img src="./reports/figures/2027-01-01-v0.15.1-pr1251/00_bouncing_balls_race_v0151.gif" alt="13-Language Bouncing Balls Speed Race — Shiki v0.15.1" />
+          <figcaption class="figure-cap"><span>総合スピードレース GIF（Shiki v0.15.1 PR #1251 反映・Native 1.05× vs C++・バウンド速度 ＝ 相対スループット 1/GeoMean）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./reports/figures/2026-12-31-v0.14.3/07_langbench_13lang_v0143.svg" alt="13-language overview speed" loading="lazy" />
@@ -386,7 +386,7 @@
         </figure>
         <figure class="figure-card">
           <img src="./lang-bench/reports/figures/03_binary_and_wasm_sizes.png" alt="Binary and WASM sizes" loading="lazy" />
-          <figcaption class="figure-cap"><span>バイナリ / WASM サイズ比較（v0.15.0 で WASI 33.6 KB・WasmGC 24.1 KB）</span></figcaption>
+          <figcaption class="figure-cap"><span>バイナリ / WASM サイズ比較（v0.15.1 で Native 860.8 KB・WASI 33.6 KB・WasmGC 24.1 KB）</span></figcaption>
         </figure>
         <figure class="figure-card">
           <img src="./lang-bench/reports/figures/04_scaling_loglog.png" alt="Scaling log-log" loading="lazy" />
