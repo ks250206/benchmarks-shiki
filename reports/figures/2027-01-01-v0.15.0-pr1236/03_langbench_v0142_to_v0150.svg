@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<rect width="960" height="440" fill="#0f172a" rx="12"/>
+<text x="32" y="40" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">lang-bench (5 Workloads) — Shiki v0.14.3 vs v0.15.0 (PR #1236) on Same VM</text>
+<text x="32" y="63" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Speedup ratio (&gt;1.00x = faster in v0.15.0). WasmGC +3% &amp; sieve +17% faster; Native chacha20 regressed 0.80x.</text>
+<rect x="28" y="84" width="294" height="328" fill="#1e293b" rx="10"/>
+<text x="42" y="112" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Native AOT (GeoMean 0.96x vs .3)</text>
+<line x1="171.6" y1="126" x2="171.6" y2="364" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"/>
+<text x="42" y="147" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">sieve (10M)</text>
+<text x="308" y="147" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">102.3 -&gt; 87.4 ms</text>
+<rect x="42" y="153" width="151.7" height="14" fill="#10b981" rx="3"/>
+<text x="200.7" y="164" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.17x</text>
+<text x="42" y="192" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">nqueens (13)</text>
+<text x="308" y="192" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">108.0 -&gt; 101.6 ms</text>
+<rect x="42" y="198" width="137.7" height="14" fill="#10b981" rx="3"/>
+<text x="186.7" y="209" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.06x</text>
+<text x="42" y="237" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">quicksort (1M)</text>
+<text x="308" y="237" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">207.2 -&gt; 219.9 ms</text>
+<rect x="42" y="243" width="122.1" height="14" fill="#f59e0b" rx="3"/>
+<text x="171.1" y="254" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.94x</text>
+<text x="42" y="282" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">matmul (512)</text>
+<text x="308" y="282" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">88.1 -&gt; 101.4 ms</text>
+<rect x="42" y="288" width="112.7" height="14" fill="#f59e0b" rx="3"/>
+<text x="161.7" y="299" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.87x</text>
+<text x="42" y="327" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">chacha20 (1M)</text>
+<text x="308" y="327" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">380.1 -&gt; 476.9 ms</text>
+<rect x="42" y="333" width="103.3" height="14" fill="#ef4444" rx="3"/>
+<text x="152.3" y="344" fill="#ef4444" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.80x</text>
+<text x="42" y="396" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">8581C-scaled: 1.30x | 883 KB</text>
+<rect x="333" y="84" width="294" height="328" fill="#1e293b" rx="10"/>
+<text x="347" y="112" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">WasmGC V8 (GeoMean 1.03x vs .3)</text>
+<line x1="476.6" y1="126" x2="476.6" y2="364" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"/>
+<text x="347" y="147" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">quicksort (1M)</text>
+<text x="613" y="147" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">228.1 -&gt; 210.3 ms</text>
+<rect x="347" y="153" width="140.6" height="14" fill="#10b981" rx="3"/>
+<text x="494.6" y="164" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.08x</text>
+<text x="347" y="192" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">matmul (512)</text>
+<text x="613" y="192" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">465.8 -&gt; 443.6 ms</text>
+<rect x="347" y="198" width="136.1" height="14" fill="#10b981" rx="3"/>
+<text x="490.1" y="209" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.05x</text>
+<text x="347" y="237" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">nqueens (13)</text>
+<text x="613" y="237" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">99.3 -&gt; 94.8 ms</text>
+<rect x="347" y="243" width="135.7" height="14" fill="#10b981" rx="3"/>
+<text x="489.7" y="254" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.05x</text>
+<text x="347" y="282" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">sieve (10M)</text>
+<text x="613" y="282" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">141.6 -&gt; 141.9 ms</text>
+<rect x="347" y="288" width="129.3" height="14" fill="#38bdf8" rx="3"/>
+<text x="483.3" y="299" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.00x</text>
+<text x="347" y="327" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">chacha20 (1M)</text>
+<text x="613" y="327" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">234.9 -&gt; 238.6 ms</text>
+<rect x="347" y="333" width="127.6" height="14" fill="#38bdf8" rx="3"/>
+<text x="481.6" y="344" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.98x</text>
+<text x="347" y="396" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">8581C-scaled: 1.78x | 24.1 KB</text>
+<rect x="638" y="84" width="294" height="328" fill="#1e293b" rx="10"/>
+<text x="652" y="112" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">WASI p1 Wasmtime (0.98x vs .3)</text>
+<line x1="781.6" y1="126" x2="781.6" y2="364" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"/>
+<text x="652" y="147" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">chacha20 (1M)</text>
+<text x="918" y="147" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">351.0 -&gt; 350.0 ms</text>
+<rect x="652" y="153" width="130.0" height="14" fill="#38bdf8" rx="3"/>
+<text x="789.0" y="164" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">1.00x</text>
+<text x="652" y="192" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">nqueens (13)</text>
+<text x="918" y="192" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">80.9 -&gt; 82.1 ms</text>
+<rect x="652" y="198" width="127.7" height="14" fill="#38bdf8" rx="3"/>
+<text x="786.7" y="209" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.99x</text>
+<text x="652" y="237" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">sieve (10M)</text>
+<text x="918" y="237" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">236.7 -&gt; 240.9 ms</text>
+<rect x="652" y="243" width="127.4" height="14" fill="#38bdf8" rx="3"/>
+<text x="786.4" y="254" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.98x</text>
+<text x="652" y="282" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">quicksort (1M)</text>
+<text x="918" y="282" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">291.4 -&gt; 298.4 ms</text>
+<rect x="652" y="288" width="126.6" height="14" fill="#f59e0b" rx="3"/>
+<text x="785.6" y="299" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.98x</text>
+<text x="652" y="327" fill="#f1f5f9" font-family="JetBrains Mono,monospace" font-size="11.5">matmul (512)</text>
+<text x="918" y="327" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10">974.0 -&gt; 1005.0 ms</text>
+<rect x="652" y="333" width="125.6" height="14" fill="#f59e0b" rx="3"/>
+<text x="784.6" y="344" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">0.97x</text>
+<text x="652" y="396" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">8581C-scaled: 2.40x | 33.6 KB</text>
+</svg>

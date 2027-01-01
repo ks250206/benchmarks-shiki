@@ -2,61 +2,60 @@
 
 [Shiki 言語](https://github.com/ks250206/shiki-lang) の性能・表現力・形式検証能力・マルチターゲット（Interpreter / Native AOT / WASI / WasmGC）を多角的に評価・記録するベンチマーク集です。
 
-**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.14.3 総合レポート](reports/2026-12-31-v0.14.3-benchmark.md) · [LangArena 50 比較](reports/2026-12-31-v0.14.3-benchmark.md#2-公式-langarena-50-タスクv0140--v0141--v0142--v0143) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
+**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.15.0 (PR #1236) 総合レポート](reports/2027-01-01-v0.15.0-pr1236-benchmark.md) · [LangArena 50 比較](reports/2027-01-01-v0.15.0-pr1236-benchmark.md#2-公式-langarena-50-タスクv0140--v0150) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
 
 ---
 
 ## 構成（3 つの柱）
 
 1. **主要 8 スイート（`scimark/` 等）**: `shiki-lang` 本体の [LangArena](https://github.com/ks250206/shiki-lang/tree/main/benchmarks/langarena)（50 種）では扱わない数値計算・自動微分・形式検証・ストリーミング I/O・データフレーム・Wasm・Web サーバーを、Go / MoonBit / Node.js / Python の参照実装と出力照合付きで計測します。
-2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0` / `v0.14.1` / `v0.14.2` / `v0.14.3`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
+2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0`〜`v0.15.0`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
 3. **13 言語 × Native & WebAssembly 同一ロジック比較（[`lang-bench/`](lang-bench/)）**: 外部ライブラリ不使用・100% 同一アルゴリズム 5 種目（`sieve` / `matmul` / `quicksort` / `nqueens` / `chacha20`）で Shiki・Blood・ASM・C++・Rust・Go・Node.js・MoonBit・Zig・Odin・V・OCaml・OxCaml を比較します。
 
 ---
 
-## 最新ハイライト（`shiki 0.14.3`, 2026-12-31）
+## 最新ハイライト（`shiki v0.15.0` 相当 / PR `#1236`, 2027-01-01）
 
 > 対話的なグラフ・全 50 タスクの検索/ソート・13 言語ワークロード切替は **[GitHub Pages ダッシュボード](https://ks250206.github.io/benchmarks-shiki/)** から閲覧できます。
-> 計測環境: Intel Xeon 2.30 GHz（4 コア）・RAM 15 GiB・Linux x86-64 / `shiki 0.14.3`（`ca56c3fa` 公式配布パッケージ、組込 Stage 2 + Native / WASI プロバイダー）。
+> 計測環境: Intel Xeon 2.30 GHz（4 コア）・RAM 15 GiB・Linux x86-64 / `shiki-lang` PR `#1236`（head `2ad71441`・CI マージ `c9d658b6`, 組込 Stage 2 + Native / WASI プロバイダー）。
 
-### 1. 主要 8 スイート言語横断比較（`tools/compare_langs.py --repeat 3 --check`, 3 回の最良値）
+### 1. 公式 LangArena 50 タスク（`v0.14.0` → `v0.15.0`）— **合計時間半減・スコア +5.4 pt 跳躍**
 
-| Benchmark | Shiki v0.14.2 Native | **Shiki v0.14.3 Native** | v14.2→.3 | Go 1.24 | MoonBit native | MoonBit wasm-gc | Node.js 24 | CPython 3.12 | PyPy 7.3 |
+| 対象 | 合計時間 (`run.js`) | `test.js` 合計 / 実時間 | 幾何平均比 (`vs 0.14.0`) | 幾何平均比 (`vs Rust`) | 幾何平均比 (`vs Go`) | LangArena Score *(Rust 基準換算)* |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shiki v0.14.0 | 4,318.6s | 1.706s / 2.731s | 1.00× | 18.31× | 10.75× | 20.4 |
+| Shiki v0.14.2 | 4,945.8s | 1.680s / 2.725s | 0.94× | 17.13× | 10.06× | 22.4 |
+| Shiki v0.14.3 | 4,182.0s | 1.370s / 2.199s | 0.84× | 15.31× | 8.99× | 24.5 |
+| **Shiki v0.15.0 (PR #1236)** | **2,008.4s** | **0.987s / 1.631s** | **0.57× (1.75× 高速)** | **10.44×** | **6.13×** | **29.9** |
+| Node.js 22 / Go 1.27 / Rust 1.100 | 400.8s / 205.5s / 131.5s | — | — | 3.19× / 1.70× / 1.00× | 1.87× / 1.00× / 0.59× | 51.7 / 72.5 / 90.6 |
+
+- **`v0.14.3 → v0.15.0`**: 合計 **-2,174 秒（2.08× 高速化）**・50 タスク幾何平均 **1.47× 高速化**。`Base64::Encode` **25.3×**（`3.08s`, Go・Node 超え）、`Graph::AStar` **20.3×**（`977s → 48.1s`, `retain_count -88%`）、`Compress::HuffDecode` **13.6×**（`14.5s`, Node 超え）、`Compress::BWTEncode` **4.66×**、`Brainfuck::Recursion` **4.14×**、`Etc::GameOfLife` **4.12×**、`Json::Generate` **3.83×**、`Maze::AStar` **2.36×**（v0.14.0 逆転）。計 **10 タスク** で Rust / Go / Node.js のいずれかを上回りました。
+
+### 2. 主要 8 スイート言語横断比較（`tools/compare_langs.py --repeat 3 --check`, 3 回の最良値）
+
+| Benchmark | Shiki v0.14.3 Nat | **Shiki v0.15.0 Nat** | v14.3→.15 | Go 1.24 | MoonBit Nat | MoonBit GC | Node.js 24 | CPython 3.12 | PyPy 7.3 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wasm/wasm_micro` | 0.182s | **0.179s** | 1.02× | 0.084s | 0.095s | 0.189s | 0.325s | 3.819s | 0.426s |
-| `scimark/scimark` *(MFLOPS)* | 332.67 | **404.06** | **1.21×** | 1019.26 | 865.66 | 713.31 | 591.36 | 19.35 | 422.70 |
-| `scimark/julia_micro` | 0.346s | **0.298s** | **1.16×** | 0.166s | 0.059s | 0.208s | 0.381s | 9.017s | 0.500s |
-| `adbench/adbench` | 0.050s | **0.044s** | **1.14×** | 0.022s | 0.015s | 0.072s | 0.168s | 0.313s | 0.445s |
-| `clbg/pidigits` *(N=10,000)* | 3.859s | **3.676s** | 1.05× | 4.975s | 5.570s | 26.077s | 16.772s | 9.327s | 8.390s |
-| `clbg/fasta` | 0.054s | **0.048s** | **1.13×** | 0.014s | 0.016s | 0.038s | 0.120s | 0.233s | 0.141s |
-| `clbg/reverse_complement` | 0.109s | **0.093s** | **1.17×** | 0.018s | 0.023s | 0.059s | 0.155s | 0.235s | 0.164s |
-| `clbg/k_nucleotide` | 0.728s | **0.271s** | **2.69×** | 0.088s | 0.130s | 0.241s | 0.259s | 0.525s | 0.313s |
-| `clbg/regex_redux` | 0.042s | **0.038s** | **1.11×** | 0.294s | 1.541s | 0.871s | 0.124s | 0.225s | 0.232s |
-| `db-benchmark` *(100万行)* | 3.103s | **2.224s** | **1.40×** | 0.947s | 1.521s | 2.092s | 1.612s | 6.734s | 2.604s |
-| `1brc` *(10万行)* | 0.138s | **0.077s** | **1.79×** | 0.011s | 0.017s | 1.401s | 0.117s | 0.146s | 0.103s |
-| `1brc` *(100万行)* | 1.364s | **0.733s** | **1.86×** | 0.068s | 0.139s | 13.069s | 0.442s | 1.186s | 0.376s |
+| `wasm/wasm_micro` | 0.179s | **0.182s** | 0.98× | 0.084s | 0.095s | 0.189s | 0.325s | 3.819s | 0.426s |
+| `scimark/scimark` *(MFLOPS)* | 404.06 | **395.68** | 0.98× | 1019.26 | 865.66 | 713.31 | 591.36 | 19.35 | 422.70 |
+| `scimark/julia_micro` | 0.298s | **0.293s** | 1.02× | 0.166s | 0.059s | 0.208s | 0.381s | 9.017s | 0.500s |
+| `adbench/adbench` | 0.044s | **0.045s** | 0.98× | 0.022s | 0.015s | 0.072s | 0.168s | 0.313s | 0.445s |
+| `clbg/pidigits` *(N=10,000)* | 3.676s | **3.743s** | 0.98× | 4.975s | 5.570s | 26.077s | 16.772s | 9.327s | 8.390s |
+| `clbg/fasta` | 0.048s | **0.047s** | 1.02× | 0.014s | 0.016s | 0.038s | 0.120s | 0.233s | 0.141s |
+| `clbg/reverse_complement` | 0.093s | **0.091s** | 1.02× | 0.018s | 0.023s | 0.059s | 0.155s | 0.235s | 0.164s |
+| `clbg/k_nucleotide` | 0.271s | **0.295s** | 0.92× | 0.088s | 0.130s | 0.241s | 0.259s | 0.525s | 0.313s |
+| `clbg/regex_redux` | 0.038s | **0.038s** | 1.00× | 0.294s | 1.541s | 0.871s | 0.124s | 0.225s | 0.232s |
+| `db-benchmark` *(100万行)* | 2.224s | **2.459s** | 0.90× | 0.947s | 1.521s | 2.092s | 1.612s | 6.734s | 2.604s |
+| `1brc` *(10万行)* | 0.077s | **0.078s** | 0.99× | 0.011s | 0.017s | 1.401s | 0.117s | 0.146s | 0.103s |
+| `1brc` *(100万行)* | 0.733s | **0.745s** | 0.98× | 0.068s | 0.139s | 13.069s | 0.442s | 1.186s | 0.376s |
 
-- **Native AOT**: **12/12 全項目で v0.14.2 を更新**。`k_nucleotide`（**2.69×**, PyPy 逆転）・`1brc 1M`（**1.86×**, CPython 逆転）・`1brc 100k`（**1.79×**, Node/PyPy 逆転）・`db-benchmark`（**1.40×**, PyPy 逆転）・`scimark`（**404.06 MFLOPS**, +21.5%）。全 12 行中 **8 行で Node.js 24 超え**、`pidigits`（`3.676s`）・`regex_redux`（`0.038s`）は全実装 1 位。
-- **WASI p1/p2 & WasmGC**: WASI `pidigits` が `TIMEOUT (>60s) →` **`9.581s`** で完走、`k_nucleotide` は WASI p1 で **12.7×**（`0.356s`）・WasmGC で **5.03×**（`0.335s`）、WasmGC `pidigits` は **2.11×**（`7.388s`）。WASI バイナリサイズも全項目で **-48%〜-78% 縮小**。詳細は [v0.14.3 総合レポート](reports/2026-12-31-v0.14.3-benchmark.md) および [GitHub Pages (#core)](https://ks250206.github.io/benchmarks-shiki/#core)。
-- **TechEmpower（`wrk -t4 -c32 -d5s`）**: Native AOT で `/plaintext` **`52,165 req/s`**・`/json` **`51,009`**（PB）・`/db` **`10,108`**（PB・初の 1 万超え）・`/fortunes` **`5,860`**（PB・全 4 EP で Node.js 24 超え）。
-- **VerifyThis（`make prove`）**: 全 6 ファイル・16 関数 `verified`（組込 Stage 2 で `0.311〜0.741s`, v0.14.2 比 1.20〜1.36× 高速化）。
+- **型検査・WASI・WasmGC**: `make check`（18 ファイル）が `13.17s →` **`11.78s`**（-10.6%）。WASI `db-benchmark (1M)` が `12.33s →` **`7.17s`**（**1.72× 高速化**、サイズ `185.9 KiB`）。WasmGC `scimark` **`413.29 MFLOPS`**・`k_nucleotide` **`0.300s`**（1.12×）。
+- **TechEmpower（`wrk -t4 -c32 -d5s`）**: Native AOT 全 4 EP 完走 — `/plaintext` **`57,347 req/s`**（+9.9%）、`/json` **`55,134 req/s`**（+8.1% PB、単一バッファ JSON エンコーダ `#1208`）、`/db` **`9,135`**（Node 24 超え）、`/fortunes` **`5,672`**。`shiki run` は `/plaintext` **`20,172`**（+22%）、`/json` **`18,513`**（+17%）。※ PR `#1236` の `ci.yml`（`ubuntu-latest` = GCC 15.2）生成アーカイブを Ubuntu 24.04（GNU `ld 2.42`）でリンクする際は [`shiki-lang#1064`](https://github.com/ks250206/shiki-lang/issues/1064) と同一の理由で `-Wl,--no-relax` が必要（公式リリース `release.yml` は `ubuntu-24.04` 固定のため影響なし）。
+- **VerifyThis（`make prove`）**: 全 6 ファイル・16 関数 `verified`（`0.334〜0.715s`）。
 
-### 2. 公式 LangArena 50 タスク（`v0.14.0` → `v0.14.1` → `v0.14.2` → `v0.14.3`）
+### 3. 13 言語 `lang-bench`（同一 VM での `v0.14.2 → v0.14.3 → v0.15.0` 比較）
 
-| 対象 | 合計時間 (`run.js`) | 幾何平均比 (`vs 0.14.0`) | 幾何平均比 (`vs Rust`) | 幾何平均比 (`vs Go`) | LangArena Score *(Rust 基準換算)* |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Shiki v0.14.0 | 4,318.6s | 1.00× | 18.31× | 10.75× | 20.4 |
-| Shiki v0.14.1 | 4,944.0s | 0.93× (1.07× 高速) | 17.05× | 10.01× | 22.6 |
-| Shiki v0.14.2 | 4,945.8s | 0.94× (1.07× 高速) | 17.13× | 10.06× | 22.4 |
-| **Shiki v0.14.3** | **4,182.0s** | **0.84× (1.20× 高速)** | **15.31×** | **8.99×** | **24.5** |
-| Node.js 22 / Go 1.27 / Rust 1.100 | 400.8s / 205.5s / 131.5s | — | 3.19× / 1.70× / 1.00× | 1.87× / 1.00× / 0.59× | 51.7 / 72.5 / 90.6 |
-
-- `v0.14.2 → v0.14.3` で合計 **-764 秒**・幾何平均 **1.12× 高速化**（37/50 タスク高速化・Peak RSS -18%・ビルド時間 -17%）。`CSV::Parse` は `v0.14.0` 比 **13.55×**、`Compress::LZWEncode`（`5.13s`）は Go と互角・Node 超え。一方、`v0.14.3` 新規リグレッションとして `CLBG::Spectralnorm`（2.13×悪化）・`Hash::SHA256`（1.32×悪化）を検出（詳細は [v0.14.3 総合レポート](reports/2026-12-31-v0.14.3-benchmark.md) / [GitHub Pages (#langarena)](https://ks250206.github.io/benchmarks-shiki/#langarena)）。
-
-### 3. 13 言語 `lang-bench`（Native & WebAssembly 同一ロジック）
-
-- **同一 VM での `v0.14.2 → v0.14.3` 直接比較**: Native AOT 幾何平均 **1.06×**（`matmul` 1.27×・`quicksort` 1.13×）、WASI p1（Wasmtime 52 AOT）幾何平均 **1.11×**（`nqueens` 1.39×・`chacha20` 1.18× で Native を逆転）・サイズ **-63.7%**（`94.4 → 34.3 KB`）、WasmGC サイズ **-16.8%**。
-- 13 言語横断のバウンドボール比較 GIF・グラフ 5 枚・全スケール表は [lang-bench レポート](lang-bench/reports/benchmark-report.md) および [GitHub Pages (#langbench)](https://ks250206.github.io/benchmarks-shiki/#langbench) を参照してください。
+- **WasmGC（V8）**: `v0.14.3` 比 **1.03× 高速化**（`quicksort` 1.08×・`matmul` 1.05×・`nqueens` 1.05×、サイズ `24.1 KB`、8581C 換算 `1.78×`）。
+- **Native AOT**: `sieve` が **1.17×**（`87.4 ms` PB）・`nqueens` が **1.06×**（`101.6 ms` PB）と伸長した一方、`chacha20` が `380.1 → 476.9 ms`（0.80×）へ後退し 5 種幾何平均は `0.96× vs v0.14.3`（`1.02× vs v0.14.2`）。WASI p1 サイズは `33.6 KB` までさらに縮小。詳細は [v0.15.0 (PR #1236) 総合レポート](reports/2027-01-01-v0.15.0-pr1236-benchmark.md) および [GitHub Pages (#langbench)](https://ks250206.github.io/benchmarks-shiki/#langbench)。
 
 ---
 
@@ -64,7 +63,8 @@
 
 | 日付 | 対象 / バージョン | 種別 | レポート | 生データ |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-31 | **Shiki v0.14.3** | **3 スイート総合** | **[2026-12-31-v0.14.3-benchmark.md](reports/2026-12-31-v0.14.3-benchmark.md)** | [統合 JSON](reports/data/2026-12-31-v0.14.3-all.json) · [LangArena JSON](reports/data/2026-12-31-v0.14.0-0.14.3-langarena.json) |
+| 2027-01-01 | **Shiki v0.15.0 (PR #1236)** | **3 スイート総合** | **[2027-01-01-v0.15.0-pr1236-benchmark.md](reports/2027-01-01-v0.15.0-pr1236-benchmark.md)** | [統合 JSON](reports/data/2027-01-01-v0.15.0-pr1236-all.json) · [LangArena JSON](reports/data/2027-01-01-v0.14.0-0.15.0-langarena.json) |
+| 2026-12-31 | Shiki v0.14.3 | 3 スイート総合 | [2026-12-31-v0.14.3-benchmark.md](reports/2026-12-31-v0.14.3-benchmark.md) | [統合 JSON](reports/data/2026-12-31-v0.14.3-all.json) · [LangArena JSON](reports/data/2026-12-31-v0.14.0-0.14.3-langarena.json) |
 | 2026-12-31 | Shiki v0.14.0–v0.14.2 | LangArena 50 | [2026-12-31-v0.14.0-0.14.2-langarena.md](reports/2026-12-31-v0.14.0-0.14.2-langarena.md) | [JSON](reports/data/2026-12-31-v0.14.0-0.14.2-langarena.json) |
 | 2026-12-31 | Shiki v0.14.2 | 主要 8 スイート | [2026-12-31-v0.14.2-benchmark.md](reports/2026-12-31-v0.14.2-benchmark.md) | — |
 | 2026-12-27 | 13 言語 (Shiki v0.14.2 含む) | lang-bench | [lang-bench/reports/benchmark-report.md](lang-bench/reports/benchmark-report.md) | [JSON](lang-bench/out/results.json) |
