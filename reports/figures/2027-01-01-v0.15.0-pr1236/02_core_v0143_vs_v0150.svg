@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#0f172a" rx="12"/>
+<text x="32" y="40" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Shiki v0.15.0 (PR #1236) Core 8 Suites — Highlights &amp; Multi-Target</text>
+<text x="32" y="63" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Big wins on WASI db-benchmark (1.72x), make check (-10.6%), and TechEmpower /plaintext (57.3k) &amp; /json (55.1k PB).</text>
+<rect x="28" y="80" width="540" height="396" fill="#1e293b" rx="10"/>
+<text x="44" y="106" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">v0.14.3 -&gt; v0.15.0 Speedup Ratio (&gt;1.00x = faster)</text>
+<line x1="333.4" y1="118" x2="333.4" y2="460" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="218" y="136" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">WASI p1 db-benchmark (1M)</text>
+<rect x="228" y="125" width="181.2" height="14" fill="#10b981" rx="3"/>
+<text x="415.2" y="136" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.72x</text>
+<text x="556" y="136" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">12.33s -&gt; 7.17s</text>
+<text x="218" y="164" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">WASI p2 db-benchmark (1M)</text>
+<rect x="228" y="153" width="165.7" height="14" fill="#10b981" rx="3"/>
+<text x="399.7" y="164" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.57x</text>
+<text x="556" y="164" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">11.83s -&gt; 7.53s</text>
+<text x="218" y="192" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">WasmGC k_nucleotide</text>
+<rect x="228" y="181" width="117.7" height="14" fill="#10b981" rx="3"/>
+<text x="351.7" y="192" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.12x</text>
+<text x="556" y="192" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">0.335s -&gt; 0.300s</text>
+<text x="218" y="220" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">make check (18 files)</text>
+<rect x="228" y="209" width="117.8" height="14" fill="#10b981" rx="3"/>
+<text x="351.8" y="220" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.12x</text>
+<text x="556" y="220" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">13.17s -&gt; 11.78s</text>
+<text x="218" y="248" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">TechEmpower /plaintext</text>
+<rect x="228" y="237" width="115.9" height="14" fill="#10b981" rx="3"/>
+<text x="349.9" y="248" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.10x</text>
+<text x="556" y="248" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">52.2k -&gt; 57.3k</text>
+<text x="218" y="276" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">WasmGC julia_micro</text>
+<rect x="228" y="265" width="115.0" height="14" fill="#10b981" rx="3"/>
+<text x="349.0" y="276" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.09x</text>
+<text x="556" y="276" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">0.287s -&gt; 0.263s</text>
+<text x="218" y="304" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">TechEmpower /json (Nat)</text>
+<rect x="228" y="293" width="114.0" height="14" fill="#10b981" rx="3"/>
+<text x="348.0" y="304" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.08x</text>
+<text x="556" y="304" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">51.0k -&gt; 55.1k (PB)</text>
+<text x="218" y="332" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Native reverse_comp</text>
+<rect x="228" y="321" width="107.7" height="14" fill="#38bdf8" rx="3"/>
+<text x="341.7" y="332" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.02x</text>
+<text x="556" y="332" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">0.093s -&gt; 0.091s</text>
+<text x="218" y="360" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Native julia_micro</text>
+<rect x="228" y="349" width="107.2" height="14" fill="#38bdf8" rx="3"/>
+<text x="341.2" y="360" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.02x</text>
+<text x="556" y="360" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">0.298s -&gt; 0.293s</text>
+<text x="218" y="388" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Native scimark (MFLOPS)</text>
+<rect x="228" y="377" width="103.2" height="14" fill="#f59e0b" rx="3"/>
+<text x="337.2" y="388" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">0.98x</text>
+<text x="556" y="388" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">404.1 -&gt; 395.7</text>
+<text x="218" y="416" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Native k_nucleotide</text>
+<rect x="228" y="405" width="96.8" height="14" fill="#f59e0b" rx="3"/>
+<text x="330.8" y="416" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">0.92x</text>
+<text x="556" y="416" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">0.271s -&gt; 0.295s</text>
+<text x="218" y="444" fill="#f1f5f9" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Native db-benchmark</text>
+<rect x="228" y="433" width="95.3" height="14" fill="#f59e0b" rx="3"/>
+<text x="329.3" y="444" fill="#f59e0b" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">0.90x</text>
+<text x="556" y="444" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5">2.224s -&gt; 2.459s</text>
+<rect x="584" y="80" width="348" height="162" fill="#1e293b" stroke="#38bdf8" stroke-width="1" rx="10"/>
+<text x="600" y="106" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">TechEmpower Native AOT (wrk -t4 -c32)</text>
+<text x="600" y="132" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/plaintext</text>
+<text x="916" y="132" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">57,347 req/s (+9.9% vs .3)</text>
+<text x="600" y="156" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/json</text>
+<text x="916" y="156" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">55,134 req/s (+8.1% PB)</text>
+<text x="600" y="180" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/db (SQLite)</text>
+<text x="916" y="180" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">9,135 req/s (beats Node 8.5k)</text>
+<text x="600" y="204" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/fortunes (SQLite)</text>
+<text x="916" y="204" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">5,672 req/s (vs Node 5.8k)</text>
+<text x="600" y="228" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="10">* CI artifact linked with -Wl,--no-relax on Ubuntu 24.04 (#1064)</text>
+<rect x="584" y="256" width="348" height="98" fill="#1e293b" rx="10"/>
+<text x="600" y="282" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">TechEmpower Stage 2 (shiki run)</text>
+<text x="600" y="308" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/plaintext · /json</text>
+<text x="916" y="308" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">20,172 (+22%) · 18,513 (+17%)</text>
+<text x="600" y="332" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/db · /fortunes</text>
+<text x="916" y="332" fill="#94a3b8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">6,063 · 3,595 req/s</text>
+<rect x="584" y="368" width="348" height="108" fill="#1e293b" rx="10"/>
+<text x="600" y="394" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Wasm &amp; VerifyThis Summary</text>
+<text x="600" y="420" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">WasmGC scimark</text>
+<text x="916" y="420" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">413.29 MFLOPS (37.9 KiB)</text>
+<text x="600" y="442" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">WASI db-bench size</text>
+<text x="916" y="442" fill="#38bdf8" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">193 -&gt; 185.9 KiB (p1 7.17s)</text>
+<text x="600" y="464" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">VerifyThis (6 files)</text>
+<text x="916" y="464" fill="#a78bfa" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">16/16 verified (0.33-0.72s)</text>
+</svg>
