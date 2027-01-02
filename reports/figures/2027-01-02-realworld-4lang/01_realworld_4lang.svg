@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 860" width="1220" height="860">
+<style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif; fill: #0F172A; }
+    .bg { fill: #FFFFFF; }
+    .card { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 1.2; }
+    .title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+    .subtitle { font-size: 12.5px; fill: #475569; }
+    .panel-title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .panel-sub { font-size: 11px; fill: #64748B; }
+    .group-label { font-size: 11.5px; font-weight: 700; fill: #1E293B; }
+    .lang-tag { font-size: 9.5px; fill: #475569; }
+    .val-label { font-size: 10.5px; fill: #1E293B; }
+    .legend { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    .note { font-size: 10.5px; fill: #64748B; }
+    </style>
+<rect width="1220" height="860" class="bg"/>
+<text x="32" y="38" class="title">Real-World 4-Language Benchmark Suite — Shiki v0.15.2 vs Rust / Go / Node.js</text>
+<text x="32" y="58" class="subtitle">Lower is better on all bars · 100% checksum identity across all 10 metrics · Intel Xeon 2.30 GHz (4 cores), Linux x86-64 · 3 sequential outer runs (median)</text>
+<rect x="32" y="72" width="13" height="13" rx="3" fill="#6366F1"/>
+<text x="51" y="83" class="legend">Shiki v0.15.2 (Native)</text>
+<rect x="227" y="72" width="13" height="13" rx="3" fill="#F97316"/>
+<text x="246" y="83" class="legend">Rust 1.100 (-O3)</text>
+<rect x="422" y="72" width="13" height="13" rx="3" fill="#06B6D4"/>
+<text x="441" y="83" class="legend">Go 1.24.3</text>
+<rect x="617" y="72" width="13" height="13" rx="3" fill="#22C55E"/>
+<text x="636" y="83" class="legend">Node.js v22.23</text>
+<rect x="28" y="100" width="576" height="345" rx="12" class="card"/>
+<text x="46" y="126" class="panel-title">1. Zero-Cost Abstraction &amp; dyn Trait (400k Orders)</text>
+<text x="46" y="143" class="panel-sub">Ratio vs 1A shows abstraction penalty (1.00x = zero-cost)</text>
+<text x="46" y="171" class="group-label">1A Loop (Concrete)</text>
+<rect x="178.0" y="160.0" width="23.2" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="170.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="207.2" y="170.5" class="val-label" font-weight="700">4.49 ms</text>
+<rect x="178.0" y="177.0" width="17.0" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="187.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="201.0" y="187.5" class="val-label" >3.29 ms</text>
+<rect x="178.0" y="194.0" width="23.3" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="204.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="207.3" y="204.5" class="val-label" >4.52 ms</text>
+<rect x="178.0" y="211.0" width="55.9" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="221.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="239.9" y="221.5" class="val-label" >10.8 ms</text>
+<text x="46" y="250" class="group-label">1B Iter + Result/?</text>
+<rect x="178.0" y="239.0" width="139.8" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="249.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="323.8" y="249.5" class="val-label" font-weight="700">27.1 ms  (6.04x vs 1A)</text>
+<rect x="178.0" y="256.0" width="17.1" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="266.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="201.1" y="266.5" class="val-label" >3.31 ms  (1.01x vs 1A)</text>
+<rect x="178.0" y="273.0" width="37.3" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="283.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="221.3" y="283.5" class="val-label" >7.22 ms  (1.60x vs 1A)</text>
+<rect x="178.0" y="290.0" width="215.7" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="300.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="399.7" y="300.5" class="val-label" >41.8 ms  (3.86x vs 1A)</text>
+<text x="46" y="329" class="group-label">1C dyn Trait / Iface</text>
+<rect x="178.0" y="318.0" width="152.9" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="328.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="336.9" y="328.5" class="val-label" font-weight="700">29.6 ms  (6.61x vs 1A)</text>
+<rect x="178.0" y="335.0" width="16.8" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="345.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="200.8" y="345.5" class="val-label" >3.25 ms  (0.99x vs 1A)</text>
+<rect x="178.0" y="352.0" width="24.4" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="362.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="208.4" y="362.5" class="val-label" >4.73 ms  (1.05x vs 1A)</text>
+<rect x="178.0" y="369.0" width="52.5" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="379.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="236.5" y="379.5" class="val-label" >10.2 ms  (0.94x vs 1A)</text>
+<rect x="616" y="100" width="576" height="345" rx="12" class="card"/>
+<text x="634" y="126" class="panel-title">2. Japanese Multi-byte UTF-8 Text (12k Docs)</text>
+<text x="634" y="143" class="panel-sub">Real UTF-8 tokenization, HTML escaping, char-indexed slicing &amp; regex</text>
+<text x="634" y="171" class="group-label">2A Tokenize + Map</text>
+<rect x="766.0" y="160.0" width="171.3" height="13" rx="3" fill="#6366F1"/>
+<text x="760.0" y="170.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="943.3" y="170.5" class="val-label" font-weight="700">71.3 ms  (6.6x vs Rust)</text>
+<rect x="766.0" y="177.0" width="25.9" height="13" rx="3" fill="#F97316"/>
+<text x="760.0" y="187.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="797.9" y="187.5" class="val-label" >10.8 ms  (1.0x)</text>
+<rect x="766.0" y="194.0" width="56.3" height="13" rx="3" fill="#06B6D4"/>
+<text x="760.0" y="204.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="828.3" y="204.5" class="val-label" >23.4 ms  (2.2x vs Rust)</text>
+<rect x="766.0" y="211.0" width="66.6" height="13" rx="3" fill="#22C55E"/>
+<text x="760.0" y="221.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="838.6" y="221.5" class="val-label" >27.7 ms  (2.6x vs Rust)</text>
+<text x="634" y="250" class="group-label">2B HTML Esc + Slice</text>
+<rect x="766.0" y="239.0" width="215.7" height="13" rx="3" fill="#6366F1"/>
+<text x="760.0" y="249.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="987.7" y="249.5" class="val-label" font-weight="700">89.7 ms  (9.4x vs Rust)</text>
+<rect x="766.0" y="256.0" width="22.9" height="13" rx="3" fill="#F97316"/>
+<text x="760.0" y="266.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="794.9" y="266.5" class="val-label" >9.51 ms  (1.0x)</text>
+<rect x="766.0" y="273.0" width="36.6" height="13" rx="3" fill="#06B6D4"/>
+<text x="760.0" y="283.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="808.6" y="283.5" class="val-label" >15.2 ms  (1.6x vs Rust)</text>
+<rect x="766.0" y="290.0" width="36.7" height="13" rx="3" fill="#22C55E"/>
+<text x="760.0" y="300.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="808.7" y="300.5" class="val-label" >15.3 ms  (1.6x vs Rust)</text>
+<text x="634" y="329" class="group-label">2C Regex 「...」</text>
+<rect x="766.0" y="318.0" width="49.0" height="13" rx="3" fill="#6366F1"/>
+<text x="760.0" y="328.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="821.0" y="328.5" class="val-label" font-weight="700">20.4 ms  (2.4x vs Rust)</text>
+<rect x="766.0" y="335.0" width="20.7" height="13" rx="3" fill="#F97316"/>
+<text x="760.0" y="345.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="792.7" y="345.5" class="val-label" >8.59 ms  (1.0x)</text>
+<rect x="766.0" y="352.0" width="40.5" height="13" rx="3" fill="#06B6D4"/>
+<text x="760.0" y="362.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="812.5" y="362.5" class="val-label" >16.9 ms  (2.0x vs Rust)</text>
+<rect x="766.0" y="369.0" width="24.9" height="13" rx="3" fill="#22C55E"/>
+<text x="760.0" y="379.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="796.9" y="379.5" class="val-label" >10.3 ms  (1.2x vs Rust)</text>
+<rect x="28" y="462" width="576" height="352" rx="12" class="card"/>
+<text x="46" y="488" class="panel-title">3. Concurrency, Atomic RC &amp; Tail Latency (8k Jobs / 500 Reqs)</text>
+<text x="46" y="505" class="panel-sub">Top: 1T vs 4T throughput (ms) · Bottom: p99 per-request drop latency (µs)</text>
+<text x="46" y="533" class="group-label">3A 1-Thread (8k jobs)</text>
+<rect x="178.0" y="522.0" width="215.7" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="532.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="399.7" y="532.5" class="val-label" font-weight="700">226.6 ms</text>
+<rect x="178.0" y="539.0" width="87.4" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="549.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="271.4" y="549.5" class="val-label" >91.8 ms</text>
+<rect x="178.0" y="556.0" width="84.2" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="566.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="268.2" y="566.5" class="val-label" >88.4 ms</text>
+<rect x="178.0" y="573.0" width="38.9" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="583.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="222.9" y="583.5" class="val-label" >40.8 ms</text>
+<text x="46" y="612" class="group-label">3A 4-Worker Parallel</text>
+<rect x="178.0" y="601.0" width="75.6" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="611.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="259.6" y="611.5" class="val-label" font-weight="700">79.4 ms  (2.86x scale)</text>
+<rect x="178.0" y="618.0" width="36.8" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="628.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="220.8" y="628.5" class="val-label" >38.6 ms  (2.38x scale)</text>
+<rect x="178.0" y="635.0" width="38.8" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="645.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="222.8" y="645.5" class="val-label" >40.8 ms  (2.17x scale)</text>
+<rect x="178.0" y="652.0" width="20.6" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="662.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="204.6" y="662.5" class="val-label" >21.6 ms  (1.89x scale)</text>
+<text x="46" y="699" class="group-label">3B p99 Drop (µs)</text>
+<rect x="178.0" y="688.0" width="215.7" height="13" rx="3" fill="#6366F1"/>
+<text x="172.0" y="698.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="399.7" y="698.5" class="val-label" font-weight="700">287.9 µs  (p50=108µs, 2.7x)</text>
+<rect x="178.0" y="705.0" width="89.2" height="13" rx="3" fill="#F97316"/>
+<text x="172.0" y="715.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="273.2" y="715.5" class="val-label" >119.1 µs  (p50=60µs, 2.0x)</text>
+<rect x="178.0" y="722.0" width="209.7" height="13" rx="3" fill="#06B6D4"/>
+<text x="172.0" y="732.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="393.7" y="732.5" class="val-label" >279.8 µs  (p50=37µs, 7.5x)</text>
+<rect x="178.0" y="739.0" width="175.1" height="13" rx="3" fill="#22C55E"/>
+<text x="172.0" y="749.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="359.1" y="749.5" class="val-label" >233.6 µs  (p50=21µs, 11.2x)</text>
+<rect x="616" y="462" width="576" height="352" rx="12" class="card"/>
+<text x="634" y="488" class="panel-title">4. SQLite + HTML + JSON API (1,000 Reqs) &amp; Build (#5)</text>
+<text x="634" y="505" class="panel-sub">Top: end-to-end API pipeline (ms) · Bottom: compile time (s) &amp; stripped size</text>
+<text x="634" y="533" class="group-label">4A API Pipeline (ms)</text>
+<rect x="766.0" y="522.0" width="215.7" height="13" rx="3" fill="#6366F1"/>
+<text x="760.0" y="532.5" text-anchor="end" class="lang-tag" font-weight="700">SHIKI</text>
+<text x="987.7" y="532.5" class="val-label" font-weight="700">118.7 ms  (8.4k rps, p99=311µs)</text>
+<rect x="766.0" y="539.0" width="36.2" height="13" rx="3" fill="#F97316"/>
+<text x="760.0" y="549.5" text-anchor="end" class="lang-tag" >RUST</text>
+<text x="808.2" y="549.5" class="val-label" >19.9 ms  (50.2k rps, p99=66µs)</text>
+<rect x="766.0" y="556.0" width="55.8" height="13" rx="3" fill="#06B6D4"/>
+<text x="760.0" y="566.5" text-anchor="end" class="lang-tag" >GO</text>
+<text x="827.8" y="566.5" class="val-label" >30.7 ms  (32.6k rps, p99=94µs)</text>
+<rect x="766.0" y="573.0" width="143.0" height="13" rx="3" fill="#22C55E"/>
+<text x="760.0" y="583.5" text-anchor="end" class="lang-tag" >NODE</text>
+<text x="915.0" y="583.5" class="val-label" >78.7 ms  (12.7k rps, p99=288µs)</text>
+<text x="634" y="656" class="group-label">5. Build Experience (01_abstraction / 04_db_json_html)</text>
+<line x1="634" y1="664" x2="1174" y2="664" stroke="#CBD5E1" stroke-width="1"/>
+<text x="634" y="680" class="lang-tag" font-weight="700">Language</text>
+<text x="738" y="680" class="lang-tag" font-weight="700">Build Time (01 / 04)</text>
+<text x="882" y="680" class="lang-tag" font-weight="700">Stripped Size (01 / 04)</text>
+<text x="1044" y="680" class="lang-tag" font-weight="700">Notes</text>
+<line x1="634" y1="686" x2="1174" y2="686" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="640" cy="700" r="4" fill="#6366F1"/>
+<text x="650" y="704" class="val-label" font-weight="700">Shiki v0.15.2</text>
+<text x="738" y="704" class="val-label">10.03s / 13.63s</text>
+<text x="882" y="704" class="val-label">751 KB / 3.60 MB</text>
+<text x="1044" y="704" class="note">Cold AOT (per file)</text>
+<circle cx="640" cy="724" r="4" fill="#F97316"/>
+<text x="650" y="728" class="val-label" font-weight="700">Rust 1.100</text>
+<text x="738" y="728" class="val-label">0.83s / 0.67s</text>
+<text x="882" y="728" class="val-label">369 KB / 381 KB</text>
+<text x="1044" y="728" class="note">Cold deps+4: 16.9s</text>
+<circle cx="640" cy="748" r="4" fill="#06B6D4"/>
+<text x="650" y="752" class="val-label" font-weight="700">Go 1.24.3</text>
+<text x="738" y="752" class="val-label">0.29s / 0.78s</text>
+<text x="882" y="752" class="val-label">1.40 MB / 1.68 MB</text>
+<text x="1044" y="752" class="note">04 uses CGO sqlite3</text>
+<circle cx="640" cy="772" r="4" fill="#22C55E"/>
+<text x="650" y="776" class="val-label" font-weight="700">Node.js v22</text>
+<text x="738" y="776" class="val-label">0.00s (JIT)</text>
+<text x="882" y="776" class="val-label">~100 MB runtime</text>
+<text x="1044" y="776" class="note">Built-in node:sqlite</text>
+<text x="32" y="840" class="note">Source: ks250206/benchmarks-shiki/realworld/ · Reproducible via `python3 realworld/run_all.py` · All 4 languages link the same SQLite 3.45.1 / UTF-8 corpus</text>
+</svg>

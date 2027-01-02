@@ -1,0 +1,97 @@
+module main
+
+import std.html
+
+const MASK: Int = 0x7FFFFFFF
+
+struct UserRow {
+  id: Int,
+  name: String,
+  tier: Int,
+}
+
+struct OrderRow {
+  id: Int,
+  user_id: Int,
+  title: String,
+  price: Int,
+  qty: Int,
+}
+
+struct ApiResponse {
+  user_id: Int,
+  user_name: String,
+  order_count: Int,
+  total_yen: Int,
+  html_snippet: String,
+}
+
+fn render_html(u: UserRow, orders: Array[OrderRow], total: Int) -> String {
+  let mut buf = String.with_capacity(512)
+  buf += "<section data-tier=\""
+  buf += u.tier.to_string()
+  buf += "\"><h2>"
+  buf += html.escape(u.name)
+  buf += "</h2><ul>"
+  for i in 0..<orders.len() {
+    let o = orders[i]
+    buf += "<li>"
+    buf += html.escape(o.title)
+    buf += " x"
+    buf += o.qty.to_string()
+    buf += "</li>"
+  }
+  buf += "</ul><p>"
+  buf += total.to_string()
+  buf += "</p></section>"
+  buf
+}
+
+async fn handle_request(uid: Int) -> Result[Int, String] effects { Async, Database } {
+  let ures: Result[Array[UserRow], String] = await Sql.transaction("get_user", [[uid]])
+  let users = ures?
+  if users.is_empty() { return Err("missing user") }
+  let u = users[0]
+
+  let ores: Result[Array[OrderRow], String] = await Sql.transaction("get_orders", [[uid]])
+  let orders = ores?
+  let mut total = 0
+  for i in 0..<orders.len() {
+    total += orders[i].price * orders[i].qty
+  }
+  let snippet = render_html(u, orders, total)
+  let payload = Json.encode(ApiResponse {
+    user_id: u.id,
+    user_name: u.name,
+    order_count: orders.len(),
+    total_yen: total,
+    html_snippet: snippet,
+  })?
+  Ok((total + payload.byte_len() * 17 + snippet.byte_len() * 3) & MASK)
+}
+
+async fn main() effects { Async, Clock, Console, Database } {
+  let n_req = 1000
+  // Warmup
+  for i in 0..<20 {
+    let _ = (await handle_request((i % 500) + 1)).unwrap()
+  }
+
+  let mut lats: Array[Int] = Array.with_capacity(n_req)
+  let mut acc = 0
+  let t0 = (await Clock.monotonic_nanos()).unwrap()
+  for i in 0..<n_req {
+    let uid = ((i * 37) % 500) + 1
+    let r0 = (await Clock.monotonic_nanos()).unwrap()
+    let v = (await handle_request(uid)).unwrap()
+    let r1 = (await Clock.monotonic_nanos()).unwrap()
+    acc = (acc + v) & MASK
+    lats = lats.push(r1 - r0)
+  }
+  let t1 = (await Clock.monotonic_nanos()).unwrap()
+  let total_ms = (t1 - t0).to_f64() / 1000000.0
+  let sorted_l = lats.sorted()
+  let p50 = sorted_l[(n_req * 50) / 100].to_f64() / 1000.0
+  let p99 = sorted_l[(n_req * 99) / 100].to_f64() / 1000.0
+  println("RESULT 4A_db_json_html checksum=" + acc.to_string() + " median_ms=" + total_ms.to_string() + " p50_us=" + p50.to_string() + " p99_us=" + p99.to_string())
+}
