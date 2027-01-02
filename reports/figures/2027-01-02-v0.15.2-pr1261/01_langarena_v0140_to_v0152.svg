@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0f172a" rx="12"/>
+<text x="32" y="38" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Official LangArena 50 Tasks — Shiki v0.15.2 (PR #1261) Wave 3</text>
+<text x="32" y="60" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Total runtime drops 949.2s -&gt; 669.6s (1.42x vs v0.15.1, 3.00x vs v0.15.0, 6.45x vs v0.14.0). Score jumps 37.2 -&gt; 42.8 (+5.6 pt).</text>
+<rect x="28" y="78" width="410" height="225" fill="#1e293b" rx="10"/>
+<text x="44" y="102" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">LangArena Runtime Score (Rust-scaled, 0-100)</text>
+<text x="140" y="128" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Shiki v0.14.0</text>
+<rect x="148" y="117" width="50.0" height="13" fill="#64748b" rx="3"/>
+<text x="204.0" y="128" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">20.4</text>
+<text x="140" y="149" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Shiki v0.14.3</text>
+<rect x="148" y="138" width="60.0" height="13" fill="#38bdf8" rx="3"/>
+<text x="214.0" y="149" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">24.5</text>
+<text x="140" y="170" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Shiki v0.15.0</text>
+<rect x="148" y="159" width="73.3" height="13" fill="#818cf8" rx="3"/>
+<text x="227.3" y="170" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">29.9</text>
+<text x="140" y="191" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Shiki v0.15.1</text>
+<rect x="148" y="180" width="91.1" height="13" fill="#34d399" rx="3"/>
+<text x="245.1" y="191" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">37.2</text>
+<text x="140" y="212" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">Shiki v0.15.2</text>
+<rect x="148" y="201" width="104.9" height="13" fill="#10b981" rx="3"/>
+<text x="258.9" y="212" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">42.8</text>
+<text x="140" y="233" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">PyPy (board)</text>
+<rect x="148" y="222" width="106.1" height="13" fill="#a855f7" rx="3"/>
+<text x="260.1" y="233" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">43.3</text>
+<text x="140" y="254" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Node.js (V8)</text>
+<rect x="148" y="243" width="126.7" height="13" fill="#f59e0b" rx="3"/>
+<text x="280.7" y="254" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">51.7</text>
+<text x="140" y="275" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Go 1.27</text>
+<rect x="148" y="264" width="177.6" height="13" fill="#06b6d4" rx="3"/>
+<text x="331.6" y="275" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11">72.5</text>
+<rect x="28" y="315" width="410" height="202" fill="#1e293b" rx="10"/>
+<text x="44" y="339" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Total 50-Task Time (run.js, lower is better)</text>
+<text x="108" y="368" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">v0.14.0</text>
+<rect x="116" y="356" width="205.2" height="15" fill="#64748b" rx="3"/>
+<text x="327.2" y="368" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11.5">4,318.6s</text>
+<text x="108" y="392" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">v0.14.2</text>
+<rect x="116" y="380" width="235.0" height="15" fill="#ef4444" rx="3"/>
+<text x="357.0" y="392" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11.5">4,945.8s</text>
+<text x="108" y="416" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">v0.14.3</text>
+<rect x="116" y="404" width="198.7" height="15" fill="#38bdf8" rx="3"/>
+<text x="320.7" y="416" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11.5">4,182.0s</text>
+<text x="108" y="440" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">v0.15.0</text>
+<rect x="116" y="428" width="95.4" height="15" fill="#818cf8" rx="3"/>
+<text x="217.4" y="440" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11.5">2,008.4s</text>
+<text x="108" y="464" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5">v0.15.1</text>
+<rect x="116" y="452" width="45.1" height="15" fill="#34d399" rx="3"/>
+<text x="167.1" y="464" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="11.5">949.2s</text>
+<text x="108" y="488" fill="#10b981" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">v0.15.2</text>
+<rect x="116" y="476" width="31.8" height="15" fill="#10b981" rx="3"/>
+<text x="153.8" y="488" fill="#10b981" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700">669.6s</text>
+<rect x="454" y="78" width="478" height="439" fill="#1e293b" rx="10"/>
+<text x="470" y="102" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Top 10 Speedups (v0.15.1 -&gt; v0.15.2, 50/50 OK)</text>
+<text x="470" y="121" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="11.5">Geomean: 1.36x vs v0.15.1 · 1.45x vs Node V8 · 17/50 beat Rust/Go/Node</text>
+<text x="642" y="152" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Binarytrees::Arena</text>
+<rect x="650" y="140" width="195.0" height="15" fill="#10b981" rx="3"/>
+<text x="851.0" y="152" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">6.87x</text>
+<text x="650" y="165" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">23.71s -&gt; 3.45s</text>
+<text x="642" y="188" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Graph::DFS</text>
+<rect x="650" y="176" width="141.4" height="15" fill="#10b981" rx="3"/>
+<text x="797.4" y="188" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">4.98x</text>
+<text x="650" y="201" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">40.24s -&gt; 8.08s</text>
+<text x="642" y="224" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Compress::HuffEncode</text>
+<rect x="650" y="212" width="96.7" height="15" fill="#10b981" rx="3"/>
+<text x="752.7" y="224" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">3.41x</text>
+<text x="650" y="237" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">15.64s -&gt; 4.59s</text>
+<text x="642" y="260" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Maze::Generator</text>
+<rect x="650" y="248" width="96.4" height="15" fill="#10b981" rx="3"/>
+<text x="752.4" y="260" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">3.39x</text>
+<text x="650" y="273" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">38.12s -&gt; 11.23s</text>
+<text x="642" y="296" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Hash::CRC32</text>
+<rect x="650" y="284" width="82.3" height="15" fill="#10b981" rx="3"/>
+<text x="738.3" y="296" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">2.90x</text>
+<text x="650" y="309" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">6.76s -&gt; 2.33s</text>
+<text x="642" y="332" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Json::ParseDom</text>
+<rect x="650" y="320" width="73.7" height="15" fill="#10b981" rx="3"/>
+<text x="729.7" y="332" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">2.60x</text>
+<text x="650" y="345" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">23.39s -&gt; 9.01s</text>
+<text x="642" y="368" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Etc::TextRaytracer</text>
+<rect x="650" y="356" width="73.2" height="15" fill="#10b981" rx="3"/>
+<text x="729.2" y="368" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">2.58x</text>
+<text x="650" y="381" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">34.35s -&gt; 13.32s</text>
+<text x="642" y="404" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Brainfuck::Array</text>
+<rect x="650" y="392" width="71.3" height="15" fill="#10b981" rx="3"/>
+<text x="727.3" y="404" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">2.51x</text>
+<text x="650" y="417" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">17.37s -&gt; 6.92s</text>
+<text x="642" y="440" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Template::Regex</text>
+<rect x="650" y="428" width="60.1" height="15" fill="#10b981" rx="3"/>
+<text x="716.1" y="440" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">2.12x</text>
+<text x="650" y="453" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">51.20s -&gt; 24.17s</text>
+<text x="642" y="476" fill="#e2e8f0" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11">Sort::Merge</text>
+<rect x="650" y="464" width="56.2" height="15" fill="#10b981" rx="3"/>
+<text x="712.2" y="476" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">1.98x</text>
+<text x="650" y="489" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">16.92s -&gt; 8.55s</text>
+</svg>

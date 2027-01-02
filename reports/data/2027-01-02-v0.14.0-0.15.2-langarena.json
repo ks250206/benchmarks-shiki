@@ -1,0 +1,4737 @@
+{
+  "date": "2027-01-02",
+  "suite": "shiki-lang/benchmarks/langarena (50 tasks)",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.30GHz (4 physical cores, 1 thread/core)",
+    "memory": "15 GiB",
+    "os": "Ubuntu 24.04 (Linux x86_64)",
+    "shiki_releases": {
+      "v0.14.0": {
+        "build_wall_s": 62.82,
+        "binary_mib": 12
+      },
+      "v0.14.1": {
+        "build_wall_s": 63.12,
+        "binary_mib": 12
+      },
+      "v0.14.2": {
+        "build_wall_s": 59.21,
+        "binary_mib": 12
+      }
+    },
+    "references": {
+      "rust": "rustc 1.100.0 (--release)",
+      "go": "go 1.27.1",
+      "node": "Node.js v22.23.5 (V8)",
+      "pypy3": "PyPy 7.3.15 (Python 3.9.18)",
+      "cpython": "CPython 3.12.16"
+    },
+    "shiki_v0.14.3_commit": "ca56c3fa",
+    "shiki_v0.14.3_release": "shiki-0.14.3-x86_64-unknown-linux-gnu.zip",
+    "shiki_v0.14.3_build_s": 49.23,
+    "shiki_v0.15.0_pr": "#1236",
+    "shiki_v0.15.0_head_sha": "2ad71441",
+    "shiki_v0.15.0_ci_merge_sha": "c9d658b6",
+    "shiki_v0.15.0_ci_run_id": 53066676314,
+    "shiki_v0.15.0_build_s": 51.05,
+    "shiki_v0.15.1_pr": "#1251",
+    "shiki_v0.15.1_head_sha": "78d3455f",
+    "shiki_v0.15.1_code_tree_sha": "f81070d2",
+    "shiki_v0.15.1_ci_commit": "41eb3069",
+    "shiki_v0.15.1_ci_run_id": 53133851079,
+    "shiki_v0.15.1_build_s": 44.78
+  },
+  "langarena_runtime_scores_rust_scaled": {
+    "local": {
+      "shiki-0.14.0": 20.4,
+      "shiki-0.14.1": 22.6,
+      "shiki-0.14.2": 22.4,
+      "rust": 90.6,
+      "go": 72.5,
+      "node": 51.7,
+      "shiki-0.14.3": 24.5,
+      "shiki-0.15.0": 29.9,
+      "shiki-0.15.1": 37.2,
+      "shiki-0.15.2": 42.8
+    },
+    "official_board_2026_11_28": {
+      "C/Gcc": 87.1,
+      "C++/G++": 88.4,
+      "Rust": 90.6,
+      "Zig": 80.9,
+      "Go": 77.5,
+      "Java/OpenJDK": 79.9,
+      "C#/JIT": 79.4,
+      "Swift": 57.8,
+      "TypeScript/Node/Default": 58.1,
+      "Python/PYPY": 43.3,
+      "Ruby/Spinel/Clang": 51.5
+    }
+  },
+  "astar_native_counts_test_js": {
+    "Graph::AStar": {
+      "v0.14.0": {
+        "alloc": 1406,
+        "free": 1406,
+        "retain": 3174,
+        "release": 4580
+      },
+      "v0.14.1": {
+        "alloc": 1578,
+        "free": 1578,
+        "retain": 8694,
+        "release": 10272
+      },
+      "v0.14.2": {
+        "alloc": 1578,
+        "free": 1578,
+        "retain": 8694,
+        "release": 10272
+      }
+    },
+    "Maze::AStar": {
+      "v0.14.0": {
+        "alloc": 148881,
+        "free": 148881,
+        "retain": 320775,
+        "release": 469656
+      },
+      "v0.14.1": {
+        "alloc": 164127,
+        "free": 164127,
+        "retain": 718803,
+        "release": 882930
+      },
+      "v0.14.2": {
+        "alloc": 164127,
+        "free": 164127,
+        "retain": 718803,
+        "release": 882930
+      }
+    },
+    "shiki-0.14.3": {
+      "Maze::AStar": {
+        "retain_count": 667982
+      },
+      "Graph::AStar": {
+        "retain_count": 8594
+      }
+    },
+    "shiki-0.15.0": {
+      "Maze::AStar": {
+        "alloc_count": 110146,
+        "retain_count": 214944
+      },
+      "Graph::AStar": {
+        "alloc_count": 671,
+        "retain_count": 1002
+      }
+    }
+  },
+  "run_js": {
+    "shiki-0.14.0": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 4318.558,
+      "wall_s": 4318.558,
+      "peak_rss_mib": 666.13,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 46.445,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 44.975,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 19.415,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 183.763,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 22.962,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 6.399,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 6.568,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 6.217,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 57.18,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.475,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 49.66,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 133.14,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 39.04,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 441.14,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 37.09,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 222.03,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 772.75,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 48.8,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 154.15,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 79.11,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 9.013,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 111.43,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 152.25,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 6.57,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 22.88,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.107,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 15.84,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 102.535,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 257.2,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 59.2,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 7.67,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 154.41,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 40.89,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 61.792,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 18.06,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 98.76,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 6.3,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 3.081,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 61.92,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 13.669,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 177.25,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.83,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.01,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 301.1,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 39.75,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 86.18,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.062,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 72.34,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 10.8,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 13.35,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.1": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 4943.965,
+      "wall_s": 4943.965,
+      "peak_rss_mib": 729.17,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 45.935,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 45.1,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 20.384,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 191.732,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 15.671,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 4.537,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.711,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.417,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 67.62,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.316,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 47.29,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 30.29,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 38.51,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 39.92,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 33.24,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 213.89,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 792.1,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 48.36,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 166.69,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 78.74,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 8.57,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 108.59,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 171.75,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 6.11,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 22.52,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.202,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 15.955,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 104.52,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 1202.84,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 59.74,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 7.564,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 156.72,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 28.0,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 62.391,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 17.77,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 252.64,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.84,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.498,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 63.62,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 14.746,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 197.11,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.38,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.2,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 308.88,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 41.09,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 61.78,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.286,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 67.18,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 10.11,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 12.91,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.2": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 4945.757,
+      "wall_s": 4945.757,
+      "peak_rss_mib": 729.8,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 46.73,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 45.09,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 19.694,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 189.725,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 14.393,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 4.411,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.39,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.25,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 70.5,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.447,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 48.58,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 30.22,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 38.64,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 40.15,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 33.68,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 216.95,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 787.05,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 49.66,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 175.36,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 80.81,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 8.445,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 109.83,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 169.3,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 6.57,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 22.08,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.112,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 16.67,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 104.27,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 1187.08,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 61.24,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 7.755,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 154.27,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 27.56,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 62.916,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 17.55,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 259.38,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.82,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.555,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 63.34,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 14.784,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 193.885,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 9.26,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 23.16,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 304.63,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 40.93,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 63.96,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 7.185,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 73.16,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 10.06,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 13.27,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.3": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 4181.961,
+      "wall_s": 4181.961,
+      "peak_rss_mib": 598.12,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 44.435,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 44.89,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 17.345,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 173.094,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 13.626,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 4.412,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.569,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.254,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 78.02,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.332,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 40.82,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 26.4,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 37.8,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 32.55,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 33.22,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 200.9,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 661.1,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 41.48,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 135.06,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 55.89,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 5.272,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 72.39,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 124.98,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 5.07,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 20.22,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.093,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 15.425,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 96.665,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 977.02,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 81.08,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 7.764,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 111.44,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 22.52,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 49.146,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 17.72,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 220.45,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.61,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.511,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 58.04,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 31.545,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 173.495,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.24,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 16.06,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 198.01,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 36.6,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 60.59,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 5.128,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 86.7,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 9.47,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 8.51,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.0": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 2008.366,
+      "wall_s": 2008.366,
+      "peak_rss_mib": 729.84,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 38.975,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 31.1,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 16.974,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 41.824,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 13.502,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 4.447,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.297,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.315,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 3.08,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.212,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 10.65,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 25.3,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 44.85,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 28.64,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 31.11,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 182.37,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 387.15,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 29.82,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 32.77,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 57.27,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 5.537,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 70.35,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 76.7,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 5.03,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 19.87,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.044,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 14.82,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 88.225,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 48.08,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 68.14,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 7.621,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 71.27,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 21.08,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 52.759,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 17.68,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 93.6,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.28,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.436,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 32.64,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 29.062,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 37.27,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 8.14,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 15.81,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 14.53,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 36.39,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 64.36,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 4.996,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 86.36,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 9.37,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 8.26,
+          "ok": true
+        }
+      }
+    },
+    "rust": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 131.5249,
+      "wall_s": 164.2389,
+      "peak_rss_mib": 200.86,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 5.732,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.727,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 2.655,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 3.31,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 18.984,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 3.943,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 3.796,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 3.504,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.423,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.49,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.504,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 2.27,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.77,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 1.823,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 3.321,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 2.257,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 2.492,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 1.584,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 3.388,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 1.646,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.647,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 8.595,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 2.263,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 2.087,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 2.783,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.665,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 2.104,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 2.23,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 5.282,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 2.039,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.385,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 1.83,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 2.584,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 2.099,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 2.203,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 4.195,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 2.362,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.153,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 2.268,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 1.861,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.993,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 1.647,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 1.311,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 1.697,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 2.494,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 3.21,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 1.316,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 1.402,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 2.277,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.921,
+          "ok": true
+        }
+      }
+    },
+    "go": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 205.5087,
+      "wall_s": 274.4736,
+      "peak_rss_mib": 2410.32,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 3.061,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.664,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 4.041,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 3.051,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 13.153,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 3.332,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 3.292,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 3.3,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 4.734,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.493,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 3.924,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 2.552,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 3.935,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 5.391,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 4.154,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 3.257,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 3.564,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 3.293,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 2.381,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 2.095,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 1.831,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 21.531,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 2.8,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 2.406,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 3.05,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 2.339,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 4.551,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 2.456,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 8.755,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 2.542,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 5.502,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 1.717,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 1.904,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 2.478,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 8.352,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 11.237,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 2.123,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.811,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 3.141,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 1.765,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 8.026,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 3.525,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 1.857,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 2.225,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 2.669,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 2.705,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 5.106,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 6.171,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 1.789,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 1.48,
+          "ok": true
+        }
+      }
+    },
+    "node": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 400.7892,
+      "wall_s": 503.7668,
+      "peak_rss_mib": 2345.18,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 8.43,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 8.624,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 8.143,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 8.908,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 19.016,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 21.197,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 13.847,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 16.256,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 3.702,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 2.475,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 2.478,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 1.114,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 2.73,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 9.313,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 5.429,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 8.298,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 6.365,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 3.536,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 6.573,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 5.196,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 2.408,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 7.474,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 28.164,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 4.487,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 7.213,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 10.639,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 5.354,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 6.209,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 16.325,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 11.477,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 6.223,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 1.721,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 8.579,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 6.246,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 9.94,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 7.962,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 3.503,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.199,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 4.375,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 3.515,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 12.228,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 5.277,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 4.472,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 21.687,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 3.875,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 2.485,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 6.255,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 21.797,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 4.218,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 2.854,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.1": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 949.197,
+      "wall_s": 1200.992,
+      "peak_rss_mib": 520.04,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 34.653,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 23.71,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 17.372,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 37.385,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 13.437,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 4.221,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.391,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.261,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 3.052,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.315,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 9.366,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 23.388,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 6.059,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 22.593,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 30.917,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 34.346,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 147.067,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 15.719,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 18.879,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 18.949,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 4.655,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 51.2,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 17.251,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 4.619,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 16.918,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.186,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 9.439,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 40.245,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 27.145,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 4.405,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 6.765,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 31.449,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 17.208,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 38.124,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 11.89,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 21.909,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.258,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.467,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 14.153,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 2.992,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 32.884,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 7.063,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 15.643,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 13.463,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 11.19,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 17.703,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 4.397,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 28.957,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 7.707,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 7.832,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.2": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 669.573,
+      "wall_s": 669.573,
+      "peak_rss_mib": 13.36,
+      "build_s": 54.63,
+      "binary_bytes": 13625408,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 39.905,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 3.452,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 6.915,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 38.988,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 13.392,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 3.954,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 4.396,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 4.056,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 2.82,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 3.177,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 9.022,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 9.012,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 5.516,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 17.636,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 29.153,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 13.325,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 87.311,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 8.174,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 19.376,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 15.483,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 4.635,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 24.174,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 16.296,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 4.6,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 8.547,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 1.26,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 8.207,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 8.08,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 24.426,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 3.266,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 2.333,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 24.493,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 10.923,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 11.233,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 8.121,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 21.271,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 5.746,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 2.666,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 14.033,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 2.483,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 25.892,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 7.56,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 4.594,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 13.379,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 7.903,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 17.622,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 4.35,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 32.109,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 7.061,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 7.247,
+          "ok": true
+        }
+      }
+    }
+  },
+  "test_js": {
+    "shiki-0.14.0": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 1.7064,
+      "wall_s": 2.7306,
+      "peak_rss_mib": 11.85,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.09,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.073,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.103,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.934,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.016,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.065,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.223,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.033,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.038,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.001,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.1": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 1.7105,
+      "wall_s": 2.741,
+      "peak_rss_mib": 12.34,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.093,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.072,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.099,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.947,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.016,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.067,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.222,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.033,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.098,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.001,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.2": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 1.6803,
+      "wall_s": 2.7246,
+      "peak_rss_mib": 12.5,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.093,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.08,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.104,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.894,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.017,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.064,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.224,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.034,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.1,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.001,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.14.3": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 1.37,
+      "wall_s": 2.1993,
+      "peak_rss_mib": 13.11,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.075,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.057,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.089,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.726,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.013,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.05,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.194,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.024,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.078,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.0": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.987,
+      "wall_s": 1.644,
+      "peak_rss_mib": 12.64,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.063,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.058,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.087,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.433,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.05,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.185,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.025,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.022,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "rust": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.078,
+      "wall_s": 0.1388,
+      "peak_rss_mib": 11.75,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.019,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.026,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "go": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.0891,
+      "wall_s": 0.2977,
+      "peak_rss_mib": 12.34,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.021,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.028,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.021,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "node": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.3202,
+      "wall_s": 0.7384,
+      "peak_rss_mib": 55.23,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.02,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.011,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.044,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.068,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.098,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.009,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "pypy3": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.6859,
+      "wall_s": 3.3608,
+      "peak_rss_mib": 101.9,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.012,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.018,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.03,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.015,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.07,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.026,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.012,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.082,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.147,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.04,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.044,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.014,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.031,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.008,
+          "ok": true
+        }
+      }
+    },
+    "cpython": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 2.4491,
+      "wall_s": 4.9886,
+      "peak_rss_mib": 29.72,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.014,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.02,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.027,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.037,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.269,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.197,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.007,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.524,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 1.023,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.056,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.008,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.028,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.05,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.019,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.031,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.027,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.02,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.027,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.002,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.1": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.57,
+      "wall_s": 0.989,
+      "peak_rss_mib": 12.3,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.051,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.047,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.015,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.168,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.046,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.167,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.018,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    },
+    "shiki-0.15.2": {
+      "ok": 50,
+      "failed": 0,
+      "summary_s": 0.358,
+      "wall_s": 0.579,
+      "peak_rss_mib": 13.36,
+      "build_s": 54.63,
+      "binary_bytes": 13625408,
+      "tasks": {
+        "Binarytrees::Obj": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Binarytrees::Arena": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Brainfuck::Array": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Brainfuck::Recursion": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::Single": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Matmul::T4": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T8": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Matmul::T16": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Base64::Encode": {
+          "time_s": 0.046,
+          "ok": true
+        },
+        "Base64::Decode": {
+          "time_s": 0.039,
+          "ok": true
+        },
+        "Json::Generate": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseDom": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Json::ParseMapping": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CSV::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Sieve": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::TextRaytracer": {
+          "time_s": 0.006,
+          "ok": true
+        },
+        "Etc::NeuralNet": {
+          "time_s": 0.099,
+          "ok": true
+        },
+        "Etc::CacheSimulation": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Etc::GameOfLife": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Etc::Words": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Etc::LogParser": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Template::Regex": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Template::Parse": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Sort::Quick": {
+          "time_s": 0.046,
+          "ok": true
+        },
+        "Sort::Merge": {
+          "time_s": 0.081,
+          "ok": true
+        },
+        "Sort::Self": {
+          "time_s": 0.01,
+          "ok": true
+        },
+        "Graph::BFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::DFS": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Graph::AStar": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::SHA256": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Hash::CRC32": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Ast": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Calculator::Interpreter": {
+          "time_s": 0.003,
+          "ok": true
+        },
+        "Maze::Generator": {
+          "time_s": 0.004,
+          "ok": true
+        },
+        "Maze::BFS": {
+          "time_s": 0.002,
+          "ok": true
+        },
+        "Maze::AStar": {
+          "time_s": 0.005,
+          "ok": true
+        },
+        "CLBG::Fannkuchredux": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Mandelbrot": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "CLBG::Nbody": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "CLBG::Spectralnorm": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::BWTEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::BWTDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::HuffDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithEncode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::ArithDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Compress::LZWEncode": {
+          "time_s": 0.001,
+          "ok": true
+        },
+        "Compress::LZWDecode": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::Jaro": {
+          "time_s": 0.0,
+          "ok": true
+        },
+        "Distance::NGram": {
+          "time_s": 0.0,
+          "ok": true
+        }
+      }
+    }
+  }
+}

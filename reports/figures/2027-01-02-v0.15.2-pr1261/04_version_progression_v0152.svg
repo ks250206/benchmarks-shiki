@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#0f172a" rx="12"/>
+<text x="32" y="38" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Shiki Native AOT Long-Term Progression (v0.10.0 -&gt; v0.15.2)</text>
+<text x="32" y="60" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="13">Sustained multi-release gains: db-bench 8.2x, SciMark 3.9x (493 MFLOPS), LangArena 50 6.45x (4,319s -&gt; 670s), Score 20.4 -&gt; 42.8.</text>
+<rect x="28" y="78" width="440" height="192" fill="#1e293b" rx="10"/>
+<text x="44" y="102" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">db-benchmark (1M, s, lower=better)</text>
+<text x="62.0" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.10</text>
+<text x="115.1" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.13</text>
+<text x="168.3" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.0</text>
+<text x="221.4" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.2</text>
+<text x="274.6" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.3</text>
+<text x="327.7" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.0</text>
+<text x="380.9" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.1</text>
+<text x="434.0" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.2</text>
+<polyline points="62.0,128.0 115.1,187.4 168.3,211.1 221.4,217.1 274.6,224.1 327.7,222.2 380.9,228.0 434.0,228.0" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="62.0" cy="128.0" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="62.0" y="119.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">14.20</text>
+<circle cx="115.1" cy="187.4" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="115.1" y="178.4" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">6.80</text>
+<circle cx="168.3" cy="211.1" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="168.3" y="202.1" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">3.85</text>
+<circle cx="221.4" cy="217.1" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="221.4" y="208.1" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">3.10</text>
+<circle cx="274.6" cy="224.1" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="274.6" y="215.1" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">2.22</text>
+<circle cx="327.7" cy="222.2" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="327.7" y="213.2" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">2.46</text>
+<circle cx="380.9" cy="228.0" r="3.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="380.9" y="219.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">1.74</text>
+<circle cx="434.0" cy="228.0" r="5" fill="#10b981" stroke="#0f172a" stroke-width="1.5"/>
+<text x="434.0" y="219.0" fill="#ffffff" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">1.74</text>
+<rect x="492" y="78" width="440" height="192" fill="#1e293b" rx="10"/>
+<text x="508" y="102" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">SciMark 2.0 (MFLOPS, higher=better)</text>
+<text x="526.0" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.10</text>
+<text x="579.1" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.13</text>
+<text x="632.3" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.0</text>
+<text x="685.4" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.2</text>
+<text x="738.6" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.3</text>
+<text x="791.7" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.0</text>
+<text x="844.9" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.1</text>
+<text x="898.0" y="256" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.2</text>
+<polyline points="526.0,228.0 579.1,184.7 632.3,164.2 685.4,155.8 738.6,154.7 791.7,154.4 844.9,148.4 898.0,128.0" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="526.0" cy="228.0" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="526.0" y="219.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">126</text>
+<circle cx="579.1" cy="184.7" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="579.1" y="175.7" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">285</text>
+<circle cx="632.3" cy="164.2" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="632.3" y="155.2" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">360</text>
+<circle cx="685.4" cy="155.8" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="685.4" y="146.8" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">391</text>
+<circle cx="738.6" cy="154.7" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="738.6" y="145.7" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">395</text>
+<circle cx="791.7" cy="154.4" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="791.7" y="145.4" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">396</text>
+<circle cx="844.9" cy="148.4" r="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="844.9" y="139.4" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">418</text>
+<circle cx="898.0" cy="128.0" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="898.0" y="119.0" fill="#ffffff" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">493</text>
+<rect x="28" y="286" width="440" height="192" fill="#1e293b" rx="10"/>
+<text x="44" y="310" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">LangArena 50 Total Time (s, lower=better)</text>
+<text x="62.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.0</text>
+<text x="124.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.1</text>
+<text x="186.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.2</text>
+<text x="248.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.3</text>
+<text x="310.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.0</text>
+<text x="372.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.1</text>
+<text x="434.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.2</text>
+<polyline points="62.0,350.7 124.0,347.6 186.0,336.0 248.0,353.9 310.0,404.7 372.0,429.5 434.0,436.0" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="62.0" cy="350.7" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="62.0" y="341.7" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">4319</text>
+<circle cx="124.0" cy="347.6" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="124.0" y="338.6" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">4449</text>
+<circle cx="186.0" cy="336.0" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="186.0" y="327.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">4946</text>
+<circle cx="248.0" cy="353.9" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="248.0" y="344.9" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">4182</text>
+<circle cx="310.0" cy="404.7" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="310.0" y="395.7" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">2008</text>
+<circle cx="372.0" cy="429.5" r="3.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="372.0" y="420.5" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">949</text>
+<circle cx="434.0" cy="436.0" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="434.0" y="427.0" fill="#ffffff" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">670</text>
+<rect x="492" y="286" width="440" height="192" fill="#1e293b" rx="10"/>
+<text x="508" y="310" fill="#f1f5f9" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">LangArena Runtime Score (0-100, higher=better)</text>
+<text x="526.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.0</text>
+<text x="588.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.1</text>
+<text x="650.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.2</text>
+<text x="712.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.14.3</text>
+<text x="774.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.0</text>
+<text x="836.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.1</text>
+<text x="898.0" y="464" fill="#94a3b8" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">v0.15.2</text>
+<polyline points="526.0,436.0 588.0,426.2 650.0,427.1 712.0,417.7 774.0,393.6 836.0,361.0 898.0,336.0" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="526.0" cy="436.0" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="526.0" y="427.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">20.4</text>
+<circle cx="588.0" cy="426.2" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="588.0" y="417.2" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">22.6</text>
+<circle cx="650.0" cy="427.1" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="650.0" y="418.1" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">22.4</text>
+<circle cx="712.0" cy="417.7" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="712.0" y="408.7" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">24.5</text>
+<circle cx="774.0" cy="393.6" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="774.0" y="384.6" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">29.9</text>
+<circle cx="836.0" cy="361.0" r="3.5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="836.0" y="352.0" fill="#cbd5e1" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9">37.2</text>
+<circle cx="898.0" cy="336.0" r="5" fill="#a855f7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="898.0" y="327.0" fill="#ffffff" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">42.8</text>
+</svg>
