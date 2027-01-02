@@ -1,0 +1,740 @@
+{
+  "date": "2027-01-02",
+  "version": "v0.15.2 (PR #1261)",
+  "pr": 1261,
+  "head_sha": "95588e72e00816011b61489cf7536d759784a6f4",
+  "code_tree_sha": "decfda5ea9018285be1e3921d371cbe720c67cd6",
+  "ci_run_id": 53215491109,
+  "core_8_suites": {
+    "make_check_s": 10.66,
+    "verifythis_prove_s": {
+      "binary_search": 0.455,
+      "dutch_national_flag": 0.701,
+      "insertion_sort": 0.314,
+      "max_element": 0.329,
+      "kadane": 0.336,
+      "ring_buffer": 0.359
+    },
+    "native_aot": {
+      "wasm_micro_s": 0.137,
+      "scimark_mflops": 493.06,
+      "julia_micro_s": 0.239,
+      "adbench_s": 0.039,
+      "pidigits_s": 3.643,
+      "fasta_s": 0.047,
+      "reverse_complement_s": 0.089,
+      "k_nucleotide_s": 0.3,
+      "regex_redux_s": 0.036,
+      "db_benchmark_1m_s": 1.739,
+      "onebrc_100k_s": 0.087,
+      "onebrc_1m_s": 0.785
+    },
+    "interpreter": {
+      "wasm_micro_s": 2.022,
+      "scimark_mflops": 39.55,
+      "julia_micro_s": 3.275,
+      "adbench_s": 0.579,
+      "pidigits_s": 5.469,
+      "fasta_s": 1.191,
+      "reverse_complement_s": 1.311,
+      "k_nucleotide_s": 2.964,
+      "regex_redux_s": 1.232,
+      "db_benchmark_1m_s": 12.418,
+      "onebrc_100k_s": 1.398,
+      "onebrc_1m_s": 3.067
+    },
+    "wasm": {
+      "wasm_micro": {
+        "p1_s": 0.188,
+        "p1_kib": 22.9,
+        "p2_s": 0.195,
+        "p2_kib": 28.1,
+        "gc_s": 0.169,
+        "gc_kib": 12.3
+      },
+      "scimark": {
+        "p1_mflops": 230.92,
+        "p1_kib": 60.7,
+        "p2_mflops": 228.56,
+        "p2_kib": 66.9,
+        "gc_mflops": 387.81,
+        "gc_kib": 37.9
+      },
+      "julia_micro": {
+        "p1_s": 0.535,
+        "p1_kib": 46.6,
+        "p2_s": 0.486,
+        "p2_kib": 52.8,
+        "gc_s": 0.277,
+        "gc_kib": 27.8
+      },
+      "adbench": {
+        "p1_s": 0.049,
+        "p1_kib": 124.4,
+        "p2_s": 0.051,
+        "p2_kib": 130.5,
+        "gc_s": 0.028,
+        "gc_kib": 99.4
+      },
+      "pidigits": {
+        "p1_s": 9.638,
+        "p1_kib": 479.2,
+        "p2_s": 9.666,
+        "p2_kib": 485.4,
+        "gc_s": 7.241,
+        "gc_kib": 14.4
+      },
+      "fasta": {
+        "p1_s": 0.033,
+        "p1_kib": 26.7,
+        "p2_s": 0.037,
+        "p2_kib": 32.8,
+        "gc_s": 0.021,
+        "gc_kib": 16.7
+      },
+      "reverse_complement": {
+        "p1_s": 0.085,
+        "p1_kib": 41.1,
+        "p2_s": 0.085,
+        "p2_kib": 47.3,
+        "gc_s": 0.065,
+        "gc_kib": 29.8
+      },
+      "k_nucleotide": {
+        "p1_s": 0.351,
+        "p1_kib": 73.0,
+        "p2_s": 0.367,
+        "p2_kib": 79.2,
+        "gc_s": 0.334,
+        "gc_kib": 58.0
+      },
+      "regex_redux": {
+        "p1_s": 0.202,
+        "p1_kib": 1047.1,
+        "p2_s": 0.232,
+        "p2_kib": 1053.9,
+        "gc_s": 0.352,
+        "gc_kib": 30.3
+      },
+      "db_benchmark_1m": {
+        "p1_s": 6.987,
+        "p1_kib": 185.9,
+        "p2_s": 5.568,
+        "p2_kib": 192.0,
+        "gc_s": 3.713,
+        "gc_kib": 160.0
+      }
+    },
+    "techempower_req_s": {
+      "native_aot": {
+        "plaintext": 61426,
+        "json": 61933,
+        "db": 10065,
+        "fortunes": 6306
+      },
+      "shiki_run": {
+        "plaintext": 19479,
+        "json": 15126,
+        "db": 6295,
+        "fortunes": 4146
+      }
+    }
+  },
+  "langarena_50_summary": {
+    "data_file": "reports/data/2027-01-02-v0.14.0-0.15.2-langarena.json",
+    "scores": {
+      "shiki-0.14.0": 20.4,
+      "shiki-0.14.1": 22.6,
+      "shiki-0.14.2": 22.4,
+      "rust": 90.6,
+      "go": 72.5,
+      "node": 51.7,
+      "shiki-0.14.3": 24.5,
+      "shiki-0.15.0": 29.9,
+      "shiki-0.15.1": 37.2,
+      "shiki-0.15.2": 42.8
+    },
+    "run_js_total_s": {
+      "shiki-0.14.0": 4318.6,
+      "shiki-0.14.3": 4182.0,
+      "shiki-0.15.0": 2008.4,
+      "shiki-0.15.1": 949.2,
+      "shiki-0.15.2": 669.57
+    },
+    "test_js_total_s": {
+      "shiki-0.15.0": 0.988,
+      "shiki-0.15.1": 0.57,
+      "shiki-0.15.2": 0.358,
+      "shiki-0.15.2_wall_s": 0.579
+    },
+    "build_s": 54.63,
+    "binary_bytes": 13625408,
+    "geomean_speedup_v0151_to_v0152": 1.362,
+    "geomean_speedup_v0150_to_v0152": 2.256,
+    "geomean_speedup_v0143_to_v0152": 3.308,
+    "geomean_speedup_v0140_to_v0152": 3.959,
+    "geomean_v0152_vs_node": 1.452,
+    "geomean_v0152_vs_go": 2.717,
+    "geomean_v0152_vs_rust": 4.626,
+    "opt_report_passes": {
+      "counted-loop": {
+        "accepted": 33,
+        "reasons": {
+          "bound-not-invariant": 7,
+          "boxed-element": 17,
+          "boxed-loop-state": 5,
+          "boxed-operation": 16,
+          "byte-bound": 5,
+          "forward-branch": 70,
+          "frameless": 3,
+          "general-loop-copied": 1,
+          "inclusive-bound": 1,
+          "index-not-affine": 9,
+          "irregular-control-flow": 54,
+          "loop-local-array": 1,
+          "mixed-row-write": 3,
+          "no-array-access": 179,
+          "non-leaf-call": 1,
+          "not-counted": 45,
+          "switch-shape": 22,
+          "too-many-blocks": 1
+        },
+        "refused": 440
+      },
+      "direct-call": {
+        "accepted": 378,
+        "reasons": {
+          "aggregate-layout": 4,
+          "closure": 24,
+          "effects": 44,
+          "framed-callee": 7,
+          "operation": 3,
+          "parameter": 285,
+          "result": 43
+        },
+        "refused": 410
+      },
+      "fields": {
+        "accepted": 882,
+        "reasons": {
+          "boxed-layout": 151,
+          "boxed-peer": 75,
+          "framed-callee": 3,
+          "framed-join-owners": 1,
+          "framed-return": 8,
+          "indexed-row": 7,
+          "indirect-call": 1,
+          "rejected-peer": 253,
+          "stored-in-array": 58,
+          "stored-in-variant": 235,
+          "switch-edge": 111,
+          "whole-value-use": 23,
+          "word-cap": 111
+        },
+        "refused": 1037
+      },
+      "general-loop": {
+        "accepted": 52,
+        "reasons": {
+          "boxed-element": 27,
+          "boxed-loop-state": 51,
+          "boxed-operation": 52,
+          "copy-limit": 1,
+          "effect": 13,
+          "frameless": 1,
+          "inner-loop-copied": 13,
+          "irregular-control-flow": 2,
+          "mixed-row-read": 3,
+          "no-array-access": 179,
+          "non-leaf-call": 14,
+          "ownership-change": 6,
+          "row-escapes": 12,
+          "too-many-blocks": 1
+        },
+        "refused": 375
+      },
+      "inline": {
+        "accepted": 1010,
+        "reasons": {
+          "array-calls": 39,
+          "array-update": 56,
+          "callee-reserved": 226,
+          "callee-too-large": 330,
+          "caller-budget": 468,
+          "caller-reserved": 324,
+          "library-cold": 230,
+          "module-reserve": 95,
+          "preserved-probe": 1,
+          "rebuilds-parameter": 12,
+          "recursive": 65,
+          "unresolved-target": 11,
+          "versionable-loop": 15
+        },
+        "refused": 1872
+      },
+      "sroa": {
+        "accepted": 1,
+        "reasons": {
+          "array-element": 1,
+          "call-argument": 74,
+          "call-result": 13,
+          "container-replaced": 18,
+          "field-type": 248,
+          "function-parameter": 9,
+          "mixed-tags": 107,
+          "pinned-identity": 4,
+          "returned": 593,
+          "stored-in-aggregate": 162,
+          "stored-in-array": 68,
+          "switch-edge": 3,
+          "whole-value-use": 35
+        },
+        "refused": 1335
+      },
+      "states": {
+        "accepted": 62,
+        "reasons": {
+          "no-saving": 240
+        },
+        "refused": 240
+      }
+    }
+  },
+  "lang_bench_local_comparison": {
+    "v0.14.2": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 99.235
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 111.774
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 234.714
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 102.909
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 386.469
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 138.602
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 482.272
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 207.648
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 98.021
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 241.574
+        }
+      },
+      "wasi_p1": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 237.009
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 996.88
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 288.258
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 112.872
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 414.237
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 891184,
+          "stripped_bytes": 870616
+        },
+        "wasm_p1": {
+          "raw_bytes": 94385,
+          "gzip_bytes": 15516,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 29662,
+          "gzip_bytes": 8428,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "v0.14.3": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 102.275
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 88.139
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 207.196
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 107.954
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 380.099
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 141.569
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 465.762
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 228.073
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 99.274
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 234.852
+        }
+      },
+      "wasi_p1": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 236.68
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 973.968
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 291.36
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 80.932
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 351.042
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 899504,
+          "stripped_bytes": 878808
+        },
+        "wasm_p1": {
+          "raw_bytes": 34296,
+          "gzip_bytes": 11630,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 24664,
+          "gzip_bytes": 7811,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "v0.15.0": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 87.42
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 101.384
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 219.907
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 101.636
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 476.853
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 141.911
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 443.627
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 210.338
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 94.831
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 238.566
+        }
+      },
+      "wasi_p1": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 240.896
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 1005.016
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 298.424
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 82.128
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 349.968
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 903880,
+          "stripped_bytes": 882904
+        },
+        "wasm_p1": {
+          "raw_bytes": 33634,
+          "gzip_bytes": 11501,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 24073,
+          "gzip_bytes": 7701,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "v0.15.1": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 89.701
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 85.386
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 204.363
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 100.456
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 205.004
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 138.875
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 440.126
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 212.253
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 96.842
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 235.923
+        }
+      },
+      "wasi_p1": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 232.379
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 980.477
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 285.574
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 77.259
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 344.389
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 860824,
+          "stripped_bytes": 860824
+        },
+        "wasm_p1": {
+          "raw_bytes": 33634,
+          "gzip_bytes": 11501,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 24073,
+          "gzip_bytes": 7701,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "v0.15.2": {
+      "native": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 76.607
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 82.799
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 191.961
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 101.693
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 205.332
+        }
+      },
+      "wasm_gc": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 139.558
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 458.086
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 212.534
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 96.641
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 235.195
+        }
+      },
+      "wasi_p1": {
+        "sieve": {
+          "scale": "10000000",
+          "median_ms": 261.101
+        },
+        "matmul": {
+          "scale": "512",
+          "median_ms": 1017.623
+        },
+        "quicksort": {
+          "scale": "1000000",
+          "median_ms": 286.588
+        },
+        "nqueens": {
+          "scale": "13",
+          "median_ms": 77.595
+        },
+        "chacha20": {
+          "scale": "1048576",
+          "median_ms": 353.372
+        }
+      },
+      "sizes": {
+        "native": {
+          "raw_bytes": 860896,
+          "stripped_bytes": 842640
+        },
+        "wasm_p1": {
+          "raw_bytes": 33634,
+          "gzip_bytes": 11504,
+          "note": "WASI p1 (Wasmtime 52 AOT)"
+        },
+        "wasm_gc": {
+          "raw_bytes": 24073,
+          "gzip_bytes": 7696,
+          "note": "WasmGC (Node.js V8)"
+        }
+      }
+    },
+    "geomean_speedup_v0151_to_v0152": {
+      "native": 1.049,
+      "wasm_gc": 0.992,
+      "wasi_p1": 0.963
+    },
+    "geomean_speedup_v0142_to_v0152": {
+      "native": 1.324,
+      "wasm_gc": 1.013,
+      "wasi_p1": 1.088
+    },
+    "scaled_8581c_vs_cpp": {
+      "native": 1.003,
+      "wasm_gc": 1.791,
+      "wasi_p1": 2.4
+    }
+  }
+}
