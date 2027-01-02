@@ -1,5 +1,5 @@
 realworld.sqlite3
 *.sqlite3
-bin/
-rust/target/
-rust/Cargo.lock
+/bin/
+/rust/target/
+/rust/Cargo.lock
