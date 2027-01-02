@@ -2,25 +2,25 @@
 
 [Shiki 言語](https://github.com/ks250206/shiki-lang) の性能・表現力・形式検証能力・マルチターゲット（Interpreter / Native AOT / WASI / WasmGC）を多角的に評価・記録するベンチマーク集です。
 
-**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.15.2 (PR #1261) 総合レポート](reports/2027-01-02-v0.15.2-pr1261-benchmark.md) · [実用 4 言語ベンチ (`realworld/`)](reports/2027-01-02-realworld-4lang-benchmark.md) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
+**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.15.3 (PR #1281) 総合レポート](reports/2027-01-02-v0.15.3-pr1281-benchmark.md) · [実用 4 言語ベンチ (`realworld/`)](reports/2027-01-02-realworld-4lang-benchmark.md) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
 
 ---
 
 ## 構成（4 つの柱）
 
 1. **主要 8 スイート（`scimark/` 等）**: `shiki-lang` 本体の [LangArena](https://github.com/ks250206/shiki-lang/tree/main/benchmarks/langarena)（50 種）では扱わない数値計算・自動微分・形式検証・ストリーミング I/O・データフレーム・Wasm・Web サーバーを、Go / MoonBit / Node.js / Python の参照実装と出力照合付きで計測します。
-2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0`〜`v0.15.2`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
+2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0`〜`v0.15.3`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
 3. **13 言語 × Native & WebAssembly 同一ロジック比較（[`lang-bench/`](lang-bench/)）**: 外部ライブラリ不使用・100% 同一アルゴリズム 5 種目（`sieve` / `matmul` / `quicksort` / `nqueens` / `chacha20`）で Shiki・Blood・ASM・C++・Rust・Go・Node.js・MoonBit・Zig・Odin・V・OCaml・OxCaml を比較します。
 4. **実用 4 言語ベンチマーク（[`realworld/`](realworld/)）**: ゼロコスト抽象化（`iter` + `Result`/`?`・`dyn Trait`）・日本語マルチバイト UTF-8・マルチコア並列 & RC テール遅延・SQLite+HTML+JSON API パイプライン・ビルド体験の 5 軸を Shiki / Rust / Go / Node.js でチェックサム完全一致比較します。
 
 ---
 
-## 最新ハイライト（`shiki v0.15.2` 相当 / PR `#1261`, 2027-01-02）
+## 最新ハイライト（`shiki v0.15.3` 相当 / PR `#1281`, 2027-01-02）
 
 > 対話的なグラフ・全 50 タスクの検索/ソート・13 言語ワークロード切替は **[GitHub Pages ダッシュボード](https://ks250206.github.io/benchmarks-shiki/)** から閲覧できます。
-> 計測環境: Intel Xeon 2.30 GHz（4 コア）・RAM 15 GiB・Linux x86-64・`clang 18.1.3` / `shiki-lang` PR `#1261`（Wave 3 ネイティブ性能ロードマップ `#1253`–`#1258`, head `95588e72` / 同一コードツリー `decfda5e`, CI run `53215491109`）。
+> 計測環境: Intel Xeon 2.30 GHz（4 コア）・RAM 15 GiB・Linux x86-64・`clang 18.1.3` / `shiki-lang` PR `#1281`（Wave 4 `#1262`–`#1269`, 同一コードツリー `25b1ab1c`, CI run `53278406620`）。
 
-### 1. 公式 LangArena 50 タスク（`v0.14.0` → `v0.15.2`）— **初の 700 秒切り（669.6s）・スコア 42.8（+5.6 pt・PyPy 肉薄）**
+### 1. 公式 LangArena 50 タスク（`v0.14.0` → `v0.15.3`）— **初の PyPy (`43.3`) 突破（Score `43.4`）・合計 `601.9s`・20/50 参照言語超え**
 
 | 対象 | 合計時間 (`run.js`) | `test.js` 合計 / 実時間 | 幾何平均比 (`vs 0.14.0`) | 幾何平均比 (`vs Rust`) | 幾何平均比 (`vs Go`) | 幾何平均比 (`vs Node`) | LangArena Score *(Rust 基準換算)* |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -28,10 +28,11 @@
 | Shiki v0.14.3 | 4,182.0s | 1.370s / 2.199s | 1.20× 高速 | 15.31× | 8.99× | 4.80× | 24.5 |
 | Shiki v0.15.0 (PR #1236) | 2,008.4s | 0.987s / 1.631s | 1.75× 高速 | 10.44× | 6.13× | 3.28× | 29.9 |
 | Shiki v0.15.1 (PR #1251) | 949.2s | 0.570s / 0.989s | 2.91× 高速 | 6.30× | 3.70× | 1.98× | 37.2 |
-| **Shiki v0.15.2 (PR #1261)** | **669.6s** | **0.358s / 0.579s** | **3.96× 高速** | **4.63×** | **2.72×** | **1.45×** | **42.8** |
+| Shiki v0.15.2 (PR #1261) | 669.6s | 0.358s / 0.579s | 3.96× 高速 | 4.63× | 2.72× | 1.45× | 42.8 |
+| **Shiki v0.15.3 (PR #1281)** | **601.9s** | **0.333s / 0.544s** | **4.00× 高速** | **4.58×** | **2.69×** | **1.44×** | **43.4 *(PyPy 超え!)*** |
 | Node.js 22 / Go 1.27 / Rust 1.100 | 400.8s / 205.5s / 131.5s | — | — | 3.19× / 1.70× / 1.00× | 1.87× / 1.00× / 0.59× | 1.00× / 0.53× / 0.31× | 51.7 / 72.5 / 90.6 |
 
-- **`v0.15.1 → v0.15.2`**: 合計 **`949.2s → 669.6s`（1.42× 高速化 / `v0.15.0` 比 3.00× / `v0.14.0` 比 6.45×）**・50 タスク幾何平均 **1.36× 高速化**・対 Node.js 比 **`1.45×`**。`Binarytrees::Arena` **6.87×**（`3.45s`, Node 超え）、`Graph::DFS` **4.98×**（`8.08s`）、`Compress::HuffEncode` **3.40×**、`Maze::Generator` **3.39×**、`Hash::CRC32` **2.90×**（`2.33s`, Go・Node 超え）、`Json::ParseDom` **2.60×**（`9.01s`）、`Etc::TextRaytracer` **2.58×**、`Brainfuck::Array` **2.51×**（Node 超え）、`Template::Regex` **2.12×**、`Etc::NeuralNet` **1.68×**（`87.31s`, -60s）。計 **17/50 タスク**（Go 超え 7 / Node 超え 15）で参照言語を上回りました。
+- **`v0.15.2 → v0.15.3`**: 合計 **`669.6s → 601.9s`（-67.6s / `v0.14.0` 比 7.17×）**・`test.js` **`0.333s`（PB）**・参照言語超え **`20/50`**（Rust 1 / Go 7 / Node 17）。`Etc::NeuralNet` **2.43×**（`87.3s → 36.0s`, -51.3s）、`Compress::BWTEncode` **2.30×**（`25.9s → 11.2s`, Node 超え）、`Distance::NGram` **1.51×**、`Binarytrees::Obj` **1.51×**（`39.9s → 26.5s`）、`Etc::GameOfLife` **1.36×**、`Template::Regex` **1.35×**（Go 超え）。`realworld/2A_ja_tokenize_freq` も連続 A/B で **1.57×**（`74.2 → 47.2 ms`）。詳細は [v0.15.3 総合レポート](reports/2027-01-02-v0.15.3-pr1281-benchmark.md)。
 
 ### 2. 主要 8 スイート言語横断比較（`tools/compare_langs.py --repeat 3 --check`, 3 回の最良値）
 
@@ -64,6 +65,7 @@
 
 | 日付 | 対象 / バージョン | 種別 | レポート | 生データ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | **Shiki v0.15.3 (PR #1281)** | **4 スイート総合** | **[2027-01-02-v0.15.3-pr1281-benchmark.md](reports/2027-01-02-v0.15.3-pr1281-benchmark.md)** | [統合 JSON](reports/data/2027-01-02-v0.15.3-pr1281-all.json) · [LangArena JSON](reports/data/2027-01-02-v0.14.0-0.15.3-langarena.json) |
 | 2027-01-02 | **Shiki v0.15.2 vs Rust / Go / Node** | **実用 4 言語ベンチ** | **[2027-01-02-realworld-4lang-benchmark.md](reports/2027-01-02-realworld-4lang-benchmark.md)** | [JSON](reports/data/2027-01-02-realworld-4lang.json) |
 | 2027-01-02 | **Shiki v0.15.2 (PR #1261)** | **3 スイート総合** | **[2027-01-02-v0.15.2-pr1261-benchmark.md](reports/2027-01-02-v0.15.2-pr1261-benchmark.md)** | [統合 JSON](reports/data/2027-01-02-v0.15.2-pr1261-all.json) · [LangArena JSON](reports/data/2027-01-02-v0.14.0-0.15.2-langarena.json) |
 | 2027-01-01 | Shiki v0.15.1 (PR #1251) | 3 スイート総合 | [2027-01-01-v0.15.1-pr1251-benchmark.md](reports/2027-01-01-v0.15.1-pr1251-benchmark.md) | [統合 JSON](reports/data/2027-01-01-v0.15.1-pr1251-all.json) · [LangArena JSON](reports/data/2027-01-01-v0.14.0-0.15.1-langarena.json) |
