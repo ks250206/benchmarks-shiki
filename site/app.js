@@ -519,6 +519,7 @@
 
   // --- 4. Reports Archive ---
   const REPORTS = [
+    ["2027-01-02", "Shiki v0.15.3 (PR #1281)", "4 スイート総合", "LangArena 初の PyPy (43.3) 突破 (Score 43.4 / 601.9s)・20/50 参照言語超え・NeuralNet 2.43× (-51s)・BWTEncode 2.30×・realworld 日本語 Map 1.57×・TE shiki run /plaintext 19.6k PB", "reports/2027-01-02-v0.15.3-pr1281-benchmark.md", "reports/data/2027-01-02-v0.15.3-pr1281-all.json"],
     ["2027-01-02", "Shiki v0.15.2 vs Rust / Go / Node", "実用 4 言語ベンチ", "抽象化コスト (1B 6.0× / 1C 6.6×)・日本語 UTF-8 (html.escape 5 パス検出)・4 コア並列 2.86× (#1) & RC p99 ジッタ 2.66×・SQLite+HTML+JSON API・ビルド体験", "reports/2027-01-02-realworld-4lang-benchmark.md", "reports/data/2027-01-02-realworld-4lang.json"],
     ["2027-01-02", "Shiki v0.15.2 (PR #1261)", "3 スイート総合", "LangArena 初の 700 秒切り (670s)・Score 42.8 (+5.6 pt)・lang-bench Native 1.003× vs C++ 完全同等・SciMark 493 MFLOPS (PyPy 超え)・TE /json 61.9k (Go 超え)", "reports/2027-01-02-v0.15.2-pr1261-benchmark.md", "reports/data/2027-01-02-v0.15.2-pr1261-all.json"],
     ["2027-01-01", "Shiki v0.15.1 (PR #1251)", "3 スイート総合", "LangArena 初の 1,000 秒切り (949s)・Score 37.2 (+7.3 pt)・lang-bench Native 1.05× vs C++・TE /plaintext 63.8k (#1, Go 超え)・db-bench 1.41× PB", "reports/2027-01-01-v0.15.1-pr1251-benchmark.md", "reports/data/2027-01-01-v0.15.1-pr1251-all.json"],
