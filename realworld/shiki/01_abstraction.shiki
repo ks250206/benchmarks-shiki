@@ -1,0 +1,173 @@
+module main
+
+const MASK: Int = 0x7FFFFFFF
+
+struct Order {
+  id: Int,
+  price: Int,
+  qty: Int,
+  discount_bps: Int,
+  category: Int,
+}
+
+trait TaxRule {
+  fn compute(self: Self, subtotal: Int) -> Int
+}
+
+struct StandardTax { rate_bps: Int }
+struct ReducedTax { rate_bps: Int, cap: Int }
+struct ExemptTax { fee: Int }
+
+impl TaxRule for StandardTax {
+  fn compute(self: Self, subtotal: Int) -> Int {
+    (subtotal * self.rate_bps) / 10000
+  }
+}
+
+impl TaxRule for ReducedTax {
+  fn compute(self: Self, subtotal: Int) -> Int {
+    let t = (subtotal * self.rate_bps) / 10000
+    if t > self.cap { self.cap } else { t }
+  }
+}
+
+impl TaxRule for ExemptTax {
+  fn compute(self: Self, subtotal: Int) -> Int {
+    if subtotal > 0 { self.fee } else { 0 }
+  }
+}
+
+fn make_orders(n: Int) -> Array[Order] {
+  let mut out: Array[Order] = Array.with_capacity(n)
+  let mut s = 246353424
+  for i in 0..<n {
+    s = (s * 1103515245 + 12345) & MASK
+    let price = (s % 20000) - 500
+    s = (s * 1103515245 + 12345) & MASK
+    let qty = (s % 12) - 1
+    s = (s * 1103515245 + 12345) & MASK
+    let disc = s % 2500
+    let cat = i % 3
+    out = out.push(Order { id: i, price: price, qty: qty, discount_bps: disc, category: cat })
+  }
+  out
+}
+
+fn calc_tax_concrete(cat: Int, subtotal: Int) -> Int {
+  if cat == 0 {
+    (subtotal * 1000) / 10000
+  } else if cat == 1 {
+    let t = (subtotal * 800) / 10000
+    if t > 5000 { 5000 } else { t }
+  } else {
+    if subtotal > 0 { 150 } else { 0 }
+  }
+}
+
+// 1A: Hand-written loop + concrete functions
+fn run_loop_concrete(orders: Array[Order]) -> Int {
+  let mut acc = 0
+  for i in 0..<orders.len() {
+    let o = orders[i]
+    if o.price > 0 && o.qty > 0 {
+      let raw = o.price * o.qty
+      let discounted = raw - (raw * o.discount_bps) / 10000
+      let total = discounted + calc_tax_concrete(o.category, discounted)
+      acc = (acc + total + o.id) & MASK
+    }
+  }
+  acc
+}
+
+// Helper returning Result + ? propagation
+fn check_positive(v: Int, msg: String) -> Result[Int, String] {
+  if v > 0 { Ok(v) } else { Err(msg) }
+}
+
+fn validate_and_price(o: Order) -> Result[Int, String] {
+  let p = check_positive(o.price, "bad price")?
+  let q = check_positive(o.qty, "bad qty")?
+  let raw = p * q
+  let discounted = raw - (raw * o.discount_bps) / 10000
+  Ok(discounted + calc_tax_concrete(o.category, discounted) + o.id)
+}
+
+// 1B: Idiomatic iterator pipeline + Result/?
+fn run_iter_result(orders: Array[Order]) -> Int {
+  orders
+    .iter()
+    .filter(fn(o: Order) { o.price > 0 && o.qty > 0 })
+    .map(fn(o: Order) {
+      match validate_and_price(o) {
+        Ok(v) => v,
+        Err(_) => 0,
+      }
+    })
+    .fold(0, fn(acc: Int, v: Int) { (acc + v) & MASK })
+}
+
+// 1C: Dynamic trait dispatch via Array[dyn TaxRule]
+fn run_dyn_trait(orders: Array[Order], rules: Array[dyn TaxRule]) -> Int {
+  let mut acc = 0
+  for i in 0..<orders.len() {
+    let o = orders[i]
+    if o.price > 0 && o.qty > 0 {
+      let raw = o.price * o.qty
+      let discounted = raw - (raw * o.discount_bps) / 10000
+      let tax = rules[o.category].compute(discounted)
+      acc = (acc + discounted + tax + o.id) & MASK
+    }
+  }
+  acc
+}
+
+fn median_ms(samples: Array[Int]) -> F64 {
+  let s = samples.sorted()
+  s[s.len() / 2].to_f64() / 1000000.0
+}
+
+async fn main() effects { Async, Clock, Console } {
+  let n = 400000
+  let orders = make_orders(n)
+  let rules: Array[dyn TaxRule] = [
+    StandardTax { rate_bps: 1000 },
+    ReducedTax { rate_bps: 800, cap: 5000 },
+    ExemptTax { fee: 150 },
+  ]
+
+  // Warmup
+  let _ = run_loop_concrete(orders)
+  let _ = run_iter_result(orders)
+  let _ = run_dyn_trait(orders, rules)
+
+  let mut t1a: Array[Int] = []
+  let mut c1a = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c1a = run_loop_concrete(orders)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t1a = t1a.push(s1 - s0)
+  }
+
+  let mut t1b: Array[Int] = []
+  let mut c1b = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c1b = run_iter_result(orders)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t1b = t1b.push(s1 - s0)
+  }
+
+  let mut t1c: Array[Int] = []
+  let mut c1c = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c1c = run_dyn_trait(orders, rules)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t1c = t1c.push(s1 - s0)
+  }
+
+  println("RESULT 1A_loop_concrete checksum=" + c1a.to_string() + " median_ms=" + median_ms(t1a).to_string())
+  println("RESULT 1B_iter_result checksum=" + c1b.to_string() + " median_ms=" + median_ms(t1b).to_string())
+  println("RESULT 1C_dyn_trait checksum=" + c1c.to_string() + " median_ms=" + median_ms(t1c).to_string())
+}

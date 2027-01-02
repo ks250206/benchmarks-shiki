@@ -1,0 +1,14 @@
+{
+  "clock": true,
+  "database": {
+    "path": "realworld.sqlite3",
+    "transactions": {
+      "get_user": [
+        "SELECT id, name, tier FROM users WHERE id = ?1"
+      ],
+      "get_orders": [
+        "SELECT id, user_id, title, price, qty FROM orders WHERE user_id = ?1 ORDER BY id"
+      ]
+    }
+  }
+}

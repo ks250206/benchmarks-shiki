@@ -2,15 +2,16 @@
 
 [Shiki 言語](https://github.com/ks250206/shiki-lang) の性能・表現力・形式検証能力・マルチターゲット（Interpreter / Native AOT / WASI / WasmGC）を多角的に評価・記録するベンチマーク集です。
 
-**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.15.1 (PR #1251) 総合レポート](reports/2027-01-01-v0.15.1-pr1251-benchmark.md) · [LangArena 50 比較](reports/2027-01-01-v0.15.1-pr1251-benchmark.md#2-公式-langarena-50-タスクv0140--v0151) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
+**[GitHub Pages ダッシュボードを見る](https://ks250206.github.io/benchmarks-shiki/)** · [最新 v0.15.2 (PR #1261) 総合レポート](reports/2027-01-02-v0.15.2-pr1261-benchmark.md) · [実用 4 言語ベンチ (`realworld/`)](reports/2027-01-02-realworld-4lang-benchmark.md) · [13 言語 lang-bench](lang-bench/reports/benchmark-report.md)
 
 ---
 
-## 構成（3 つの柱）
+## 構成（4 つの柱）
 
 1. **主要 8 スイート（`scimark/` 等）**: `shiki-lang` 本体の [LangArena](https://github.com/ks250206/shiki-lang/tree/main/benchmarks/langarena)（50 種）では扱わない数値計算・自動微分・形式検証・ストリーミング I/O・データフレーム・Wasm・Web サーバーを、Go / MoonBit / Node.js / Python の参照実装と出力照合付きで計測します。
-2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0`〜`v0.15.1`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
+2. **公式 LangArena 50 タスク比較レポート（`reports/`）**: `shiki-lang/benchmarks/langarena` 全 50 タスクのバージョン間推移（`v0.14.0`〜`v0.15.2`）と Rust / Go / Node.js / PyPy3 / CPython 横断比較を継続記録します。
 3. **13 言語 × Native & WebAssembly 同一ロジック比較（[`lang-bench/`](lang-bench/)）**: 外部ライブラリ不使用・100% 同一アルゴリズム 5 種目（`sieve` / `matmul` / `quicksort` / `nqueens` / `chacha20`）で Shiki・Blood・ASM・C++・Rust・Go・Node.js・MoonBit・Zig・Odin・V・OCaml・OxCaml を比較します。
+4. **実用 4 言語ベンチマーク（[`realworld/`](realworld/)）**: ゼロコスト抽象化（`iter` + `Result`/`?`・`dyn Trait`）・日本語マルチバイト UTF-8・マルチコア並列 & RC テール遅延・SQLite+HTML+JSON API パイプライン・ビルド体験の 5 軸を Shiki / Rust / Go / Node.js でチェックサム完全一致比較します。
 
 ---
 
@@ -63,6 +64,7 @@
 
 | 日付 | 対象 / バージョン | 種別 | レポート | 生データ |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | **Shiki v0.15.2 vs Rust / Go / Node** | **実用 4 言語ベンチ** | **[2027-01-02-realworld-4lang-benchmark.md](reports/2027-01-02-realworld-4lang-benchmark.md)** | [JSON](reports/data/2027-01-02-realworld-4lang.json) |
 | 2027-01-02 | **Shiki v0.15.2 (PR #1261)** | **3 スイート総合** | **[2027-01-02-v0.15.2-pr1261-benchmark.md](reports/2027-01-02-v0.15.2-pr1261-benchmark.md)** | [統合 JSON](reports/data/2027-01-02-v0.15.2-pr1261-all.json) · [LangArena JSON](reports/data/2027-01-02-v0.14.0-0.15.2-langarena.json) |
 | 2027-01-01 | Shiki v0.15.1 (PR #1251) | 3 スイート総合 | [2027-01-01-v0.15.1-pr1251-benchmark.md](reports/2027-01-01-v0.15.1-pr1251-benchmark.md) | [統合 JSON](reports/data/2027-01-01-v0.15.1-pr1251-all.json) · [LangArena JSON](reports/data/2027-01-01-v0.14.0-0.15.1-langarena.json) |
 | 2027-01-01 | Shiki v0.15.0 (PR #1236) | 3 スイート総合 | [2027-01-01-v0.15.0-pr1236-benchmark.md](reports/2027-01-01-v0.15.0-pr1236-benchmark.md) | [統合 JSON](reports/data/2027-01-01-v0.15.0-pr1236-all.json) · [LangArena JSON](reports/data/2027-01-01-v0.14.0-0.15.0-langarena.json) |
@@ -92,6 +94,7 @@
 | 7 | [`wasm/`](wasm/) | **Wasm Micro + 3 ターゲット比較ハーネス** | WASI p1 / WASI p2 / WasmGC 横断計測 | ○ | ○ | ○ (`p1`/`p2`/`gc`) | Go / MoonBit / Node.js / Python |
 | 8 | [`techempower/`](techempower/) | **TechEmpower Web 軽量版** | `std.http`/`std.web`/`std.html` + SQLite (`/plaintext`, `/json`, `/db`, `/fortunes`) | ○ | ○ *(Linux)* | — | Go / Node.js / Python |
 | 9 | [`lang-bench/`](lang-bench/) | **lang-bench（13 言語 × Native & Wasm）** | 外部ライブラリ不使用・完全同一ロジック 5 種（速度・スケーリング・サイズ） | — | ○ | ○ (`p1`/`gc`) | Blood / ASM / C++ / Rust / Go / Node.js / MoonBit / Zig / Odin / V / OCaml / OxCaml |
+| 10 | [`realworld/`](realworld/) | **実用 4 言語ベンチ（5 軸）** | ゼロコスト抽象化・`dyn Trait`・日本語 UTF-8・並列 atomic RC / p99・SQLite+HTML+JSON API・ビルド体験 | — | ○ | — | Rust / Go / Node.js |
 
 ---
 

@@ -1,0 +1,117 @@
+module main
+
+import std.html
+import std.regex
+
+const MASK: Int = 0x7FFFFFFF
+
+fn make_docs(n: Int) -> Array[String] {
+  let parts = [
+    "次世代のプログラミング言語「Shiki」は 安全性 & 高速性 を両立します <検証済み>",
+    "日本語のテキスト処理では マルチバイトUTF-8 と「正規表現」の性能が重要です",
+    "コンパイラ最適化「インライン展開」と「ループ最適化」で 実行時間 < 10ms を実現",
+    "データ分析基盤の構築には「高速パース」と 'HTMLエスケープ' & \"JSON出力\" が不可欠",
+    "並行処理ランタイム「非同期タスク」は 低レイテンシ & 高スループット を目指す",
+    "形式検証ツール「Z3ソルバ」により 境界チェック & 契約違反 を事前に検出します",
+    "クラウド環境では「コンテナ起動」と 小型バイナリ < 1MB が運用コストを下げる",
+    "機械学習パイプライン「自動微分」では テンソル演算 & 勾配計算 を高速に実行する",
+  ]
+  let mut out: Array[String] = Array.with_capacity(n)
+  for i in 0..<n {
+    let a = parts[i % 8]
+    let b = parts[(i * 3 + 1) % 8]
+    out = out.push(a + " " + b + " #" + (i % 97).to_string())
+  }
+  out
+}
+
+// 2A: Japanese whitespace tokenization + Map frequency aggregation
+fn run_ja_tokenize_freq(docs: Array[String]) -> Int {
+  let mut freq: Map[String, Int] = Map.new()
+  let mut total_tokens = 0
+  for i in 0..<docs.len() {
+    let toks = docs[i].split_whitespace()
+    total_tokens += toks.len()
+    for j in 0..<toks.len() {
+      let w = toks[j]
+      freq = freq.upsert(w, 1, fn(c: Int) { c + 1 })
+    }
+  }
+  let mut max_c = 0
+  let mut unique_c = freq.len()
+  for (k, v) in freq.entries() {
+    if v > max_c { max_c = v }
+    unique_c = (unique_c + k.byte_len() * 3 + v) & MASK
+  }
+  (total_tokens + max_c * 7 + unique_c) & MASK
+}
+
+// 2B: Japanese HTML escaping + UTF-8 character-indexed substring excerpt
+fn run_ja_html_slice(docs: Array[String]) -> Int {
+  let mut acc = 0
+  for i in 0..<docs.len() {
+    let d = docs[i]
+    let esc = html.escape(d)
+    let sub = d.substring(4, 24).unwrap()
+    acc = (acc + esc.byte_len() * 13 + sub.byte_len() * 7) & MASK
+  }
+  acc
+}
+
+// 2C: Japanese regex extraction 「([^」]+)」
+fn run_ja_regex(docs: Array[String]) -> Int {
+  let pat = "「([^」]+)」"
+  let mut acc = 0
+  for i in 0..<docs.len() {
+    let ms = regex.find_all(pat, docs[i]).unwrap()
+    for j in 0..<ms.len() {
+      acc = (acc + ms[j].byte_len() + 1) & MASK
+    }
+  }
+  acc
+}
+
+fn median_ms(samples: Array[Int]) -> F64 {
+  let s = samples.sorted()
+  s[s.len() / 2].to_f64() / 1000000.0
+}
+
+async fn main() effects { Async, Clock, Console } {
+  let docs = make_docs(12000)
+
+  // Warmup
+  let _ = run_ja_tokenize_freq(docs)
+  let _ = run_ja_html_slice(docs)
+  let _ = run_ja_regex(docs)
+
+  let mut t2a: Array[Int] = []
+  let mut c2a = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c2a = run_ja_tokenize_freq(docs)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t2a = t2a.push(s1 - s0)
+  }
+
+  let mut t2b: Array[Int] = []
+  let mut c2b = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c2b = run_ja_html_slice(docs)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t2b = t2b.push(s1 - s0)
+  }
+
+  let mut t2c: Array[Int] = []
+  let mut c2c = 0
+  for _ in 0..<5 {
+    let s0 = (await Clock.monotonic_nanos()).unwrap()
+    c2c = run_ja_regex(docs)
+    let s1 = (await Clock.monotonic_nanos()).unwrap()
+    t2c = t2c.push(s1 - s0)
+  }
+
+  println("RESULT 2A_ja_tokenize_freq checksum=" + c2a.to_string() + " median_ms=" + median_ms(t2a).to_string())
+  println("RESULT 2B_ja_html_slice checksum=" + c2b.to_string() + " median_ms=" + median_ms(t2b).to_string())
+  println("RESULT 2C_ja_regex checksum=" + c2c.to_string() + " median_ms=" + median_ms(t2c).to_string())
+}
